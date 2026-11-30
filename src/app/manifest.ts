@@ -1,17 +1,17 @@
 import type { MetadataRoute } from 'next'
-import { IS_NAUTI } from '@/lib/tenant'
+import { IS_TODOMOTOR, SITE_CONFIG } from '@/lib/tenant'
 
 export default function manifest(): MetadataRoute.Manifest {
-  if (IS_NAUTI) {
+  if (!IS_TODOMOTOR) {
     return {
-      name: 'Cardinal Sur',
-      short_name: 'Cardinal Sur',
-      description: 'Clasificados y noticias de la náutica uruguaya.',
+      name: SITE_CONFIG.name,
+      short_name: SITE_CONFIG.shortName,
+      description: `${SITE_CONFIG.copy.ogDescription}.`,
       start_url: '/',
       display: 'standalone',
-      background_color: '#F4F8F9',
-      theme_color: '#0E7C86',
-      icons: [{ src: '/brand/nauti-mark.svg', sizes: 'any', type: 'image/svg+xml' }],
+      background_color: SITE_CONFIG.theme.background,
+      theme_color: SITE_CONFIG.theme.accent,
+      icons: SITE_CONFIG.theme.icon ? [{ src: SITE_CONFIG.theme.icon, sizes: 'any', type: 'image/svg+xml' }] : [],
     }
   }
   return {

@@ -33,6 +33,12 @@ export default function ClassifiedCard({ classified, showStatus = false }: Class
           alt={classified.title}
           fallback={<ImageOff size={34} className="text-faint" aria-hidden="true" />}
         />
+        {/* Sold work shown in public (an artist's portfolio) says so on the photo. */}
+        {!showStatus && classified.status === 'sold' && (
+          <div className="tm-vcard__topr">
+            <StatusBadge status="sold" />
+          </div>
+        )}
         {showStatus && (
           <div className="tm-vcard__topr">
             <StatusBadge status={classified.status} expiresAt={classified.expiresAt} neverExpires={classified.neverExpires} />
@@ -70,7 +76,9 @@ export default function ClassifiedCard({ classified, showStatus = false }: Class
           </span>
         )}
         <div className="tm-vcard__foot">
-          {classified.priceOnRequest ? (
+          {classified.status === 'sold' && !showStatus ? (
+            <span className="tm-vcard__price tm-vcard__price--ask">Vendida</span>
+          ) : classified.priceOnRequest ? (
             <span className="tm-vcard__price tm-vcard__price--ask">A convenir</span>
           ) : (
             <span className="tm-vcard__price">

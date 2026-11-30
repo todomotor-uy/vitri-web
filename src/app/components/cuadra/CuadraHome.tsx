@@ -1,0 +1,294 @@
+import Link from 'next/link'
+import Image from 'next/image'
+import {
+  ArrowRight, Brush, Camera, Gem, Image as ImageIcon, Lamp, MapPin, Newspaper, Palette, Plus,
+  Scissors, Shirt, Sparkles, Wrench, type LucideIcon,
+} from 'lucide-react'
+import { fetchClassifieds } from '@/lib/classifieds-api'
+import { fetchDealerships } from '@/lib/dealerships-api'
+import { getLatestBlogPosts } from '@/lib/blog'
+import { fetchEvents } from '@/lib/events'
+import { formatDate } from '@/lib/format'
+import { placeLabel } from '@/lib/location'
+import { SITE_CONFIG } from '@/lib/tenant'
+import { SITE_LOGO, SITE_NAME, SITE_URL } from '@/lib/site'
+import { getSiteSettings } from '@/lib/site-settings.server'
+import { hasModule } from '@/lib/site-settings'
+import type { Classified, Dealership } from '@/types/classified'
+import type { SiteEvent } from '@/types/event'
+import type { BlogPost } from '@/types/blog'
+import ClassifiedCard from '../ClassifiedCard'
+import EventListItem from '../EventListItem'
+import JsonLd from '../JsonLd'
+import { Avatar } from '../ui/Avatar'
+
+const CATEGORY_ICONS: Record<string, LucideIcon> = {
+  photography: Camera,
+  paintings: Palette,
+  prints: ImageIcon,
+  crafts: Scissors,
+  ceramics: Brush,
+  textiles: Shirt,
+  jewelry: Gem,
+  decor: Lamp,
+  services: Wrench,
+  other: Sparkles,
+}
+
+/**
+ * Cuadra's home: the work first. Photographers, painters and artisans come to
+ * show what they make, so the newest pieces sit right under the hero, then the
+ * people behind them, the fairs and shows, and the news.
+ *
+ * Every section has an empty state that invites the first artist to publish,
+ * because a new site starts with nothing in it. A failed fetch degrades to
+ * that state instead of failing the page.
+ */
+export default async function CuadraHome() {
+  const settings = await getSiteSettings()
+  const on = (m: Parameters<typeof hasModule>[1]) => hasModule(settings, m)
+  const [works, artists, upcoming, posts] = await Promise.all([
+    on('classifieds')
+      ? fetchClassifieds({ limit: 12 }).then((r) => r.data).catch((): Classified[] => [])
+      : Promise.resolve([] as Classified[]),
+    on('storefronts')
+      ? fetchDealerships({ limit: 6, revalidate: 300 }).then((r) => r.data).catch((): Dealership[] => [])
+      : Promise.resolve([] as Dealership[]),
+    on('events') ? fetchEvents({ limit: 3 }).catch((): SiteEvent[] => []) : Promise.resolve([] as SiteEvent[]),
+    on('news') ? getLatestBlogPosts(3).catch((): BlogPost[] => []) : Promise.resolve([] as BlogPost[]),
+  ])
+
+  const organizationJsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'Organization',
+    name: SITE_NAME,
+    url: SITE_URL,
+    logo: { '@type': 'ImageObject', url: SITE_LOGO },
+    contactPoint: { '@type': 'ContactPoint', email: SITE_CONFIG.contactEmail, contactType: 'customer service' },
+  }
+
+  return (
+    <div style={{ paddingBottom: 56 }}>
+      <JsonLd data={organizationJsonLd} />
+
+      <section className="cu-hero">
+        <div className="cu-hero__in">
+          <div className="cu-hero__copy">
+            <span className="cu-hero__eyebrow">Hecho en Uruguay</span>
+            <h1>Fotografía, arte y artesanías de quienes las hacen.</h1>
+            <p>
+              Fotógrafos, artistas y artesanos publican su trabajo gratis. Mirá, elegí y hablá directo con
+              quien lo hizo.
+            </p>
+            <div className="cu-hero__ctas">
+              {on('classifieds') && (
+                <Link href="/clasificados" className="tm-btn tm-btn--lg">
+                  Ver obras
+                </Link>
+              )}
+              {on('classifieds') && (
+                <Link href="/clasificados/nuevo" className="tm-btn tm-btn--lg tm-btn--secondary">
+                  <Plus size={16} aria-hidden="true" /> Publicar mi trabajo
+                </Link>
+              )}
+            </div>
+          </div>
+          <HeroWall works={works} />
+        </div>
+      </section>
+
+      {on('classifieds') && (
+        <section className="h-sect">
+          <div className="cu-cats">
+            {settings.categories.map((c) => {
+              const Icon = CATEGORY_ICONS[c.key] ?? Sparkles
+              return (
+                <Link key={c.key} href={`/clasificados?category=${c.key}`} className="cu-cat">
+                  <Icon size={18} aria-hidden="true" />
+                  <span>{c.label}</span>
+                </Link>
+              )
+            })}
+          </div>
+        </section>
+      )}
+
+      {on('classifieds') && (
+        <section className="h-sect">
+          <div className="h-sect__head">
+            <div>
+              <h2>Recién publicadas</h2>
+              <p>Lo último que subieron fotógrafos, artistas y artesanos</p>
+            </div>
+            <Link href="/clasificados" className="h-link">
+              Ver todas <ArrowRight size={16} aria-hidden="true" />
+            </Link>
+          </div>
+          {works.length > 0 ? (
+            <div className="nh-grid">
+              {works.slice(0, 8).map((c) => (
+                <ClassifiedCard key={c.id} classified={c} />
+              ))}
+            </div>
+          ) : (
+            <div className="nh-empty">
+              <strong>Todavía no hay obras publicadas</strong>
+              Sé el primero: publicar tu trabajo es gratis y lleva un par de minutos.
+              <div style={{ marginTop: 16 }}>
+                <Link href="/clasificados/nuevo" className="tm-btn">
+                  <Plus size={16} aria-hidden="true" /> Publicar una obra
+                </Link>
+              </div>
+            </div>
+          )}
+        </section>
+      )}
+
+      {on('storefronts') && (
+        <section className="h-sect">
+          <div className="h-sect__head">
+            <div>
+              <h2>Artistas</h2>
+              <p>Cada uno con su perfil: todo su trabajo, su historia y cómo contactarlo</p>
+            </div>
+            <Link href="/comercios" className="h-link">
+              Ver todos <ArrowRight size={16} aria-hidden="true" />
+            </Link>
+          </div>
+          {artists.length > 0 ? (
+            <div className="cu-artists">
+              {artists.map((a) => (
+                <Link key={a.id} href={`/comercios/${a.slug}`} className="cu-artist">
+                  <div className="cu-artist__cover">
+                    {a.coverImage && (
+                      <Image src={a.coverImage} alt="" fill sizes="(max-width: 760px) 100vw, 33vw" style={{ objectFit: 'cover' }} />
+                    )}
+                  </div>
+                  <div className="cu-artist__b">
+                    <Avatar src={a.logoUrl} name={a.name} size="md" tone="accent-soft" />
+                    <div className="min-w-0">
+                      <h3>{a.name}</h3>
+                      {(a.city || a.department) && (
+                        <span className="cu-artist__place">
+                          <MapPin size={12} aria-hidden="true" /> {placeLabel(a.city, a.department)}
+                        </span>
+                      )}
+                    </div>
+                  </div>
+                </Link>
+              ))}
+            </div>
+          ) : (
+            <div className="nh-empty">
+              <strong>Pronto, los primeros perfiles</strong>
+              {SITE_CONFIG.copy.storefronts.emptyHint}
+            </div>
+          )}
+        </section>
+      )}
+
+      {on('storefronts') && (
+        <section className="h-sect">
+          <div className="nh-band">
+            <div>
+              <h2>¿Hacés fotos, cuadros o artesanías?</h2>
+              <p>
+                Pedí tu perfil de artista en {SITE_NAME}: todas tus obras con tu nombre, tu historia y tus datos de
+                contacto en una sola página, y más fotos por obra.
+              </p>
+            </div>
+            <div className="nh-band__actions">
+              <Link href="/comercios/solicitar" className="tm-btn tm-btn--lg">
+                Pedir mi perfil
+              </Link>
+            </div>
+          </div>
+        </section>
+      )}
+
+      {on('events') && (
+        <section className="h-sect">
+          <div className="h-sect__head">
+            <div>
+              <h2>Ferias y muestras</h2>
+              <p>Dónde ver el trabajo en persona</p>
+            </div>
+            <Link href="/eventos" className="h-link">
+              Ver calendario <ArrowRight size={16} aria-hidden="true" />
+            </Link>
+          </div>
+          {upcoming.length > 0 ? (
+            <div className="ev-list">
+              {upcoming.map((e) => (
+                <EventListItem key={e.id} event={e} />
+              ))}
+            </div>
+          ) : (
+            <div className="nh-empty">
+              <strong>Todavía no hay fechas en el calendario</strong>
+              Pronto vas a encontrar acá ferias, muestras y talleres abiertos.
+            </div>
+          )}
+        </section>
+      )}
+
+      {on('news') && posts.length > 0 && (
+        <section className="h-sect">
+          <div className="h-sect__head">
+            <div>
+              <h2>{SITE_CONFIG.copy.blog.title}</h2>
+              <p>Entrevistas, guías y lo que pasa en el mundo del arte y el oficio</p>
+            </div>
+            <Link href="/blog" className="h-link">
+              Ver todas <ArrowRight size={16} aria-hidden="true" />
+            </Link>
+          </div>
+          <div className="h-posts">
+            {posts.map((post) => (
+              <Link href={`/blog/${post.slug}`} key={post.id} className="h-post">
+                <div className="h-post__top">
+                  {post.coverImage
+                    ? <Image src={post.coverImage} alt="" fill sizes="(max-width: 1000px) 100vw, 33vw" style={{ objectFit: 'cover' }} />
+                    : <Newspaper size={30} aria-hidden="true" />}
+                </div>
+                <div className="h-post__b">
+                  <span className="h-post__tag">{post.tags?.[0] || SITE_CONFIG.copy.blog.title}</span>
+                  <h3 className="h-post__t">{post.title}</h3>
+                  <span className="h-post__d">{formatDate(post.publishedAt)}</span>
+                </div>
+              </Link>
+            ))}
+          </div>
+        </section>
+      )}
+    </div>
+  )
+}
+
+/**
+ * A small wall of the latest pieces beside the hero copy, hung like frames.
+ * With fewer than three photos there is nothing to hang, so it shows the
+ * brand's own two frames instead.
+ */
+function HeroWall({ works }: { works: Classified[] }) {
+  const photos = works.filter((w) => w.images?.[0]).slice(0, 3)
+  if (photos.length < 3) {
+    return (
+      <div className="cu-wall cu-wall--empty" aria-hidden="true">
+        <span className="cu-wall__frame cu-wall__frame--back" />
+        <span className="cu-wall__frame cu-wall__frame--front">
+          <span className="cu-wall__sun" />
+        </span>
+      </div>
+    )
+  }
+  return (
+    <div className="cu-wall">
+      {photos.map((w, i) => (
+        <Link key={w.id} href={`/clasificados/${w.id}`} className={`cu-wall__item cu-wall__item--${i}`}>
+          <Image src={w.images[0]} alt={w.title} fill sizes="(max-width: 760px) 50vw, 22vw" style={{ objectFit: 'cover' }} />
+        </Link>
+      ))}
+    </div>
+  )
+}

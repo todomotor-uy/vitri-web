@@ -6,13 +6,13 @@ import HeaderSearch from './HeaderSearch'
 import SavedHeaderButton from './SavedHeaderButton'
 import UserMenu from './UserMenu'
 import MobileNav from './MobileNav'
-import { IS_NAUTI } from '@/lib/tenant'
+import { IS_TODOMOTOR } from '@/lib/tenant'
 import { getSiteSettings } from '@/lib/site-settings.server'
 import { hasModule, siteNav } from '@/lib/site-settings'
-import NautiHeader from './nauti/NautiHeader'
+import PortalHeader from './portal/PortalHeader'
 
 export default async function SiteHeader() {
-  if (IS_NAUTI) return <NautiHeader />
+  if (!IS_TODOMOTOR) return <PortalHeader />
   const settings = await getSiteSettings()
   const catalog = hasModule(settings, 'catalog')
   return (

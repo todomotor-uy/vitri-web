@@ -17,7 +17,7 @@ import { useSiteSettings } from '../components/SiteSettingsProvider'
  */
 const ALL_SECTIONS: { href: string; label: string; permission: Permission; module?: ModuleName }[] = [
   { href: '/admin', label: 'Imágenes', permission: PERM.catalog, module: 'catalog' },
-  { href: '/admin/blog', label: SITE_CONFIG.brand === 'nauti' ? 'Novedades' : 'Blog', permission: PERM.blog, module: 'news' },
+  { href: '/admin/blog', label: SITE_CONFIG.brand === 'todomotor' ? 'Blog' : SITE_CONFIG.copy.blog.title, permission: PERM.blog, module: 'news' },
   { href: '/admin/eventos', label: 'Eventos', permission: PERM.events, module: 'events' },
   { href: '/admin/usuarios', label: 'Usuarios', permission: PERM.users },
   { href: '/admin/comentarios', label: 'Comentarios', permission: PERM.moderation },

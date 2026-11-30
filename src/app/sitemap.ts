@@ -5,7 +5,7 @@ import { getAllIndexableClassifieds } from '@/lib/classifieds-api'
 import { getAllDealerships } from '@/lib/dealerships-api'
 import { CATEGORIES } from '@/types/vehicle'
 import { absoluteUrl, SITE_URL } from '@/lib/site'
-import { IS_NAUTI } from '@/lib/tenant'
+import { IS_TODOMOTOR } from '@/lib/tenant'
 import { fetchEvents } from '@/lib/events'
 import type { SiteEvent } from '@/types/event'
 import { CATALOG_PER_PAGE, catalogHref, groupByBrand } from '@/lib/catalog'
@@ -21,7 +21,7 @@ function warnIfEmpty(label: string, count: number) {
 }
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  if (IS_NAUTI) return nautiSitemap()
+  if (!IS_TODOMOTOR) return portalSitemap()
 
   const [vehicles, posts, classifieds, dealerships] = await Promise.all([
     getAllVehicles(),
@@ -159,7 +159,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
  * separate rather than threaded through the TodoMotor sitemap with flags, so
  * that one stays exactly as it is.
  */
-async function nautiSitemap(): Promise<MetadataRoute.Sitemap> {
+async function portalSitemap(): Promise<MetadataRoute.Sitemap> {
   const [posts, classifieds, dealerships, events] = await Promise.all([
     getAllBlogPosts(),
     getAllIndexableClassifieds(),

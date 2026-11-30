@@ -1,14 +1,16 @@
 import { ImageResponse } from 'next/og'
 import { SITE_NAME } from './site'
-import { IS_NAUTI, SITE_CONFIG } from './tenant'
+import { SITE_CONFIG } from './tenant'
 
 export const OG_SIZE = { width: 1200, height: 630 }
 export const OG_CONTENT_TYPE = 'image/png'
 
-const ACCENT = IS_NAUTI ? '#0E7C86' : '#1F4FE0'
-const INK = '#0E131B'
-const MUTED = '#6B7686'
-const PAPER = '#F6F8FB'
+const ACCENT = SITE_CONFIG.theme.accent
+const INK = SITE_CONFIG.brand === 'cuadra' ? '#2A211D' : '#0E131B'
+const MUTED = SITE_CONFIG.brand === 'cuadra' ? '#7D665D' : '#6B7686'
+const PAPER = SITE_CONFIG.theme.background
+/** The faint glow in the top right corner. */
+const GLOW = SITE_CONFIG.brand === 'cuadra' ? '#FDE6DD' : '#EDF2FF'
 
 /**
  * The brand mark, inlined as a data URI. It must not be fetched over the
@@ -33,7 +35,21 @@ const NAUTI_MARK_SVG = `<svg width="120" height="120" viewBox="0 0 48 48" fill="
   <path d="M10 38 C13.5 35.5 16.5 35.5 20 38 C23.5 40.5 26.5 40.5 30 38 C33.5 35.5 36.5 35.5 38 37.1" stroke="#fff" stroke-width="2.4" stroke-linecap="round" fill="none"/>
 </svg>`
 
-const MARK_DATA_URI = `data:image/svg+xml;base64,${Buffer.from(IS_NAUTI ? NAUTI_MARK_SVG : MARK_SVG).toString('base64')}`
+/** Cuadra's mark keeps the brand salmon; the darker accent is for text and buttons. */
+const CUADRA_SALMON = '#F08A6B'
+const CUADRA_MARK_SVG = `<svg width="120" height="120" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect x="3" y="9" width="20" height="20" rx="4" fill="${CUADRA_SALMON}"/>
+  <rect x="10" y="3" width="19" height="19" rx="4" stroke="${INK}" stroke-width="2.5" fill="${PAPER}"/>
+  <circle cx="19.5" cy="12.5" r="2.5" fill="${CUADRA_SALMON}"/>
+</svg>`
+
+const MARKS: Record<typeof SITE_CONFIG.brand, string> = {
+  todomotor: MARK_SVG,
+  nauti: NAUTI_MARK_SVG,
+  cuadra: CUADRA_MARK_SVG,
+}
+
+const MARK_DATA_URI = `data:image/svg+xml;base64,${Buffer.from(MARKS[SITE_CONFIG.brand]).toString('base64')}`
 
 interface OgImageOptions {
   /** Small uppercase label above the title. */
@@ -58,7 +74,7 @@ export function renderOgImage({ eyebrow, title, subtitle }: OgImageOptions) {
           justifyContent: 'space-between',
           padding: '72px 80px',
           background: PAPER,
-          backgroundImage: `radial-gradient(80% 120% at 85% -10%, #EDF2FF 0%, ${PAPER} 55%)`,
+          backgroundImage: `radial-gradient(80% 120% at 85% -10%, ${GLOW} 0%, ${PAPER} 55%)`,
         }}
       >
         <div style={{ display: 'flex', alignItems: 'center', gap: 24 }}>

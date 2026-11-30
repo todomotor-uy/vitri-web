@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import "./globals.css";
 import { SITE_NAME, SITE_URL } from "@/lib/site";
-import { IS_NAUTI, SITE_CONFIG } from "@/lib/tenant";
+import { IS_TODOMOTOR, SITE_CONFIG } from "@/lib/tenant";
 import { spaceGrotesk, hankenGrotesk, jetbrainsMono } from "./fonts";
 import AuthProvider from "./components/AuthProvider";
 import SavedProvider from "./components/SavedProvider";
@@ -12,13 +12,11 @@ import ErrorReporter from "./components/ErrorReporter";
 import SiteSettingsProvider from "./components/SiteSettingsProvider";
 import { getSiteSettings } from "@/lib/site-settings.server";
 
-const OG_DESCRIPTION = IS_NAUTI
-  ? "Clasificados y noticias de la náutica uruguaya"
-  : "Fichas técnicas de vehículos en Uruguay";
+const OG_DESCRIPTION = SITE_CONFIG.copy.ogDescription;
 
 export const metadata: Metadata = {
-  // Nauti's mark; TodoMotor keeps the file-based app/icon.svg.
-  ...(IS_NAUTI ? { icons: { icon: "/brand/nauti-mark.svg" } } : {}),
+  // Each portal's own mark; TodoMotor keeps the file-based app/icon.svg.
+  ...(SITE_CONFIG.theme.icon ? { icons: { icon: SITE_CONFIG.theme.icon } } : {}),
   metadataBase: new URL(SITE_URL),
   title: {
     default: SITE_CONFIG.title,
@@ -46,7 +44,7 @@ export const metadata: Metadata = {
     : {}),
   robots: {
     // A tenant on a preview domain stays out of the index until launch.
-    index: !IS_NAUTI || process.env.NEXT_PUBLIC_INDEXABLE === '1',
+    index: IS_TODOMOTOR || process.env.NEXT_PUBLIC_INDEXABLE === '1',
     follow: true,
     'max-image-preview': 'large' as const,
   },
@@ -67,7 +65,7 @@ export default async function RootLayout({
 }) {
   const settings = await getSiteSettings();
   return (
-    <html lang="es" data-tenant={IS_NAUTI ? "nauti" : undefined} className={`${spaceGrotesk.variable} ${hankenGrotesk.variable} ${jetbrainsMono.variable}`}>
+    <html lang="es" data-tenant={IS_TODOMOTOR ? undefined : SITE_CONFIG.brand} className={`${spaceGrotesk.variable} ${hankenGrotesk.variable} ${jetbrainsMono.variable}`}>
       <body className="antialiased">
         <SiteSettingsProvider settings={settings}>
           <AuthProvider>

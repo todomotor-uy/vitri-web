@@ -25,6 +25,9 @@ const SORT_OPTIONS = [
   { value: 'mileage_asc', label: 'Menos kilómetros' },
 ]
 
+/** Year and mileage only sort vehicles: a site without vehicle categories leaves them out. */
+const VEHICLE_SORTS = new Set(['year_desc', 'year_asc', 'mileage_asc'])
+
 const TYPING_DEBOUNCE_MS = 500
 
 /**
@@ -143,7 +146,11 @@ export default function ClassifiedToolbar({ facets }: { facets: ClassifiedFacets
       <Input
         type="search"
         aria-label="Buscar en clasificados"
-        placeholder="Buscá por modelo, repuesto o palabra clave…"
+        placeholder={
+          categories.some((c) => c.vehicleFields)
+            ? 'Buscá por modelo, repuesto o palabra clave…'
+            : 'Buscá por título o palabra clave…'
+        }
         value={q}
         onChange={(e) => setQ(e.target.value)}
         iconLeft={<Search size={15} aria-hidden="true" />}
@@ -175,7 +182,7 @@ export default function ClassifiedToolbar({ facets }: { facets: ClassifiedFacets
             aria-label="Ordenar"
             value={currentSort}
             onChange={(e) => update({ sort: e.target.value === 'newest' ? null : e.target.value })}
-            options={SORT_OPTIONS}
+            options={categories.some((c) => c.vehicleFields) ? SORT_OPTIONS : SORT_OPTIONS.filter((o) => !VEHICLE_SORTS.has(o.value))}
           />
         </label>
       </div>

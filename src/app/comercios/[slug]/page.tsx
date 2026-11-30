@@ -13,7 +13,8 @@ import { Avatar } from '../../components/ui/Avatar'
 import DealershipInventory from './DealershipInventory'
 import { pinOf, placeLabel } from '@/lib/location'
 import MapView from '../../components/map/MapView'
-import { IS_NAUTI } from '@/lib/tenant'
+import { BIZ, IS_TODOMOTOR, SITE_CONFIG } from '@/lib/tenant'
+import ClassifiedCard from '../../components/ClassifiedCard'
 
 interface PageProps {
   params: Promise<{ slug: string }>
@@ -34,7 +35,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const title = `${dealership.name}${dealership.city ? ` — ${dealership.city}` : ''}`
   const description =
     dealership.description?.replace(/\s+/g, ' ').trim().slice(0, 160) ||
-    `${IS_NAUTI ? 'Avisos' : 'Vehículos en venta'} de ${dealership.name}${dealership.city ? ` en ${dealership.city}` : ''}.`
+    `${SITE_CONFIG.copy.storefronts.listingsWord} de ${dealership.name}${dealership.city ? ` en ${dealership.city}` : ''}.`
 
   return {
     title,
@@ -59,6 +60,13 @@ export default async function DealershipPage({ params }: PageProps) {
     limit: 12,
     revalidate: 300,
   }).catch(() => ({ data: [], meta: { total: 0, page: 1, lastPage: 1 } }))
+  // An artist's portfolio keeps what already sold. A failure only drops the
+  // section: the live work above is what the page is for.
+  const sold = SITE_CONFIG.features.soldWorks
+    ? await fetchClassifieds({ dealership: slug, status: 'sold', limit: 24, revalidate: 300 })
+        .then((r) => r.data)
+        .catch(() => [])
+    : []
 
   const pin = pinOf(dealership)
   const contactPoints = [
@@ -75,7 +83,7 @@ export default async function DealershipPage({ params }: PageProps) {
   const hasStorefrontAddress = Boolean(dealership.address && dealership.phone)
   const businessJsonLd = {
     '@context': 'https://schema.org',
-    '@type': hasStorefrontAddress ? 'AutoDealer' : 'Organization',
+    '@type': hasStorefrontAddress ? (IS_TODOMOTOR ? 'AutoDealer' : 'LocalBusiness') : 'Organization',
     name: dealership.name,
     url: absoluteUrl(`/comercios/${slug}`),
     ...(dealership.description && { description: dealership.description }),
@@ -100,7 +108,7 @@ export default async function DealershipPage({ params }: PageProps) {
     '@type': 'BreadcrumbList',
     itemListElement: [
       { '@type': 'ListItem', position: 1, name: 'Inicio', item: SITE_URL },
-      { '@type': 'ListItem', position: 2, name: 'Comercios', item: absoluteUrl('/comercios') },
+      { '@type': 'ListItem', position: 2, name: BIZ.Many, item: absoluteUrl('/comercios') },
       { '@type': 'ListItem', position: 3, name: dealership.name },
     ],
   }
@@ -111,7 +119,7 @@ export default async function DealershipPage({ params }: PageProps) {
       <JsonLd data={breadcrumbJsonLd} />
 
       <nav className="iv__crumb mb-4">
-        <Link href="/comercios">Comercios</Link>
+        <Link href="/comercios">{BIZ.Many}</Link>
         <span>/</span>
         <span>{dealership.name}</span>
       </nav>
@@ -187,10 +195,22 @@ export default async function DealershipPage({ params }: PageProps) {
           <ClassifiedList
             classifieds={initial.data}
             emptyTitle="Todavía no hay avisos publicados"
-            emptyDescription="Este comercio no tiene avisos activos por ahora."
+            emptyDescription="Por ahora no hay publicaciones activas."
           />
         }
       />
+
+      {sold.length > 0 && (
+        <section className="mt-10" aria-labelledby="sold-works">
+          <h2 id="sold-works" className="font-display text-xl font-bold text-ink mb-1">Vendidas</h2>
+          <p className="text-sm text-muted mb-4">Obras que ya encontraron dueño. Escribile si querés algo parecido.</p>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            {sold.map((c) => (
+              <ClassifiedCard key={c.id} classified={c} />
+            ))}
+          </div>
+        </section>
+      )}
     </div>
   )
 }

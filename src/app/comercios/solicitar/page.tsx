@@ -10,7 +10,7 @@ import RequireAuth from '../../components/RequireAuth'
 import { useAuth } from '../../components/AuthProvider'
 import { Button } from '../../components/ui/Button'
 import { Input, Textarea } from '../../components/ui/Input'
-import { BIZ, IS_NAUTI } from '@/lib/tenant'
+import { BIZ, SITE_CONFIG } from '@/lib/tenant'
 import { Select } from '../../components/ui/Select'
 import MapPicker from '../../components/map/MapPicker'
 import { UY_DEPARTMENTS, UY_DEPARTMENT_CENTERS, type LatLng } from '@/lib/location'
@@ -44,7 +44,7 @@ function ApplyInner() {
       <div className="max-w-2xl mx-auto px-4 py-20 text-center space-y-4">
         <h1 className="font-display text-2xl font-bold text-ink">
           {existing.status === 'approved'
-            ? `Ya tenés un ${BIZ.one}`
+            ? `Ya tenés un ${BIZ.account}`
             : existing.status === 'pending'
               ? 'Tu solicitud está en revisión'
               : 'Tu cuenta está suspendida'}
@@ -71,7 +71,7 @@ function ApplyInner() {
 
     const trimmedName = name.trim()
     if (!trimmedName) {
-      setError(`Poné el nombre de tu ${BIZ.one}.`)
+      setError(`Poné el nombre de tu ${BIZ.account}.`)
       return
     }
     if (trimmedName.length > 80) {
@@ -109,15 +109,13 @@ function ApplyInner() {
         <nav className="iv__crumb mb-3">
           <Link href="/clasificados">Clasificados</Link>
           <span>/</span>
-          <span>Registrar {BIZ.one}</span>
+          <span>Registrar {BIZ.account}</span>
         </nav>
         <h1 className="font-display text-3xl font-bold text-ink" style={{ letterSpacing: '-0.03em' }}>
-          Registrá tu {BIZ.one}
+          Registrá tu {BIZ.account}
         </h1>
         <p className="text-sm text-muted mt-2">
-          {IS_NAUTI
-            ? 'Tu inventario pasa a tener vidriera propia con tu marca y podés subir más fotos por aviso.'
-            : 'Tu inventario pasa a tener vidriera propia, tus avisos no vencen y podés subir más fotos por vehículo.'} Revisamos cada solicitud a mano.
+          {SITE_CONFIG.copy.storefronts.perks} Revisamos cada solicitud a mano.
         </p>
       </div>
 
@@ -138,7 +136,7 @@ function ApplyInner() {
             value={name}
             onChange={(e) => setName(e.target.value)}
             maxLength={80}
-            placeholder={IS_NAUTI ? 'Ej. Náutica del Este' : 'Ej. Autos del Sur'}
+            placeholder={SITE_CONFIG.copy.storefronts.namePlaceholder}
             hint="Así te van a ver los compradores, y define la dirección de tu vidriera."
           />
 
@@ -148,7 +146,7 @@ function ApplyInner() {
             onChange={(e) => setDescription(e.target.value)}
             maxLength={1000}
             rows={4}
-            placeholder={`Contá a qué se dedica tu ${BIZ.one}.`}
+            placeholder={SITE_CONFIG.copy.storefronts.descriptionPlaceholder}
           />
 
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
@@ -165,7 +163,7 @@ function ApplyInner() {
               value={city}
               onChange={(e) => setCity(e.target.value)}
               maxLength={100}
-              placeholder={IS_NAUTI ? 'Ej. Punta del Este' : 'Ej. Montevideo'}
+              placeholder={SITE_CONFIG.copy.cityPlaceholder}
             />
             <Input
               label="Dirección"
@@ -173,13 +171,13 @@ function ApplyInner() {
               value={address}
               onChange={(e) => setAddress(e.target.value)}
               maxLength={200}
-              placeholder={IS_NAUTI ? 'Ej. Puerto, muelle 3' : 'Ej. Av. Italia 1234'}
+              placeholder={SITE_CONFIG.copy.storefronts.addressPlaceholder}
             />
           </div>
 
           <div>
             <p className="tm-field__label mb-2">Ubicación en el mapa</p>
-            <MapPicker value={pin} onChange={setPin} subject={`tu ${BIZ.one}`} focus={UY_DEPARTMENT_CENTERS[department] ?? null} />
+            <MapPicker value={pin} onChange={setPin} subject={`tu ${BIZ.account}`} focus={UY_DEPARTMENT_CENTERS[department] ?? null} />
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">

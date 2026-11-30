@@ -5,7 +5,7 @@ import { useState, useRef, useEffect } from 'react'
 import { Menu, X } from 'lucide-react'
 import { useModule, useSiteNav } from '../SiteSettingsProvider'
 
-export default function NautiMobileNav() {
+export default function PortalMobileNav() {
   const nav = useSiteNav()
   const classifieds = useModule('classifieds')
   const [open, setOpen] = useState(false)

@@ -21,6 +21,7 @@
 @import "./styles/consent.css";
 @import "./styles/ads.css";
 @import "./styles/nauti.css";
+@import "./styles/cuadra.css";
 
 /* Map design-system tokens to Tailwind utilities
    (bg-surface, text-muted, border-line, font-display, …) */
