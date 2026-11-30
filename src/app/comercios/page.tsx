@@ -5,16 +5,13 @@ import { fetchDealerships } from '@/lib/dealerships-api'
 import { absoluteUrl } from '@/lib/site'
 import JsonLd from '../components/JsonLd'
 import { Avatar } from '../components/ui/Avatar'
-import { BIZ, IS_NAUTI, SITE_CONFIG } from '@/lib/tenant'
+import { BIZ, SITE_CONFIG } from '@/lib/tenant'
 import { placeLabel } from '@/lib/location'
 
 export const revalidate = 300
 
 const TITLE = `${BIZ.Many} en Uruguay`
-const DESCRIPTION =
-  IS_NAUTI
-    ? `Náuticas, brokers, guarderías y servicios con vidriera en ${SITE_CONFIG.name}. Mirá su inventario completo y contactalos directo.`
-    : 'Concesionarias, automotoras y comercios con vidriera en TodoMotor. Mirá su inventario completo y contactalos directo.'
+const DESCRIPTION = SITE_CONFIG.copy.storefronts.indexDescription
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -55,10 +52,10 @@ export default async function DealershipsPage() {
         <div className="iv__empty">
           <h3 className="font-display text-lg font-bold text-ink mb-2">Todavía no hay {BIZ.many}</h3>
           <p className="text-sm text-muted mb-6">
-            Si tenés uno, registralo y publicá tu inventario con vidriera propia.
+            {SITE_CONFIG.copy.storefronts.emptyHint}
           </p>
           <Link href="/comercios/solicitar" className="tm-btn tm-btn--md">
-            Registrá tu {BIZ.one}
+            Registrá tu {BIZ.account}
           </Link>
         </div>
       ) : (

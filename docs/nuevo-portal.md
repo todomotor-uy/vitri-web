@@ -55,12 +55,13 @@ Los superadmins salen de `SUPERADMIN_EMAILS` en Railway. Los admins de cada siti
 
 Hasta la fase 4 del plan de Vitri, la marca todavía vive en código. Para un sitio nuevo:
 
-- [`src/lib/tenant.ts`](../src/lib/tenant.ts): agregar el `TenantId`, su `SiteConfig` (nombre, `shortName`, títulos, descripción, `defaultUrl`, email de contacto, logo, menú, `features` de respaldo) y la lógica que elige el config según `NEXT_PUBLIC_TENANT`.
+- [`src/lib/tenant.ts`](../src/lib/tenant.ts): agregar el `TenantId` y su `SiteConfig` (nombre, `shortName`, títulos, descripción, `defaultUrl`, email de contacto, logo, menú, `features` de respaldo, `copy` con los textos de cada pantalla y `theme` con los colores de las imágenes OG y el manifest) en `CONFIGS`. Las pantallas leen los textos de `SITE_CONFIG.copy`: no hace falta tocarlas.
 - Tema: `src/app/styles/<marca>.css`, aplicado con `data-tenant` en [`layout.tsx`](../src/app/layout.tsx).
 - Logo: componente en `src/app/components/<marca>/` y `public/brand/<marca>-mark.svg`. El ícono de las imágenes OG está en [`src/lib/og.tsx`](../src/lib/og.tsx).
-- Portada, header y footer propios si hacen falta (ver `components/nauti/`).
-- Hoy varias pantallas preguntan `IS_NAUTI` para textos y casos especiales. Para un tercer sitio hay que generalizarlo: `git grep -n IS_NAUTI src` da la lista (manifest, robots, sitemap, OG, blog, clasificados, comercios, etc.).
-- [`scripts/vercel-ignore.sh`](../scripts/vercel-ignore.sh) solo conoce los sitios `todomotor` y `nauti` (y el panel `superadmin`): sumar la marca nueva y sus carpetas exclusivas.
+- Todo sitio que no es TodoMotor usa el header, footer y sitemap de portal (`components/portal/`, `IS_TODOMOTOR`). Sumar su logo en [`BrandLogo`](../src/app/components/portal/BrandLogo.tsx) y su marca en `MARKS` de `og.tsx`.
+- Portada propia en `components/<marca>/` y una línea en [`page.tsx`](../src/app/page.tsx) (ver `components/nauti/` y `components/cuadra/`).
+- Rubros de respaldo en `FALLBACK_CATEGORIES` de [`site-settings.ts`](../src/lib/site-settings.ts), iguales a los que arranca la API para su vertical.
+- [`scripts/vercel-ignore.sh`](../scripts/vercel-ignore.sh) conoce los sitios `todomotor`, `nauti` y `cuadra` (y el panel `superadmin`): sumar la marca nueva y sus carpetas exclusivas.
 
 Probar en local con `NEXT_PUBLIC_TENANT=<id>` y `NEXT_PUBLIC_API_URL=https://api.todomotor.uy`.
 

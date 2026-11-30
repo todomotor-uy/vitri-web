@@ -3,16 +3,16 @@ import { Plus } from 'lucide-react'
 import { getSiteSettings } from '@/lib/site-settings.server'
 import { hasModule, siteNav } from '@/lib/site-settings'
 import UserMenu from '../UserMenu'
-import { NautiLogo } from './NautiLogo'
-import NautiMobileNav from './NautiMobileNav'
+import { BrandLogo } from './BrandLogo'
+import PortalMobileNav from './PortalMobileNav'
 
-/** Header without the catalogue: no vehicle search, compare or saved list. */
-export default async function NautiHeader() {
+/** Header of a site without the catalogue: no vehicle search, compare or saved list. */
+export default async function PortalHeader() {
   const settings = await getSiteSettings()
   return (
     <header className="k-header">
       <div className="k-header__in">
-        <NautiLogo size={22} className="k-logo" />
+        <BrandLogo size={22} className="k-logo" />
         <nav className="k-nav">
           {siteNav(settings).map((l) => (
             <Link key={l.href} href={l.href}>{l.label}</Link>
@@ -27,7 +27,7 @@ export default async function NautiHeader() {
             </Link>
           )}
           <UserMenu />
-          <NautiMobileNav />
+          <PortalMobileNav />
         </div>
       </div>
     </header>

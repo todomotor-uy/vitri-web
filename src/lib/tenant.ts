@@ -11,11 +11,13 @@
  * call down with it. So the header is only sent when the tenant is explicit.
  */
 
-export type TenantId = 'todomotor-uy' | 'nauti-uy'
+export type TenantId = 'todomotor-uy' | 'nauti-uy' | 'cuadra-uy'
 
 const RAW_TENANT = process.env.NEXT_PUBLIC_TENANT?.trim() || ''
 
-export const TENANT_ID: TenantId = RAW_TENANT === 'nauti-uy' ? 'nauti-uy' : 'todomotor-uy'
+const TENANT_IDS: TenantId[] = ['todomotor-uy', 'nauti-uy', 'cuadra-uy']
+
+export const TENANT_ID: TenantId = TENANT_IDS.find((t) => t === RAW_TENANT) ?? 'todomotor-uy'
 
 /** Headers that tell the API which site a request belongs to. */
 export function tenantHeader(): Record<string, string> {
@@ -37,11 +39,92 @@ export interface SiteFeatures {
   ads: boolean
   /** The events calendar at /eventos. */
   events: boolean
+  /**
+   * A storefront page also shows what it has sold, under its live listings:
+   * for an artist, sold work is part of the portfolio. Elsewhere, sold
+   * listings leave the site.
+   */
+  soldWorks?: boolean
+}
+
+/** OG card text: small eyebrow, headline and a line under it. */
+export interface OgCopy {
+  alt: string
+  eyebrow: string
+  title: string
+  subtitle: string
+}
+
+/**
+ * Every piece of running text that changes from one site to another. Pages
+ * read it from here instead of asking which site they are on.
+ */
+export interface SiteCopy {
+  /** Social description in the root layout. */
+  ogDescription: string
+  homeOg: OgCopy
+  footerBlurb: string
+  /** After "© 2026 Name ·" in the footer. */
+  footerTagline: string
+  /** The 404 line ends with "Volvé al inicio o buscá …". */
+  notFoundSearch: string
+  blog: {
+    /** Menu, admin and <title> name of the news section. */
+    title: string
+    description: string
+    /** "Artículos y novedades sobre <tag> en <market>." */
+    market: string
+    kicker: string
+    heading: string
+    intro: string
+    og: OgCopy
+    feedTitle: string
+  }
+  classifieds: {
+    /** H1 of /clasificados (the menu may call it something else). */
+    heading: string
+    /** After the count: "12 avisos entre usuarios". */
+    countNoun: string
+    publishCta: string
+    /** Footer link to the whole listing. */
+    allLink: string
+    title: string
+    description: string
+    /** After "N avisos entre usuarios ·". */
+    summary: string
+    titlePlaceholder: string
+    descriptionPlaceholder: string
+  }
+  cityPlaceholder: string
+  storefronts: {
+    /** Meta description of /comercios. */
+    indexDescription: string
+    /** What approval gives, on /comercios/solicitar. */
+    perks: string
+    /** What approval gives, for the admin reviewing requests. */
+    adminPerks: string
+    namePlaceholder: string
+    addressPlaceholder: string
+    /** "<word> de <name>", the fallback description of a storefront page. */
+    listingsWord: string
+    /** Under "Todavía no hay …" on an empty /comercios. */
+    emptyHint: string
+    /** Placeholder of the description on the request form. */
+    descriptionPlaceholder: string
+  }
+}
+
+/** Colours outside CSS: OG images and the web manifest. */
+export interface SiteTheme {
+  accent: string
+  background: string
+  /** Favicon and manifest icon. Nil keeps the file-based app/icon.svg. */
+  icon?: string
 }
 
 export interface SiteConfig {
   id: TenantId
-  brand: 'todomotor' | 'nauti'
+  brand: 'todomotor' | 'nauti' | 'cuadra'
   name: string
   /** The brand on its own, for running text ("con vidriera en TodoMotor"). */
   shortName: string
@@ -55,9 +138,15 @@ export interface SiteConfig {
   logo: [string, string]
   nav: NavLink[]
   features: SiteFeatures
-  /** What the site calls a business account. Running text (BIZ) treats it as masculine: "un comercio". */
-  dealershipLabel: { plural: string; singular: string }
+  /**
+   * What the site calls a business account. Running text (BIZ) treats it as
+   * masculine: "un comercio". `account` is the noun for "Registrá tu …" when
+   * the singular names a person rather than a thing ("perfil de artista").
+   */
+  dealershipLabel: { plural: string; singular: string; account?: string }
   rssTitle: string
+  copy: SiteCopy
+  theme: SiteTheme
 }
 
 const TODOMOTOR: SiteConfig = {
@@ -82,6 +171,59 @@ const TODOMOTOR: SiteConfig = {
   features: { catalog: true, guide: true, compare: true, saved: true, dealerships: true, ads: true, events: false },
   dealershipLabel: { plural: 'Comercios', singular: 'Comercio' },
   rssTitle: 'Noticias del Motor — TodoMotor Uruguay',
+  copy: {
+    ogDescription: 'Fichas técnicas de vehículos en Uruguay',
+    homeOg: {
+      alt: 'TodoMotor Uruguay — Fichas técnicas de vehículos',
+      eyebrow: 'Uruguay',
+      title: 'Fichas técnicas de autos, SUVs, camionetas y motos',
+      subtitle: 'Especificaciones, precios y equipamiento del mercado uruguayo.',
+    },
+    footerBlurb: '',
+    footerTagline: 'Fichas técnicas de vehículos',
+    notFoundSearch: 'un vehículo',
+    blog: {
+      title: 'Noticias del Motor',
+      description: 'Las últimas tendencias, lanzamientos y noticias del mundo automotor en Uruguay.',
+      market: 'el mercado automotor uruguayo',
+      kicker: 'Blog del Motor',
+      heading: 'Noticias y novedades del motor en Uruguay',
+      intro:
+        'Contexto para comprar mejor: lanzamientos, impuestos, normativa y guías del mercado automotor uruguayo.',
+      og: {
+        alt: 'Noticias del motor en Uruguay — TodoMotor',
+        eyebrow: 'Blog del Motor',
+        title: 'Noticias y novedades del motor en Uruguay',
+        subtitle: 'Lanzamientos, precios, impuestos y guías para comprar mejor.',
+      },
+      feedTitle: 'Noticias del Motor',
+    },
+    classifieds: {
+      heading: 'Clasificados',
+      countNoun: 'avisos entre usuarios',
+      publishCta: 'Publicá tu aviso',
+      allLink: 'Todos los clasificados',
+      title: 'Clasificados de vehículos, repuestos y accesorios',
+      description:
+        'Avisos entre usuarios en Uruguay: autos, motos, camionetas, repuestos y accesorios. Publicá tu aviso gratis.',
+      summary: 'vehículos, repuestos y accesorios',
+      titlePlaceholder: 'Ej. Honda Civic 2020 impecable',
+      descriptionPlaceholder: 'Detalles del vehículo, kilometraje, estado, etc.',
+    },
+    cityPlaceholder: 'Ej. Montevideo',
+    storefronts: {
+      indexDescription:
+        'Concesionarias, automotoras y comercios con vidriera en TodoMotor. Mirá su inventario completo y contactalos directo.',
+      perks: 'Tu inventario pasa a tener vidriera propia, tus avisos no vencen y podés subir más fotos por vehículo.',
+      adminPerks: 'Aprobar le da vidriera propia, avisos que no vencen y más fotos por vehículo.',
+      namePlaceholder: 'Ej. Autos del Sur',
+      addressPlaceholder: 'Ej. Av. Italia 1234',
+      listingsWord: 'Vehículos en venta',
+      emptyHint: 'Si tenés uno, registralo y publicá tu inventario con vidriera propia.',
+      descriptionPlaceholder: 'Contá a qué se dedica tu comercio.',
+    },
+  },
+  theme: { accent: '#1F4FE0', background: '#F6F8FB' },
 }
 
 const NAUTI: SiteConfig = {
@@ -106,11 +248,158 @@ const NAUTI: SiteConfig = {
   features: { catalog: false, guide: false, compare: false, saved: false, dealerships: true, ads: false, events: true },
   dealershipLabel: { plural: 'Comercios', singular: 'Comercio' },
   rssTitle: 'Noticias náuticas — Cardinal Sur',
+  copy: {
+    ogDescription: 'Clasificados y noticias de la náutica uruguaya',
+    homeOg: {
+      alt: 'Cardinal Sur — Clasificados y noticias de la náutica uruguaya',
+      eyebrow: 'Náutica en Uruguay',
+      title: 'Lanchas, veleros y motos de agua: comprá y vendé',
+      subtitle: 'Clasificados gratis y noticias de la náutica uruguaya.',
+    },
+    footerBlurb: 'Clasificados y noticias de la náutica uruguaya. Lanchas, veleros, motos de agua y todo lo que flota.',
+    footerTagline: 'Náutica en Uruguay',
+    notFoundSearch: 'en los clasificados',
+    blog: {
+      title: 'Novedades',
+      description: 'Regatas, temporada, novedades y guías para navegar en Uruguay.',
+      market: 'la náutica uruguaya',
+      kicker: 'Novedades',
+      heading: 'Noticias y novedades de la náutica en Uruguay',
+      intro:
+        'Regatas, temporada, puertos, normativa y guías para comprar, mantener y disfrutar tu embarcación.',
+      og: {
+        alt: 'Noticias náuticas en Uruguay — Cardinal Sur',
+        eyebrow: 'Blog náutico',
+        title: 'Noticias y novedades de la náutica en Uruguay',
+        subtitle: 'Regatas, temporada, puertos y guías para navegar.',
+      },
+      feedTitle: 'Noticias náuticas',
+    },
+    classifieds: {
+      heading: 'Clasificados',
+      countNoun: 'avisos entre usuarios',
+      publishCta: 'Publicá tu aviso',
+      allLink: 'Todos los clasificados',
+      title: 'Clasificados náuticos: lanchas, veleros y motos de agua',
+      description:
+        'Avisos náuticos en Uruguay: lanchas, veleros, motos de agua, motores, equipamiento y amarres. Publicá tu aviso gratis.',
+      summary: 'embarcaciones, motores y equipamiento',
+      titlePlaceholder: 'Ej. Lancha 19 pies con motor fuera de borda',
+      descriptionPlaceholder: 'Estado, equipamiento, horas de motor, qué incluye, etc.',
+    },
+    cityPlaceholder: 'Ej. Punta del Este',
+    storefronts: {
+      indexDescription:
+        'Náuticas, brokers, guarderías y servicios con vidriera en Cardinal Sur. Mirá su inventario completo y contactalos directo.',
+      perks: 'Tu inventario pasa a tener vidriera propia con tu marca y podés subir más fotos por aviso.',
+      adminPerks: 'Aprobar le da vidriera propia y más fotos por aviso.',
+      namePlaceholder: 'Ej. Náutica del Este',
+      addressPlaceholder: 'Ej. Puerto, muelle 3',
+      listingsWord: 'Avisos',
+      emptyHint: 'Si tenés uno, registralo y publicá tu inventario con vidriera propia.',
+      descriptionPlaceholder: 'Contá a qué se dedica tu comercio.',
+    },
+  },
+  theme: { accent: '#0E7C86', background: '#F4F8F9', icon: '/brand/nauti-mark.svg' },
 }
 
-export const SITE_CONFIG: SiteConfig = TENANT_ID === 'nauti-uy' ? NAUTI : TODOMOTOR
+/**
+ * Cuadra: photographers, painters and artisans showing and selling their own
+ * work. A listing is a piece; an artist's storefront is their portfolio. The
+ * print service is not code: it is a storefront like any other.
+ */
+const CUADRA: SiteConfig = {
+  id: 'cuadra-uy',
+  brand: 'cuadra',
+  name: 'Cuadra',
+  shortName: 'Cuadra',
+  title: 'Cuadra | Fotografía, arte y artesanías de Uruguay',
+  description:
+    'Fotógrafos, artistas y artesanos uruguayos muestran y venden su trabajo. Fotografía, cuadros, cerámica, textiles y decoración, con contacto directo con quien lo hace.',
+  keywords:
+    'fotografía uruguay, artesanías uruguay, cuadros en venta, arte uruguayo, fotógrafos uruguayos, cerámica, decoración',
+  defaultUrl: 'https://cuadra.uy',
+  contactEmail: 'contacto@cuadra.uy',
+  logo: ['cuadra', '.'],
+  nav: [
+    { href: '/clasificados', label: 'Obras' },
+    { href: '/comercios', label: 'Artistas' },
+    { href: '/eventos', label: 'Ferias y muestras' },
+    { href: '/blog', label: 'Novedades' },
+  ],
+  features: {
+    catalog: false, guide: false, compare: false, saved: false, dealerships: true, ads: false, events: true,
+    soldWorks: true,
+  },
+  dealershipLabel: { plural: 'Artistas', singular: 'Artista', account: 'perfil de artista' },
+  rssTitle: 'Novedades — Cuadra',
+  copy: {
+    ogDescription: 'Fotografía, arte y artesanías de autores uruguayos',
+    homeOg: {
+      alt: 'Cuadra — Fotografía, arte y artesanías de Uruguay',
+      eyebrow: 'Hecho en Uruguay',
+      title: 'Fotografía, arte y artesanías de quienes las hacen',
+      subtitle: 'Fotógrafos, artistas y artesanos publican su trabajo gratis. Contacto directo.',
+    },
+    footerBlurb:
+      'Fotógrafos, artistas y artesanos uruguayos muestran y venden su trabajo. Sin intermediarios: hablás directo con quien lo hace.',
+    footerTagline: 'Arte y oficio en Uruguay',
+    notFoundSearch: 'entre las obras',
+    blog: {
+      title: 'Novedades',
+      description: 'Entrevistas, ferias, muestras y guías para fotógrafos, artistas y artesanos en Uruguay.',
+      market: 'el arte y las artesanías de Uruguay',
+      kicker: 'Novedades',
+      heading: 'Arte, fotografía y oficio en Uruguay',
+      intro: 'Entrevistas con autores, ferias y muestras, y guías para mostrar, cuidar y vender tu trabajo.',
+      og: {
+        alt: 'Novedades de arte y artesanías en Uruguay — Cuadra',
+        eyebrow: 'Novedades',
+        title: 'Arte, fotografía y oficio en Uruguay',
+        subtitle: 'Entrevistas, ferias, muestras y guías para autores.',
+      },
+      feedTitle: 'Novedades',
+    },
+    classifieds: {
+      heading: 'Obras',
+      countNoun: 'obras publicadas',
+      publishCta: 'Publicá tu obra',
+      allLink: 'Todas las obras',
+      title: 'Obras en venta: fotografía, cuadros y artesanías',
+      description:
+        'Fotografía, cuadros, láminas, cerámica, textiles y decoración de autores uruguayos. Publicá tu obra gratis y vendé directo.',
+      summary: 'fotografía, arte y artesanías',
+      titlePlaceholder: 'Ej. Faro de José Ignacio, copia firmada 40×60',
+      descriptionPlaceholder: 'Técnica, medidas, materiales, edición o tiraje, si va con marco, envíos, etc.',
+    },
+    cityPlaceholder: 'Ej. Montevideo',
+    storefronts: {
+      indexDescription:
+        'Fotógrafos, artistas, artesanos y talleres con portfolio en Cuadra. Mirá todo su trabajo y contactalos directo.',
+      perks: 'Tu trabajo pasa a tener un portfolio propio con tu nombre y podés subir más fotos por obra.',
+      adminPerks: 'Aprobar le da portfolio propio y más fotos por obra.',
+      namePlaceholder: 'Ej. Taller Mar de Fondo',
+      addressPlaceholder: 'Ej. Ciudad Vieja, taller con cita previa',
+      listingsWord: 'Obras',
+      emptyHint: 'Si hacés fotos, cuadros o artesanías, pedí tu perfil y mostrá todo tu trabajo en un solo lugar.',
+      descriptionPlaceholder: 'Contá qué hacés, con qué técnicas y materiales, y dónde se puede ver tu trabajo.',
+    },
+  },
+  theme: { accent: '#C24F35', background: '#FFF7F3', icon: '/brand/cuadra-mark.svg' },
+}
+
+const CONFIGS: Record<TenantId, SiteConfig> = { 'todomotor-uy': TODOMOTOR, 'nauti-uy': NAUTI, 'cuadra-uy': CUADRA }
+
+export const SITE_CONFIG: SiteConfig = CONFIGS[TENANT_ID]
 
 export const IS_NAUTI = SITE_CONFIG.brand === 'nauti'
+export const IS_CUADRA = SITE_CONFIG.brand === 'cuadra'
+/**
+ * TodoMotor is the one site built around the vehicle catalogue: its own home,
+ * header, footer and sitemap. Every other site is a portal (news, calendar,
+ * listings, storefronts) and shares those.
+ */
+export const IS_TODOMOTOR = SITE_CONFIG.brand === 'todomotor'
 
 /** What this site calls a business account, ready for running text. */
 export const BIZ = {
@@ -118,4 +407,6 @@ export const BIZ = {
   many: SITE_CONFIG.dealershipLabel.plural.toLowerCase(),
   One: SITE_CONFIG.dealershipLabel.singular,
   Many: SITE_CONFIG.dealershipLabel.plural,
+  /** The account itself, for "Registrá tu …" and "Ya tenés un …". */
+  account: SITE_CONFIG.dealershipLabel.account ?? SITE_CONFIG.dealershipLabel.singular.toLowerCase(),
 }

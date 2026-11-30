@@ -12,7 +12,7 @@ import {
 import { useCategories } from './SiteSettingsProvider'
 import { Button } from './ui/Button'
 import { Select } from './ui/Select'
-import { IS_NAUTI } from '@/lib/tenant'
+import { IS_TODOMOTOR } from '@/lib/tenant'
 import { UY_DEPARTMENTS } from '@/lib/location'
 
 const CURRENCIES = [
@@ -114,7 +114,7 @@ export default function ClassifiedFilters({ facets }: { facets: ClassifiedFacets
   // repuestos and accesorios where every listing would match anything.
   // Nauti has no vehicle categories, so none of these apply there.
   const showsVehicleFilters =
-    !IS_NAUTI &&
+    IS_TODOMOTOR &&
     (currentCategory === '' || ['cars', 'motorcycles', 'trucks'].includes(currentCategory))
 
   return (

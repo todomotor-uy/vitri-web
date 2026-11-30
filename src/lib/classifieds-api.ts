@@ -114,6 +114,8 @@ export interface FetchClassifiedsParams {
   maxMileage?: string
   /** Restricts the list to one approved storefront's inventory. */
   dealership?: string
+  /** 'sold' lists a storefront's sold work instead (needs `dealership`). */
+  status?: 'active' | 'sold'
   /** Price filtering only makes sense inside one currency; the API defaults to USD. */
   currency?: string
   minPrice?: string
@@ -145,6 +147,7 @@ export async function fetchClassifieds(
   if (params.maxYear) search.set('max_year', params.maxYear)
   if (params.maxMileage) search.set('max_mileage', params.maxMileage)
   if (params.dealership) search.set('dealership', params.dealership)
+  if (params.status) search.set('status', params.status)
   if (params.currency) search.set('currency', params.currency)
   if (params.minPrice) search.set('min_price', params.minPrice)
   if (params.maxPrice) search.set('max_price', params.maxPrice)

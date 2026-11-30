@@ -10,7 +10,7 @@
  * modules — so a deploy order mistake degrades to the old behaviour, never to
  * a site with nothing switched on.
  */
-import { IS_NAUTI, SITE_CONFIG, type NavLink } from '@/lib/tenant'
+import { SITE_CONFIG, type NavLink } from '@/lib/tenant'
 
 export type ModuleName = 'news' | 'events' | 'classifieds' | 'storefronts' | 'catalog' | 'ads'
 
@@ -57,6 +57,26 @@ const NAUTICAL_CATEGORIES: CategoryOption[] = [
   { key: 'other', label: 'Otros' },
 ]
 
+/** Mirrors the API's art starter set (models.artListingCategories). */
+const ART_CATEGORIES: CategoryOption[] = [
+  { key: 'photography', label: 'Fotografía' },
+  { key: 'paintings', label: 'Cuadros y pintura' },
+  { key: 'prints', label: 'Láminas e ilustración' },
+  { key: 'crafts', label: 'Artesanías' },
+  { key: 'ceramics', label: 'Cerámica' },
+  { key: 'textiles', label: 'Textiles' },
+  { key: 'jewelry', label: 'Joyería y accesorios' },
+  { key: 'decor', label: 'Decoración' },
+  { key: 'services', label: 'Servicios', neverExpires: true },
+  { key: 'other', label: 'Otros' },
+]
+
+const FALLBACK_CATEGORIES: Record<typeof SITE_CONFIG.brand, CategoryOption[]> = {
+  todomotor: AUTOMOTIVE_CATEGORIES,
+  nauti: NAUTICAL_CATEGORIES,
+  cuadra: ART_CATEGORIES,
+}
+
 function fallbackModules(): ModuleName[] {
   const f = SITE_CONFIG.features
   const m: ModuleName[] = ['news']
@@ -70,7 +90,7 @@ function fallbackModules(): ModuleName[] {
 
 export const FALLBACK_SETTINGS: SiteSettings = {
   modules: fallbackModules(),
-  categories: IS_NAUTI ? NAUTICAL_CATEGORIES : AUTOMOTIVE_CATEGORIES,
+  categories: FALLBACK_CATEGORIES[SITE_CONFIG.brand],
 }
 
 const isModule = (v: unknown): v is ModuleName => MODULES.some((m) => m.id === v)

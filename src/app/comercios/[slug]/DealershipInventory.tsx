@@ -9,6 +9,7 @@ import ClassifiedList from '../../components/ClassifiedList'
 import { Button } from '../../components/ui/Button'
 import { Input } from '../../components/ui/Input'
 import { Select } from '../../components/ui/Select'
+import { useCategories } from '../../components/SiteSettingsProvider'
 
 const SORT_OPTIONS = [
   { value: 'newest', label: 'Más recientes' },
@@ -17,6 +18,9 @@ const SORT_OPTIONS = [
   { value: 'year_desc', label: 'Año: más nuevo' },
   { value: 'mileage_asc', label: 'Menos kilómetros' },
 ]
+
+/** Year and mileage only sort vehicles: a site without vehicle categories leaves them out. */
+const VEHICLE_SORTS = new Set(['year_desc', 'year_asc', 'mileage_asc'])
 
 const TYPING_DEBOUNCE_MS = 400
 const PAGE_SIZE = 12
@@ -38,6 +42,7 @@ interface Props {
  * searchParams in it would make the whole page dynamic.
  */
 export default function DealershipInventory({ slug, initial, fallback }: Props) {
+  const categories = useCategories()
   const [touched, setTouched] = useState(false)
   const [q, setQ] = useState('')
   const [appliedQ, setAppliedQ] = useState('')
@@ -117,7 +122,7 @@ export default function DealershipInventory({ slug, initial, fallback }: Props) 
             aria-label="Ordenar"
             value={sort}
             onChange={(e) => setSort(e.target.value)}
-            options={SORT_OPTIONS}
+            options={categories.some((c) => c.vehicleFields) ? SORT_OPTIONS : SORT_OPTIONS.filter((o) => !VEHICLE_SORTS.has(o.value))}
           />
         </label>
       </div>

@@ -8,7 +8,7 @@ import {
   reviewDealership,
 } from '@/lib/dealerships-api'
 import { translateApiError } from '@/lib/api-error'
-import { IS_NAUTI } from '@/lib/tenant'
+import { SITE_CONFIG } from '@/lib/tenant'
 import { Button } from '../../components/ui/Button'
 import { Input } from '../../components/ui/Input'
 import { FilterChip } from '../../components/ui/FilterChip'
@@ -73,9 +73,7 @@ function ReviewInner() {
           Comercios
         </h1>
         <p className="text-sm text-muted mt-2">
-          {IS_NAUTI
-            ? 'Aprobar le da vidriera propia y más fotos por aviso.'
-            : 'Aprobar le da vidriera propia, avisos que no vencen y más fotos por vehículo.'}
+          {SITE_CONFIG.copy.storefronts.adminPerks}
         </p>
       </div>
 

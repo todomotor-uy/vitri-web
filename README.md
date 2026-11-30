@@ -1,6 +1,6 @@
 # Vitri Web
 
-El front de los portales que corren sobre [Vitri API](https://github.com/todomotor-uy/vitri-api): Novedades, clasificados y comercios, eventos y, donde corresponde, el catálogo de vehículos. Hoy sirve **TodoMotor** (todomotor.uy) y **Cardinal Sur** (cardinalsur.uy, ex Nauti).
+El front de los portales que corren sobre [Vitri API](https://github.com/todomotor-uy/vitri-api): Novedades, clasificados y comercios, eventos y, donde corresponde, el catálogo de vehículos. Hoy sirve **TodoMotor** (todomotor.uy), **Cardinal Sur** (cardinalsur.uy, ex Nauti) y **Cuadra** (fotografía, arte y artesanías; sin lanzar).
 
 Es una sola app de Next.js. Cada sitio es un proyecto de Vercel con el mismo repo y su propio `NEXT_PUBLIC_TENANT`:
 
@@ -8,11 +8,12 @@ Es una sola app de Next.js. Cada sitio es un proyecto de Vercel con el mismo rep
 |---|---|---|
 | TodoMotor | `fullmotor` | `todomotor-uy` (o vacío) |
 | Cardinal Sur | `nauti` | `nauti-uy` |
+| Cuadra | (a crear) | `cuadra-uy` |
 
 La configuración de cada sitio está repartida en dos lugares:
 
 - **En la API**, en la fila del sitio, editable desde **/admin/sitio**: qué módulos usa (Novedades, Eventos, Clasificados, Comercios, Catálogo de vehículos, Publicidad), sus rubros de clasificados y cuánto duran los avisos. El front la lee en [`src/lib/site-settings.server.ts`](src/lib/site-settings.server.ts). Un módulo apagado desaparece del menú y sus páginas dan 404. También viven ahí la moneda, el dominio y el hashtag.
-- **En [`src/lib/tenant.ts`](src/lib/tenant.ts)**: nombre, textos de SEO, menú y logo. Si la API no responde, los módulos y rubros también salen de acá.
+- **En [`src/lib/tenant.ts`](src/lib/tenant.ts)**: nombre, textos de SEO, menú, logo, colores y todos los textos que cambian de un sitio a otro (`copy`). Si la API no responde, los módulos y rubros también salen de acá.
 
 Para poner en línea un portal nuevo (dominio, Vercel, DNS, login de Google, correo y lanzamiento), seguir [docs/nuevo-portal.md](docs/nuevo-portal.md).
 

@@ -63,7 +63,7 @@ export default function AdminBlogPage() {
     }
   }
 
-  const title = SITE_CONFIG.brand === 'nauti' ? 'Novedades' : 'Blog'
+  const title = SITE_CONFIG.brand === 'todomotor' ? 'Blog' : SITE_CONFIG.copy.blog.title
 
   return (
     <div className="max-w-5xl mx-auto px-4 py-8 space-y-6">

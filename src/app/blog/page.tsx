@@ -6,13 +6,12 @@ import { absoluteUrl, SITE_LOGO, SITE_NAME, SITE_URL } from '@/lib/site'
 import BlogTagFilter from '@/app/components/BlogTagFilter'
 import InfiniteBlogList from '@/app/components/InfiniteBlogList'
 import JsonLd from '@/app/components/JsonLd'
-import { IS_NAUTI } from '@/lib/tenant'
+import { SITE_CONFIG } from '@/lib/tenant'
 
-const BLOG_TITLE = IS_NAUTI ? 'Novedades' : 'Noticias del Motor'
-const BLOG_DESCRIPTION = IS_NAUTI
-  ? 'Regatas, temporada, novedades y guías para navegar en Uruguay.'
-  : 'Las últimas tendencias, lanzamientos y noticias del mundo automotor en Uruguay.'
-const MARKET_LABEL = IS_NAUTI ? 'la náutica uruguaya' : 'el mercado automotor uruguayo'
+const BLOG = SITE_CONFIG.copy.blog
+const BLOG_TITLE = BLOG.title
+const BLOG_DESCRIPTION = BLOG.description
+const MARKET_LABEL = BLOG.market
 
 interface PageProps {
   searchParams: Promise<{ tag?: string; tags?: string }>
@@ -101,25 +100,9 @@ export default async function BlogPage({ searchParams }: PageProps) {
       {posts.length > 0 && <JsonLd data={itemListJsonLd} />}
 
       <div className="bl__head">
-        {IS_NAUTI ? (
-          <>
-            <span className="bl__kicker">Novedades</span>
-            <h1 className="bl__title">Noticias y novedades de la náutica en Uruguay</h1>
-            <p className="bl__sub">
-              Regatas, temporada, puertos, normativa y guías para comprar, mantener y disfrutar tu
-              embarcación.
-            </p>
-          </>
-        ) : (
-          <>
-            <span className="bl__kicker">Blog del Motor</span>
-            <h1 className="bl__title">Noticias y novedades del motor en Uruguay</h1>
-            <p className="bl__sub">
-              Contexto para comprar mejor: lanzamientos, impuestos, normativa y guías del mercado
-              automotor uruguayo.
-            </p>
-          </>
-        )}
+        <span className="bl__kicker">{BLOG.kicker}</span>
+        <h1 className="bl__title">{BLOG.heading}</h1>
+        <p className="bl__sub">{BLOG.intro}</p>
       </div>
 
       <div style={{ marginBottom: 24 }}>

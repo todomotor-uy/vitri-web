@@ -29,7 +29,7 @@ import { Select } from './ui/Select'
 import ClassifiedImageUploader from './ClassifiedImageUploader'
 import { translateApiError } from '@/lib/api-error'
 
-import { IS_NAUTI } from '@/lib/tenant'
+import { SITE_CONFIG } from '@/lib/tenant'
 import { UY_DEPARTMENTS, UY_DEPARTMENT_CENTERS, pinOf, type LatLng } from '@/lib/location'
 import MapPicker from './map/MapPicker'
 
@@ -328,7 +328,7 @@ export default function ClassifiedForm({ mode, initial, facets }: ClassifiedForm
           value={title}
           onChange={(e) => setTitle(e.target.value)}
           maxLength={120}
-          placeholder={IS_NAUTI ? 'Ej. Lancha 19 pies con motor fuera de borda' : 'Ej. Honda Civic 2020 impecable'}
+          placeholder={SITE_CONFIG.copy.classifieds.titlePlaceholder}
           hint={`${title.length}/120`}
           className="[&_.tm-field__hint]:font-mono"
         />
@@ -340,7 +340,7 @@ export default function ClassifiedForm({ mode, initial, facets }: ClassifiedForm
           onChange={(e) => setDescription(e.target.value)}
           maxLength={2000}
           rows={5}
-          placeholder={IS_NAUTI ? 'Estado, equipamiento, horas de motor, qué incluye, etc.' : 'Detalles del vehículo, kilometraje, estado, etc.'}
+          placeholder={SITE_CONFIG.copy.classifieds.descriptionPlaceholder}
           hint={`${description.length}/2000`}
           className="[&_.tm-field__hint]:font-mono"
         />
@@ -369,7 +369,7 @@ export default function ClassifiedForm({ mode, initial, facets }: ClassifiedForm
           value={city}
           onChange={(e) => setCity(e.target.value)}
           maxLength={100}
-          placeholder={IS_NAUTI ? 'Ej. Punta del Este' : 'Ej. Montevideo'}
+          placeholder={SITE_CONFIG.copy.cityPlaceholder}
         />
 
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">

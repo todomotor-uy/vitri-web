@@ -1,13 +1,13 @@
 import Link from 'next/link'
 import FeedbackButton from './FeedbackButton'
 import { Logo } from './ui/Logo'
-import { IS_NAUTI } from '@/lib/tenant'
-import NautiFooter from './nauti/NautiFooter'
+import { IS_TODOMOTOR } from '@/lib/tenant'
+import PortalFooter from './portal/PortalFooter'
 import { getSiteSettings } from '@/lib/site-settings.server'
 import { hasModule } from '@/lib/site-settings'
 
 export default async function SiteFooter() {
-  if (IS_NAUTI) return <NautiFooter />
+  if (!IS_TODOMOTOR) return <PortalFooter />
   const settings = await getSiteSettings()
   const on = (m: Parameters<typeof hasModule>[1]) => hasModule(settings, m)
   return (
