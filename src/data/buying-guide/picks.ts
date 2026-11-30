@@ -10,7 +10,7 @@
 
 import type { CuratedNode } from '@/lib/buying-guide/types'
 
-export const PICKS_UPDATED_AT = '2026-11-23'
+export const PICKS_UPDATED_AT = '2026-11-30'
 
 export const CURATED_PICKS: CuratedNode[] = [
   // ───────────────────────────── FAMILIA ─────────────────────────────
@@ -38,7 +38,7 @@ export const CURATED_PICKS: CuratedNode[] = [
     picks: [
       { slug: 'uy-toyota-corolla-cross-2025-hybrid-xei', why: ['Híbrido Toyota: consumo bajo y confiabilidad probada', '7 airbags y paquete Toyota Safety Sense', 'Baúl de 440 L y excelente reventa'] },
       { slug: 'uy-tesla-model-y-2026-premium-standard-range-rwd-63-kwh', why: ['Eléctrico con 466 km de autonomía', '9 airbags y control crucero adaptativo', 'Espacio de carga de 822 L y 299 hp'] },
-      { slug: 'uy-volkswagen-taos-2025-1-4-tsi-comfortline-a-t', why: ['Baúl de 530 L en 4,46 m de largo', '1.4 TSI de 150 hp con caja automática', '6 airbags y control crucero adaptativo'] },
+      { slug: 'uy-icaur-v27-reev-2026-2wd-2047-kwh', why: ['SUV de 5,05 m con baúl de 715 L', 'Eléctrico de autonomía extendida: 252 hp y 81 km en modo EV', '6 airbags, AEB, carril, crucero adaptativo y punto ciego'], note: 'Marca nueva (iCAUR), sin datos ACAU aún. Reemplazó a VW Taos (1 ADAS) el 2026-11-30.' },
       { slug: 'uy-chery-tiggo-7-csh-2025-15t-dht', why: ['Híbrido enchufable: 950 km de autonomía combinada', '7 airbags con AEB, carril y crucero adaptativo', 'Baúl de 510 L, cámara 360 y techo panorámico'] },
       { slug: 'uy-byd-song-plus-2025-gl', why: ['SUV mediano de 4,70 m con baúl de 574 L', 'Híbrido enchufable DM-i con 105 km eléctricos', '6 airbags, frenado autónomo y punto ciego'] },
     ],
@@ -92,17 +92,17 @@ export const CURATED_PICKS: CuratedNode[] = [
       { slug: 'uy-byd-yuan-plus-2025-gs', why: ['Eléctrico con 480 km de autonomía', '6 airbags, AEB, carril y punto ciego', '201 hp y baúl de 440 L'] },
       { slug: 'uy-leapmotor-b10-2026-life', why: ['Eléctrico de 440 km y 218 hp por 30.990', '7 airbags y ADAS completo', 'Baúl de 430 L y techo panorámico'] },
       { slug: 'uy-honda-wr-v-2025-ex-l-15-cvt', why: ['6 airbags, AEB, carril y crucero adaptativo', 'Confiabilidad Honda y consumo bajo', 'Interior en cuero y climatizador'] },
-      { slug: 'uy-volvo-ex30-2025-core-single-engine-e40-rwd-51-kwh', why: ['Eléctrico premium de 4,23 m con 272 hp', '7 airbags, AEB, carril y crucero adaptativo', 'Seguridad Volvo a precio de compacto generalista'] },
+      { slug: 'uy-hyundai-kona-hybrid-2027-limited-16-gdi-dct', why: ['Híbrido de 141 hp y 264 Nm con caja DCT', '7 airbags, AEB, carril, crucero adaptativo y punto ciego', 'Cámara 360, techo panorámico y asientos eléctricos', 'Baúl de 466 L en 4,36 m'] },
     ],
   },
   {
     use: 'ciudad', band: '45-70k',
     picks: [
       { slug: 'uy-kia-ev3-2025-light-2wd-long-range-81-4-kwh', why: ['Eléctrico con 605 km de autonomía', '6 airbags, AEB, carril, punto ciego y tráfico cruzado', 'Baúl de 541 L en 4,30 m'] },
-      { slug: 'uy-hyundai-kona-hybrid-2025-limited-16-gdi-dct', why: ['Híbrido de bajo consumo con caja DCT', '6 airbags y ADAS completo', 'Baúl de 466 L y techo panorámico'] },
       { slug: 'uy-mini-cooper-2025-se-favoured-542-kwh', why: ['Eléctrico de 218 hp y 402 km', 'Ícono urbano premium de 3,86 m', '6 airbags, AEB y asistente de carril'] },
       { slug: 'uy-honda-zr-v-2026-ehev-touring-20-ecvt', why: ['Híbrido e:HEV de 184 hp y 315 Nm', '7 airbags, carril, crucero adaptativo y punto ciego', 'Interior en cuero y climatizador'] },
       { slug: 'uy-hyundai-elexio-2026-ultimate-awd-88-kwh', why: ['Eléctrico de 540 km y 313 hp con tracción integral', '9 airbags, AEB, carril, crucero adaptativo y punto ciego', 'Cámara 360, head-up display y techo panorámico', 'Baúl de 506 L en 4,62 m'] },
+      { slug: 'uy-toyota-bz4x-2026-limited-2wd', why: ['Eléctrico Toyota de 221 hp con baúl de 452 L', '8 airbags, AEB, carril, crucero adaptativo y punto ciego', 'Techo panorámico, cuero y asientos calefaccionados'] },
     ],
   },
   {
