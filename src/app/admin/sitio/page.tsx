@@ -5,6 +5,7 @@ import { AlertCircle, ArrowDown, ArrowUp, CheckCircle, Plus, Trash2 } from 'luci
 import { fetchSiteSettings, updateSiteSettings, type AdminSiteSettings } from '@/lib/ops-api'
 import { MODULES, type CategoryOption, type ModuleName } from '@/lib/site-settings'
 import { translateApiError } from '@/lib/api-error'
+import { BIZ } from '@/lib/tenant'
 import { Button } from '../../components/ui/Button'
 import { Input } from '../../components/ui/Input'
 import { useAuth } from '../../components/AuthProvider'
@@ -85,6 +86,7 @@ export default function SiteSettingsPage() {
   const [rows, setRows] = useState<CategoryRow[]>([])
   const [listingDays, setListingDays] = useState('30')
   const [storefrontNeverExpire, setStorefrontNeverExpire] = useState(false)
+  const [verifiedOnly, setVerifiedOnly] = useState(false)
   const [error, setError] = useState<string | null>(null)
   const [saved, setSaved] = useState(false)
   const [saving, setSaving] = useState(false)
@@ -99,6 +101,7 @@ export default function SiteSettingsPage() {
     setRows(toRows(s.categories))
     setListingDays(String(s.listingDays))
     setStorefrontNeverExpire(s.storefrontListingsNeverExpire)
+    setVerifiedOnly(s.verifiedSellersOnly)
   }
 
   useEffect(() => {
@@ -122,8 +125,9 @@ export default function SiteSettingsPage() {
       })),
       listingDays: Number(listingDays),
       storefrontListingsNeverExpire: storefrontNeverExpire,
+      verifiedSellersOnly: verifiedOnly,
     }),
-    [name, hashtag, baseUrl, googleClientId, superAdmin, modules, rows, listingDays, storefrontNeverExpire]
+    [name, hashtag, baseUrl, googleClientId, superAdmin, modules, rows, listingDays, storefrontNeverExpire, verifiedOnly]
   )
 
   const dirty = useMemo(() => {
@@ -141,6 +145,7 @@ export default function SiteSettingsPage() {
       })),
       listingDays: loaded.listingDays,
       storefrontListingsNeverExpire: loaded.storefrontListingsNeverExpire,
+      verifiedSellersOnly: loaded.verifiedSellersOnly,
     }
     return JSON.stringify(before) !== JSON.stringify(payload)
   }, [loaded, payload, superAdmin])
@@ -280,6 +285,9 @@ export default function SiteSettingsPage() {
         </div>
         <Checkbox checked={storefrontNeverExpire} onChange={setStorefrontNeverExpire} disabled={!on('storefronts')}>
           Los avisos de los comercios aprobados no vencen
+        </Checkbox>
+        <Checkbox checked={verifiedOnly} onChange={setVerifiedOnly} disabled={!on('storefronts')}>
+          Para publicar, la cuenta tiene que estar verificada como {BIZ.one} (aprobada en {BIZ.Many})
         </Checkbox>
       </Card>
 

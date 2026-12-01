@@ -77,8 +77,8 @@ export default async function CuadraHome() {
             <span className="cu-hero__eyebrow">Hecho en Uruguay</span>
             <h1>Fotografía, arte y artesanías de quienes las hacen.</h1>
             <p>
-              Fotógrafos, artistas y artesanos publican su trabajo gratis. Mirá, elegí y hablá directo con
-              quien lo hizo.
+              Fotógrafos, artistas y artesanos verificados muestran y venden su trabajo. Mirá, elegí y hablá
+              directo con quien lo hizo.
             </p>
             <div className="cu-hero__ctas">
               {on('classifieds') && (
@@ -133,10 +133,10 @@ export default async function CuadraHome() {
           ) : (
             <div className="nh-empty">
               <strong>Todavía no hay obras publicadas</strong>
-              Sé el primero: publicar tu trabajo es gratis y lleva un par de minutos.
+              ¿Hacés fotos, cuadros o artesanías? Pedí tu perfil de artista y, una vez verificado, publicá tus obras.
               <div style={{ marginTop: 16 }}>
-                <Link href="/clasificados/nuevo" className="tm-btn">
-                  <Plus size={16} aria-hidden="true" /> Publicar una obra
+                <Link href="/comercios/solicitar" className="tm-btn">
+                  <Plus size={16} aria-hidden="true" /> Pedir mi perfil
                 </Link>
               </div>
             </div>
@@ -193,8 +193,8 @@ export default async function CuadraHome() {
             <div>
               <h2>¿Hacés fotos, cuadros o artesanías?</h2>
               <p>
-                Pedí tu perfil de artista en {SITE_NAME}: todas tus obras con tu nombre, tu historia y tus datos de
-                contacto en una sola página, y más fotos por obra.
+                En {SITE_NAME} publican artistas verificados. Pedí tu perfil: todas tus obras con tu nombre, tu
+                historia y tus datos de contacto en una sola página, y más fotos por obra.
               </p>
             </div>
             <div className="nh-band__actions">

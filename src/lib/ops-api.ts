@@ -495,6 +495,8 @@ export interface AdminSiteSettings {
   categoryUsage: Record<string, number>
   listingDays: number
   storefrontListingsNeverExpire: boolean
+  /** Only accounts with an approved storefront may publish. */
+  verifiedSellersOnly: boolean
   paidListings: boolean
 }
 
@@ -509,6 +511,7 @@ export interface SiteSettingsInput {
   categories?: CategoryOption[]
   listingDays?: number
   storefrontListingsNeverExpire?: boolean
+  verifiedSellersOnly?: boolean
 }
 
 export async function fetchSiteSettings(): Promise<AdminSiteSettings> {
