@@ -33,6 +33,8 @@ export interface CategoryOption {
 export interface SiteSettings {
   modules: ModuleName[]
   categories: CategoryOption[]
+  /** Only accounts with an approved storefront may publish (Cuadra). */
+  verifiedSellersOnly: boolean
 }
 
 const AUTOMOTIVE_CATEGORIES: CategoryOption[] = [
@@ -91,13 +93,15 @@ function fallbackModules(): ModuleName[] {
 export const FALLBACK_SETTINGS: SiteSettings = {
   modules: fallbackModules(),
   categories: FALLBACK_CATEGORIES[SITE_CONFIG.brand],
+  // The API's default: on for art sites.
+  verifiedSellersOnly: SITE_CONFIG.brand === 'cuadra',
 }
 
 const isModule = (v: unknown): v is ModuleName => MODULES.some((m) => m.id === v)
 
 /** Reads the tenant JSON from GET /api/meta/tenant, falling back field by field. */
 export function settingsFromTenant(tenant: unknown): SiteSettings {
-  const t = (tenant ?? {}) as { modules?: unknown; categories?: unknown }
+  const t = (tenant ?? {}) as { modules?: unknown; categories?: unknown; verifiedSellersOnly?: unknown }
   const modules = Array.isArray(t.modules) ? t.modules.filter(isModule) : null
   const categories = Array.isArray(t.categories)
     ? (t.categories as CategoryOption[]).filter((c) => c && typeof c.key === 'string' && typeof c.label === 'string')
@@ -105,6 +109,8 @@ export function settingsFromTenant(tenant: unknown): SiteSettings {
   return {
     modules: modules ?? FALLBACK_SETTINGS.modules,
     categories: categories.length > 0 ? categories : FALLBACK_SETTINGS.categories,
+    verifiedSellersOnly:
+      typeof t.verifiedSellersOnly === 'boolean' ? t.verifiedSellersOnly : FALLBACK_SETTINGS.verifiedSellersOnly,
   }
 }
 

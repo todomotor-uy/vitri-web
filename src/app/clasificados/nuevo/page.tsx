@@ -1,4 +1,5 @@
 import { fetchClassifiedFacets } from '@/lib/classifieds-api'
+import { getSiteSettings } from '@/lib/site-settings.server'
 import NewClassifiedClient from './NewClassifiedClient'
 
 /**
@@ -7,6 +8,6 @@ import NewClassifiedClient from './NewClassifiedClient'
  * and it is a required field.
  */
 export default async function NewClassifiedPage() {
-  const facets = await fetchClassifiedFacets()
-  return <NewClassifiedClient facets={facets} />
+  const [facets, settings] = await Promise.all([fetchClassifiedFacets(), getSiteSettings()])
+  return <NewClassifiedClient facets={facets} verifiedSellersOnly={settings.verifiedSellersOnly} />
 }
