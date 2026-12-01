@@ -16,7 +16,9 @@ const COLLAPSED = 14
 /**
  * The chip links are rel="nofollow" (and robots.txt keeps crawlers off
  * /blog?): every selection links to every other combination, an endless
- * crawl of server renders.
+ * crawl of server renders. They are not prefetched either: each prefetch is
+ * a render too, and the firewall challenges /blog?tags= requests, which a
+ * background prefetch cannot pass.
  *
  * Tags combine: each chip toggles in or out of the selection, and the list
  * shows posts carrying all the selected ones. Selected tags come first so
@@ -43,6 +45,7 @@ export default function BlogTagFilter({ tags }: BlogTagFilterProps) {
               key={tag}
               href={blogTagsHref(toggleTag(selected, tag))}
               rel="nofollow"
+              prefetch={false}
               className="tm-chip tm-chip--active flex items-center gap-1"
               aria-label={`Quitar ${tag}`}
             >
@@ -63,7 +66,13 @@ export default function BlogTagFilter({ tags }: BlogTagFilterProps) {
           </Link>
         )}
         {visible.map(({ tag, count }) => (
-          <Link key={tag} href={blogTagsHref(toggleTag(selected, tag))} rel="nofollow" className="tm-chip">
+          <Link
+            key={tag}
+            href={blogTagsHref(toggleTag(selected, tag))}
+            rel="nofollow"
+            prefetch={false}
+            className="tm-chip"
+          >
             {tag}
             {count > 0 && <span className="text-faint ml-1 font-mono text-xs">{count}</span>}
           </Link>

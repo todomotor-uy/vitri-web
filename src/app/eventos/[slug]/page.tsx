@@ -165,7 +165,7 @@ export default async function EventPage({ params }: PageProps) {
       {event.tags.length > 0 && (
         <div className="flex flex-wrap gap-2 mt-8 pt-6 border-t border-hairline">
           {event.tags.map((t) => (
-            <Link key={t} href={blogTagsHref([t])} rel="nofollow" className="tm-chip">
+            <Link key={t} href={blogTagsHref([t])} rel="nofollow" prefetch={false} className="tm-chip">
               #{t}
             </Link>
           ))}
