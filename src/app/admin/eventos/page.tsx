@@ -16,7 +16,7 @@ import {
 import { translateApiError } from '@/lib/api-error'
 import { EVENTS_TZ, eventWhen } from '@/lib/events'
 import { fetchTagSuggestions, type TagCount } from '@/lib/blog-tags'
-import { tenantHeader } from '@/lib/tenant'
+import { SITE_CONFIG, tenantHeader } from '@/lib/tenant'
 import type { SiteEvent } from '@/types/event'
 import { Button } from '../../components/ui/Button'
 import { Input, Textarea } from '../../components/ui/Input'
@@ -327,7 +327,7 @@ export default function AdminEventsPage() {
               </Button>
             </div>
             {form.sessions.length === 0 && (
-              <p className="text-xs text-muted">Opcional: para eventos de varios días con horarios distintos (ej. una regata de 3 días).</p>
+              <p className="text-xs text-muted">Opcional: para eventos de varios días con horarios distintos (ej. {SITE_CONFIG.copy.events.multiDayExample}).</p>
             )}
             {form.sessions.map((r, i) => {
               const update = (patch: Partial<SessionRow>) =>
@@ -354,7 +354,7 @@ export default function AdminEventsPage() {
             })}
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <Input label="Lugar" value={form.location} onChange={(e) => set({ location: e.target.value })} placeholder="Ej. Puerto del Buceo" />
+            <Input label="Lugar" value={form.location} onChange={(e) => set({ location: e.target.value })} placeholder={SITE_CONFIG.copy.events.locationPlaceholder} />
             <Input label="Ciudad" value={form.city} onChange={(e) => set({ city: e.target.value })} placeholder="Ej. Montevideo" />
             <Input label="Link del evento" value={form.url} onChange={(e) => set({ url: e.target.value })} placeholder="https://…" />
             <Input label="Imagen (URL)" value={form.coverImage} onChange={(e) => set({ coverImage: e.target.value })} placeholder="https://…" />

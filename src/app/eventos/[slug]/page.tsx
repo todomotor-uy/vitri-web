@@ -14,6 +14,7 @@ import {
   sessionTime,
 } from '@/lib/events'
 import { absoluteUrl, SITE_NAME } from '@/lib/site'
+import { SITE_CONFIG } from '@/lib/tenant'
 import { blogTagsHref } from '@/lib/blog-tags'
 import JsonLd from '../../components/JsonLd'
 
@@ -79,7 +80,7 @@ export default async function EventPage({ params }: PageProps) {
     <article className="ev ev--detail">
       <JsonLd data={jsonLd} />
       <nav className="iv__crumb mb-3">
-        <Link href="/eventos">Eventos</Link>
+        <Link href="/eventos">{SITE_CONFIG.copy.events.title}</Link>
         <span>/</span>
         <span>{event.title}</span>
       </nav>
