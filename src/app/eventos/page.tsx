@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import { ChevronLeft, ChevronRight } from 'lucide-react'
+import { ChevronLeft, ChevronRight, Send } from 'lucide-react'
 import {
   calendarEntriesByDay,
   eventDays,
@@ -15,13 +15,41 @@ import { SITE_CONFIG } from '@/lib/tenant'
 import type { SiteEvent } from '@/types/event'
 import EventListItem from '../components/EventListItem'
 
+const COPY = SITE_CONFIG.copy.events
+
 export const metadata: Metadata = {
-  title: 'Eventos',
-  description: `Calendario de regatas, salidas, cursos y eventos náuticos en Uruguay, en ${SITE_CONFIG.name}.`,
+  title: COPY.title,
+  description: `${COPY.description} En ${SITE_CONFIG.name}.`,
   alternates: { canonical: '/eventos' },
 }
 
 const WEEKDAYS = ['Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb', 'Dom']
+
+/**
+ * "Proponer un evento": a mailto to the site's contact address with a form
+ * to fill in, so organisers send everything the calendar needs in one email,
+ * and say whether they want it promoted.
+ */
+const PROPOSE_HREF = (() => {
+  const subject = `Propuesta de evento para ${SITE_CONFIG.name}`
+  const body = [
+    `Hola, quiero proponer un evento para el calendario de ${SITE_CONFIG.name}.`,
+    '',
+    'Nombre del evento:',
+    'Fecha(s) y horario:',
+    'Lugar (dirección y ciudad):',
+    'Descripción breve:',
+    'Entrada (gratis / precio):',
+    'Link o redes del evento:',
+    'Organiza:',
+    'Contacto (nombre, teléfono o email):',
+    '',
+    '¿Querés promocionarlo? (destacarlo en el sitio, una nota, redes) Sí / No:',
+    '',
+    'Si tenés una imagen o afiche, adjuntala a este correo.',
+  ].join('\n')
+  return `mailto:${SITE_CONFIG.contactEmail}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`
+})()
 
 interface PageProps {
   searchParams: Promise<{ mes?: string }>
@@ -44,7 +72,7 @@ export default async function EventsPage({ searchParams }: PageProps) {
     (): SiteEvent[] => []
   )
 
-  // A multi-day regatta with a schedule shows each day's session at its own
+  // A multi-day event with a schedule shows each day's session at its own
   // time; an event without one shows on every day it spans.
   const byDay = calendarEntriesByDay(events)
   const inMonth = events.filter((e) => eventDays(e).some((d) => d.startsWith(month)))
@@ -54,9 +82,12 @@ export default async function EventsPage({ searchParams }: PageProps) {
       <div className="ev__head">
         <div>
           <span className="bl__kicker">Calendario</span>
-          <h1 className="bl__title">Eventos</h1>
-          <p className="bl__sub">Regatas, salidas, cursos y encuentros de la náutica uruguaya.</p>
+          <h1 className="bl__title">{COPY.title}</h1>
+          <p className="bl__sub">{COPY.subtitle}</p>
         </div>
+        <a href={PROPOSE_HREF} className="tm-btn tm-btn--secondary ev__propose">
+          <Send size={16} aria-hidden="true" /> Proponer un evento
+        </a>
       </div>
 
       <div className="ev__nav">

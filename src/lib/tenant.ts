@@ -96,6 +96,16 @@ export interface SiteCopy {
     descriptionPlaceholder: string
   }
   cityPlaceholder: string
+  /** The events calendar (/eventos) and its admin form. */
+  events: {
+    title: string
+    /** Meta description of /eventos. */
+    description: string
+    subtitle: string
+    /** Hint under "Agregar jornada": an example of a multi-day event. */
+    multiDayExample: string
+    locationPlaceholder: string
+  }
   storefronts: {
     /** Meta description of /comercios. */
     indexDescription: string
@@ -211,6 +221,13 @@ const TODOMOTOR: SiteConfig = {
       descriptionPlaceholder: 'Detalles del vehículo, kilometraje, estado, etc.',
     },
     cityPlaceholder: 'Ej. Montevideo',
+    events: {
+      title: 'Eventos',
+      description: 'Calendario de salones, lanzamientos, encuentros y eventos del mundo motor en Uruguay.',
+      subtitle: 'Salones, lanzamientos, encuentros y carreras en Uruguay.',
+      multiDayExample: 'un salón del automóvil de 3 días',
+      locationPlaceholder: 'Ej. LATU, Montevideo',
+    },
     storefronts: {
       indexDescription:
         'Concesionarias, automotoras y comercios con vidriera en TodoMotor. Mirá su inventario completo y contactalos directo.',
@@ -288,6 +305,13 @@ const NAUTI: SiteConfig = {
       descriptionPlaceholder: 'Estado, equipamiento, horas de motor, qué incluye, etc.',
     },
     cityPlaceholder: 'Ej. Punta del Este',
+    events: {
+      title: 'Eventos',
+      description: 'Calendario de regatas, salidas, cursos y eventos náuticos en Uruguay.',
+      subtitle: 'Regatas, salidas, cursos y encuentros de la náutica uruguaya.',
+      multiDayExample: 'una regata de 3 días',
+      locationPlaceholder: 'Ej. Puerto del Buceo',
+    },
     storefronts: {
       indexDescription:
         'Náuticas, brokers, guarderías y servicios con vidriera en Cardinal Sur. Mirá su inventario completo y contactalos directo.',
@@ -373,6 +397,13 @@ const CUADRA: SiteConfig = {
       descriptionPlaceholder: 'Técnica, medidas, materiales, edición o tiraje, si va con marco, envíos, etc.',
     },
     cityPlaceholder: 'Ej. Montevideo',
+    events: {
+      title: 'Ferias y muestras',
+      description: 'Calendario de ferias, muestras, exposiciones y talleres de fotografía, arte y artesanía en Uruguay.',
+      subtitle: 'Ferias, muestras, exposiciones y talleres para ver el trabajo en persona.',
+      multiDayExample: 'una feria de fin de semana',
+      locationPlaceholder: 'Ej. Espacio de Arte Contemporáneo',
+    },
     storefronts: {
       indexDescription:
         'Fotógrafos, artistas, artesanos y talleres con portfolio en Cuadra. Mirá todo su trabajo y contactalos directo.',
