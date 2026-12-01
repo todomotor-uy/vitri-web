@@ -91,11 +91,11 @@ export default async function EventsPage({ searchParams }: PageProps) {
       </div>
 
       <div className="ev__nav">
-        <Link href={`/eventos?mes=${shiftMonth(month, -1)}`} className="tm-chip" aria-label="Mes anterior">
+        <Link href={`/eventos?mes=${shiftMonth(month, -1)}`} rel="nofollow" prefetch={false} className="tm-chip" aria-label="Mes anterior">
           <ChevronLeft size={16} aria-hidden="true" />
         </Link>
         <h2 className="ev__month">{monthLabel(month)}</h2>
-        <Link href={`/eventos?mes=${shiftMonth(month, 1)}`} className="tm-chip" aria-label="Mes siguiente">
+        <Link href={`/eventos?mes=${shiftMonth(month, 1)}`} rel="nofollow" prefetch={false} className="tm-chip" aria-label="Mes siguiente">
           <ChevronRight size={16} aria-hidden="true" />
         </Link>
         {month !== today.slice(0, 7) && (

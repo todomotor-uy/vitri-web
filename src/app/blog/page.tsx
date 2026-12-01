@@ -29,8 +29,9 @@ export async function generateMetadata({ searchParams }: PageProps): Promise<Met
       title,
       description,
       // Tag views are a query-string filter over the same list, not a real
-      // section — index the articles, not the thin filtered listings.
-      robots: { index: false, follow: true },
+      // section — index the articles, not the thin filtered listings. Not
+      // followed either: their chips lead to every other tag combination.
+      robots: { index: false, follow: false },
       openGraph: {
         title: `${title} | ${SITE_NAME}`,
         description,
