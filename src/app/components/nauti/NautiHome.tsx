@@ -107,7 +107,7 @@ export default async function NautiHome() {
         {tagCounts.length > 0 && (
           <div className="flex flex-wrap gap-2" style={{ marginBottom: 20 }}>
             {tagCounts.slice(0, 12).map(({ tag }) => (
-              <Link key={tag} href={blogTagsHref([tag])} className="tm-chip">
+              <Link key={tag} href={blogTagsHref([tag])} rel="nofollow" className="tm-chip">
                 {tag}
               </Link>
             ))}

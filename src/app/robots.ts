@@ -33,6 +33,13 @@ export default function robots(): MetadataRoute.Robots {
           // Only the private surfaces around them are excluded.
           '/comercios/solicitar',
           '/comercios/panel',
+          // Filtered views: every tag chip links to another combination of
+          // ?tags=, and the calendar links to the next month forever, so a
+          // crawler that follows them never runs out of URLs. Each one is a
+          // fresh server render (AI crawlers made ~300k of them a day on
+          // /blog). The articles and events themselves stay crawlable.
+          '/blog?',
+          '/eventos?',
         ],
       },
     ],

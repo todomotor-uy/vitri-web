@@ -221,7 +221,7 @@ export default async function BlogPostPage({ params }: { params: Params }) {
         {post.tags.length > 0 && (
           <div className="flex flex-wrap gap-2 mt-8 pt-6 border-t border-hairline">
             {post.tags.map((tag) => (
-              <Link key={tag} href={blogTagsHref([tag])} className="tm-chip">
+              <Link key={tag} href={blogTagsHref([tag])} rel="nofollow" className="tm-chip">
                 #{tag}
               </Link>
             ))}
