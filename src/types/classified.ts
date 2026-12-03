@@ -102,6 +102,12 @@ export interface Classified {
   model?: string
   fuelType?: string
   transmission?: string
+  /**
+   * Values for the site's listing attributes. The API omits the key entirely
+   * unless the site has the `listing_attributes` module on and the map is
+   * non-empty, so reading it when the module is off changes nothing.
+   */
+  attributes?: Record<string, unknown>
   createdAt: string
   updatedAt: string
 }

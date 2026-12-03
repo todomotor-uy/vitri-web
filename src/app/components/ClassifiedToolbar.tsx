@@ -8,7 +8,8 @@ import {
   fuelTypeLabels,
   transmissionLabels,
 } from '@/types/classified'
-import { useCategories } from './SiteSettingsProvider'
+import { useCategories, useModule } from './SiteSettingsProvider'
+import { attributeFilterChips, type ListingAttributeDefinition } from '@/lib/listing-attributes'
 import { formatNumber } from '@/lib/format'
 import { Button } from './ui/Button'
 import { Input } from './ui/Input'
@@ -39,8 +40,16 @@ const TYPING_DEBOUNCE_MS = 500
  * "Limpiar" becomes the only way to undo one and the row misrepresents what is
  * actually applied.
  */
-export default function ClassifiedToolbar({ facets }: { facets: ClassifiedFacets }) {
+export default function ClassifiedToolbar({
+  facets,
+  attributeDefinitions,
+}: {
+  facets: ClassifiedFacets
+  /** Omitted when the site does not run listing attributes. */
+  attributeDefinitions?: ListingAttributeDefinition[]
+}) {
   const categories = useCategories()
+  const attributesOn = useModule('listing_attributes')
   const router = useRouter()
   const searchParams = useSearchParams()
 
@@ -139,6 +148,10 @@ export default function ClassifiedToolbar({ facets }: { facets: ClassifiedFacets
   const priceLabel = range(minPrice, maxPrice, (v) => formatNumber(Number(v)), `${cur} `)
   if (priceLabel) {
     chips.push({ key: 'price', label: priceLabel, clear: { min_price: null, max_price: null } })
+  }
+
+  if (attributesOn && attributeDefinitions) {
+    chips.push(...attributeFilterChips(searchParams, attributeDefinitions))
   }
 
   return (

@@ -14,6 +14,7 @@ import {
   transmissionLabels,
 } from '@/types/classified'
 import { useCategories } from './SiteSettingsProvider'
+import ListingAttributeFields, { type ListingAttributeFieldsHandle } from './ListingAttributeFields'
 import {
   CreateClassifiedPayload,
   UpdateClassifiedPayload,
@@ -80,6 +81,7 @@ export default function ClassifiedForm({ mode, initial, facets }: ClassifiedForm
   const [submitting, setSubmitting] = useState(false)
   const [progress, setProgress] = useState<string | null>(null)
   const fileInputRef = useRef<HTMLInputElement | null>(null)
+  const attributesRef = useRef<ListingAttributeFieldsHandle>(null)
 
   const isCreate = mode === 'create'
 
@@ -175,6 +177,10 @@ export default function ClassifiedForm({ mode, initial, facets }: ClassifiedForm
     e.preventDefault()
     setError(null)
 
+    // Field errors render inside the section. With the module off, collect()
+    // succeeds and adds nothing to the payload.
+    const collected = attributesRef.current?.collect() ?? { ok: true as const }
+
     const trimmedTitle = title.trim()
     const trimmedDesc = description.trim()
     const trimmedCity = city.trim()
@@ -231,6 +237,10 @@ export default function ClassifiedForm({ mode, initial, facets }: ClassifiedForm
       setError('El contacto debe tener máximo 200 caracteres.')
       return
     }
+    if (!collected.ok) {
+      setError(Object.values(collected.errors)[0] || 'Revisá los campos.')
+      return
+    }
 
     setSubmitting(true)
     try {
@@ -248,6 +258,7 @@ export default function ClassifiedForm({ mode, initial, facets }: ClassifiedForm
           ...(showsPin && pin ? { pin } : {}),
           showContactInfo,
           ...buildVehicleFields(),
+          ...(collected.attributes ? { attributes: collected.attributes } : {}),
         }
         if (contactInfo.trim()) payload.contactInfo = contactInfo.trim()
 
@@ -293,6 +304,7 @@ export default function ClassifiedForm({ mode, initial, facets }: ClassifiedForm
           pin: showsPin ? pin : null,
           showContactInfo,
           ...buildVehicleFields(),
+          ...(collected.attributes ? { attributes: collected.attributes } : {}),
         }
         // Only send the contact when it actually changed. Sending it
         // unconditionally meant that any listing whose contactInfo failed to
@@ -592,6 +604,14 @@ export default function ClassifiedForm({ mode, initial, facets }: ClassifiedForm
           )
         )}
       </div>
+
+      <ListingAttributeFields
+        ref={attributesRef}
+        category={category}
+        mode={mode}
+        initial={initial?.attributes}
+        initialCategory={initial?.category}
+      />
 
       {error && (
         <div className="flex items-start gap-2 p-4 rounded-[var(--radius-md)] bg-danger-soft text-danger-ink text-sm">

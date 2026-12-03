@@ -121,6 +121,11 @@ export interface FetchClassifiedsParams {
   minPrice?: string
   maxPrice?: string
   sort?: string
+  /**
+   * Already-validated `attr_*` query params. Only the clasificados index sets
+   * this, and only when the site has the `listing_attributes` module on.
+   */
+  attributeQuery?: Record<string, string>
   signal?: AbortSignal
   /**
    * Seconds to cache for. Omit on request paths — a freshly published listing
@@ -152,6 +157,11 @@ export async function fetchClassifieds(
   if (params.minPrice) search.set('min_price', params.minPrice)
   if (params.maxPrice) search.set('max_price', params.maxPrice)
   if (params.sort) search.set('sort', params.sort)
+  if (params.attributeQuery) {
+    for (const [key, value] of Object.entries(params.attributeQuery)) {
+      if (value) search.set(key, value)
+    }
+  }
 
   const url = `${API_URL}/api/classifieds${search.toString() ? `?${search}` : ''}`
   const response = await fetch(url, {
@@ -280,6 +290,8 @@ export interface CreateClassifiedPayload extends VehicleFieldsPayload {
   priceOnRequest?: boolean
   contactInfo?: string
   showContactInfo?: boolean
+  /** Present only when the site's listing-attribute fields produced values. */
+  attributes?: Record<string, string | number | boolean | string[] | null>
 }
 
 export async function createClassified(payload: CreateClassifiedPayload): Promise<Classified> {
@@ -307,6 +319,11 @@ export interface UpdateClassifiedPayload extends VehicleFieldsPayload {
   contactInfo?: string
   showContactInfo?: boolean
   status?: ClassifiedStatus
+  /**
+   * Merged key by key. A null value removes that key. Omitted entirely when
+   * the editor did not touch the attributes and the category stayed the same.
+   */
+  attributes?: Record<string, string | number | boolean | string[] | null>
 }
 
 export async function updateClassified(

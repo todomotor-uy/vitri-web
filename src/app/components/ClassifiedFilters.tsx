@@ -10,6 +10,8 @@ import {
   transmissionLabels,
 } from '@/types/classified'
 import { useCategories } from './SiteSettingsProvider'
+import ListingAttributeFilters from './ListingAttributeFilters'
+import type { ListingAttributeDefinition } from '@/lib/listing-attributes'
 import { Button } from './ui/Button'
 import { Select } from './ui/Select'
 import { IS_TODOMOTOR } from '@/lib/tenant'
@@ -36,7 +38,14 @@ const TYPING_DEBOUNCE_MS = 500
  * than inventing a second layout. Under 1000px it collapses behind a button,
  * because stacked it would still fill a phone screen on its own.
  */
-export default function ClassifiedFilters({ facets }: { facets: ClassifiedFacets }) {
+export default function ClassifiedFilters({
+  facets,
+  attributeDefinitions,
+}: {
+  facets: ClassifiedFacets
+  /** Omitted when the site does not run listing attributes. */
+  attributeDefinitions?: ListingAttributeDefinition[]
+}) {
   const categories = useCategories()
   const router = useRouter()
   const searchParams = useSearchParams()
@@ -289,6 +298,13 @@ export default function ClassifiedFilters({ facets }: { facets: ClassifiedFacets
             <p className="text-xs text-muted mt-1">El precio se compara dentro de una moneda.</p>
           </div>
         </div>
+
+        <ListingAttributeFilters
+          definitions={attributeDefinitions}
+          searchParams={searchParams}
+          category={currentCategory || undefined}
+          onChange={update}
+        />
       </aside>
     </>
   )
