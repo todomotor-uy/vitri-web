@@ -12,7 +12,14 @@
  */
 import { SITE_CONFIG, type NavLink } from '@/lib/tenant'
 
-export type ModuleName = 'news' | 'events' | 'classifieds' | 'storefronts' | 'catalog' | 'ads'
+export type ModuleName =
+  | 'news'
+  | 'events'
+  | 'classifieds'
+  | 'storefronts'
+  | 'catalog'
+  | 'ads'
+  | 'listing_attributes'
 
 export const MODULES: { id: ModuleName; label: string; description: string }[] = [
   { id: 'news', label: 'Novedades', description: 'Notas, etiquetas y RSS.' },
@@ -21,6 +28,11 @@ export const MODULES: { id: ModuleName; label: string; description: string }[] =
   { id: 'storefronts', label: 'Comercios', description: 'Cuentas de negocio con su propia página.' },
   { id: 'catalog', label: 'Catálogo de vehículos', description: 'Fichas, marcas, comparador, guía de compra y búsqueda.' },
   { id: 'ads', label: 'Publicidad', description: 'Espacios de anuncios del sistema de publicidad.' },
+  {
+    id: 'listing_attributes',
+    label: 'Atributos de avisos',
+    description: 'Campos definidos por el sitio, en el formulario, la ficha y los filtros.',
+  },
 ]
 
 export interface CategoryOption {

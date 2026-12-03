@@ -11,7 +11,9 @@ import {
 } from '@/types/classified'
 import { formatNumber, formatPrice, normalizeCurrency } from '@/lib/format'
 import { getSiteSettings } from '@/lib/site-settings.server'
-import { categoryLabel } from '@/lib/site-settings'
+import { categoryLabel, hasModule } from '@/lib/site-settings'
+import { loadListingAttributes } from '@/lib/listing-attributes'
+import ListingAttributeValues from '../../components/ListingAttributeValues'
 import { absoluteUrl, SITE_URL } from '@/lib/site'
 import JsonLd from '../../components/JsonLd'
 import CategoryBadge from '../../components/CategoryBadge'
@@ -103,6 +105,9 @@ export default async function ClassifiedDetailPage({ params }: PageProps) {
   const classified = await getClassified(id)
   if (!classified) notFound()
   const settings = await getSiteSettings()
+  const attributeDefinitions = hasModule(settings, 'listing_attributes')
+    ? await loadListingAttributes(true, classified.category).catch(() => [])
+    : null
 
   // Cached for an hour, so this is effectively free. Only the API can turn
   // "mercedes-benz" back into "Mercedes-Benz"; the label is not derivable.
@@ -242,6 +247,13 @@ export default async function ClassifiedDetailPage({ params }: PageProps) {
                   ))}
                 </dl>
               </div>
+            )}
+
+            {attributeDefinitions && (
+              <ListingAttributeValues
+                definitions={attributeDefinitions}
+                attributes={classified.attributes}
+              />
             )}
 
             <div>
