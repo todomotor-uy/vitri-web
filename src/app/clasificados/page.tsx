@@ -4,7 +4,7 @@ import { Plus } from 'lucide-react'
 import { fetchClassifieds, fetchClassifiedFacets } from '@/lib/classifieds-api'
 import { getSiteSettings } from '@/lib/site-settings.server'
 import { categoryLabel, hasModule, isCategory } from '@/lib/site-settings'
-import { loadListingAttributes, readAttributeQuery } from '@/lib/listing-attributes'
+import { attributeQueryForApi, loadListingAttributes, readAttributeQuery } from '@/lib/listing-attributes'
 import { absoluteUrl } from '@/lib/site'
 import JsonLd from '../components/JsonLd'
 import { ButtonLink } from '../components/ui/Button'
@@ -89,9 +89,13 @@ export default async function ClassifiedsPage({ searchParams }: PageProps) {
   const params = await searchParams
   const settings = await getSiteSettings()
   const attributesOn = hasModule(settings, 'listing_attributes')
-  const attributeQuery = attributesOn ? readAttributeQuery(params) : undefined
   const attributeDefinitions = attributesOn
     ? await loadListingAttributes(true).catch(() => [])
+    : undefined
+  // Only values the handler accepts. With the module off this stays unset, so
+  // the classifieds request is built exactly as before.
+  const attributeQuery = attributesOn
+    ? attributeQueryForApi(params, attributeDefinitions ?? [])
     : undefined
   const page = parseInt(params.page || '1', 10)
   const limit = 12

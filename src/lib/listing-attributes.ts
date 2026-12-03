@@ -6,12 +6,20 @@
  * `listing_attributes`. `loadListingAttributes` does not call the network
  * otherwise, and the components that use this module render nothing.
  *
- * Contract (vitri-api, module-gated):
+ * Contract confirmed against vitri-api main (ba239527), handler
+ * publicAttributeDefinition and openapi ListingAttributeDefinition:
  *   GET /api/classifieds/attributes?category=<key>
- *     -> { data: [{ key, label, type, unit, options, min, max, categoryKeys, required, filterable }] }
- *   POST/PATCH /api/classifieds body field `attributes`
- *   GET /api/classifieds query `attr_<key>`, and for integer/number also
- *   `attr_<key>_min` / `attr_<key>_max`.
+ *     -> { data: [{ key, label, type, unit?, options?, min?, max?, categoryKeys, required, filterable }] }
+ *   The public payload has no order field. The API returns the array already
+ *   sorted by position, then key. `categoryKeys: []` means every category.
+ *   `unit`, `options`, `min` and `max` are omitted when empty.
+ *   Types: text, integer, number, boolean, select, multiselect.
+ *   POST/PATCH body field `attributes` (null removes a key on update).
+ *   GET /api/classifieds: `attr_<key>`, plus `attr_<key>_min` / `attr_<key>_max`
+ *   for integer and number. At most 10 definitions per request; a bad value
+ *   is a 400, so the index only forwards values the handler accepts.
+ * The site's modules, including `listing_attributes` once enabled, come from
+ * GET /api/meta/tenant (`modules`).
  */
 import { formatNumber } from '@/lib/format'
 import { tenantHeader } from '@/lib/tenant'
@@ -58,6 +66,8 @@ const KEY_RE = /^[a-z][a-z0-9_]{0,39}$/
 const OPTION_RE = /^[a-z0-9][a-z0-9_-]{0,39}$/
 const TEXT_MAX = 200
 const MULTI_MAX = 20
+/** Matches vitri-api maxAttributeFilters. One definition counts once, min and max together. */
+const MAX_ATTRIBUTE_FILTERS = 10
 
 export type AttributeFetcher = (
   category?: string,
@@ -439,8 +449,8 @@ function attributeParamKey(name: string): { key: string; part: 'eq' | 'min' | 'm
 }
 
 /**
- * `attr_*` params worth forwarding to GET /api/classifieds. Anything else is
- * dropped. Callers must skip this entirely when the module is off.
+ * `attr_*` params present in a URL. Anything else is dropped. Callers must
+ * skip this entirely when the module is off.
  */
 export function readAttributeQuery(source: object): Record<string, string> {
   const query: Record<string, string> = {}
@@ -450,6 +460,70 @@ export function readAttributeQuery(source: object): Record<string, string> {
     const value = Array.isArray(raw) ? raw[0] : raw
     if (typeof value !== 'string' || value.trim() === '') continue
     query[key] = value
+  }
+  return query
+}
+
+function isIntegralParam(raw: string): boolean {
+  const value = raw.trim()
+  if (!/^-?\d+$/.test(value)) return false
+  const parsed = Number(value)
+  return Number.isSafeInteger(parsed)
+}
+
+function isFiniteParam(raw: string): boolean {
+  const value = raw.trim()
+  if (value === '' || /[eE]/.test(value)) return false
+  return Number.isFinite(Number(value))
+}
+
+/**
+ * The attr_* params safe to send to GET /api/classifieds.
+ *
+ * The handler returns 400 for a boolean that is not true/false, an integer
+ * that is not a whole number, or more than 10 definitions. Unknown names and
+ * text are ignored there; this drops them too so a shared link cannot take
+ * the index down. Definitions stay in the order the attributes endpoint
+ * returned (position, then key).
+ */
+export function attributeQueryForApi(
+  source: object,
+  defs: ListingAttributeDefinition[],
+): Record<string, string> {
+  const raw = readAttributeQuery(source)
+  const reader = { get: (name: string) => raw[name] ?? null }
+  const query: Record<string, string> = {}
+  let used = 0
+  for (const def of defs) {
+    if (used >= MAX_ATTRIBUTE_FILTERS) break
+    if (!def.filterable || def.type === 'text') continue
+    if (def.type === 'integer' || def.type === 'number') {
+      const accept = def.type === 'integer' ? isIntegralParam : isFiniteParam
+      const eq = raw[`attr_${def.key}`]
+      const min = raw[`attr_${def.key}_min`]
+      const max = raw[`attr_${def.key}_max`]
+      const keepEq = eq && accept(eq) ? eq.trim() : ''
+      const keepMin = min && accept(min) ? min.trim() : ''
+      const keepMax = max && accept(max) ? max.trim() : ''
+      if (!keepEq && !keepMin && !keepMax) continue
+      used += 1
+      if (keepEq) query[`attr_${def.key}`] = keepEq
+      if (keepMin) query[`attr_${def.key}_min`] = keepMin
+      if (keepMax) query[`attr_${def.key}_max`] = keepMax
+      continue
+    }
+    if (def.type === 'boolean') {
+      const value = raw[`attr_${def.key}`]?.trim().toLowerCase()
+      if (value !== 'true' && value !== 'false') continue
+      used += 1
+      query[`attr_${def.key}`] = value
+      continue
+    }
+    const allowed = new Set((def.options ?? []).map((option) => option.value.trim().toLowerCase()))
+    const values = attributeFilterValueFromParams(def, reader).values.filter((value) => allowed.has(value)).slice(0, MULTI_MAX)
+    if (values.length === 0) continue
+    used += 1
+    query[`attr_${def.key}`] = values.join(',')
   }
   return query
 }

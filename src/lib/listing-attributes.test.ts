@@ -2,6 +2,7 @@ import { describe, expect, it, vi } from 'vitest'
 import {
   attributeFilterPatch,
   attributeFilterValueFromParams,
+  attributeQueryForApi,
   fetchListingAttributeDefinitions,
   formatListingAttributeRows,
   loadListingAttributes,
@@ -57,7 +58,9 @@ describe('fetchListingAttributeDefinitions', () => {
       ok: true,
       json: async () => ({
         data: [
-          note,
+          // Public payload: no position/order field. Array order is position, then key.
+          { key: 'width', label: 'Ancho', type: 'integer', unit: 'cm', min: 1, max: 500, categoryKeys: [], required: false, filterable: true },
+          { key: 'note', label: 'Nota', type: 'text', categoryKeys: [], required: false, filterable: false },
           { key: 'Bad Key', label: 'No', type: 'text' },
           { key: 'area_min', label: 'No', type: 'number' },
         ],
@@ -66,8 +69,10 @@ describe('fetchListingAttributeDefinitions', () => {
     vi.stubGlobal('fetch', fetchMock)
 
     const rows = await fetchListingAttributeDefinitions('other')
-    expect(rows).toHaveLength(1)
-    expect(rows[0]).toMatchObject({ key: 'note', label: 'Nota', type: 'text' })
+    expect(rows.map((row) => row.key)).toEqual(['width', 'note'])
+    expect(rows[1]).toMatchObject({ key: 'note', label: 'Nota', type: 'text', categoryKeys: [], required: false, filterable: false })
+    expect(rows[1].unit).toBeNull()
+    expect(rows[0]).toMatchObject({ key: 'width', type: 'integer', unit: 'cm', min: 1, max: 500, filterable: true })
     const url = String(fetchMock.mock.calls[0][0])
     expect(url).toContain('/api/classifieds/attributes?category=other')
 
@@ -202,6 +207,45 @@ describe('attribute filter query params', () => {
       attr_width_min: '10',
       attr_width_max: '20',
     })
+  })
+
+  it('forwards only values the list handler accepts', () => {
+    const defs = [
+      { ...width, filterable: true },
+      { ...weight, filterable: true },
+      { ...ready, filterable: true },
+      { ...color, filterable: true },
+      { ...note, filterable: true },
+    ]
+    expect(
+      attributeQueryForApi(
+        {
+          attr_width_min: '10',
+          attr_width_max: '1.5',
+          attr_weight_min: '1.5',
+          attr_ready: 'yes',
+          attr_color: 'rojo,nope',
+          attr_note: 'hola',
+          q: 'auto',
+        },
+        defs,
+      ),
+    ).toEqual({
+      attr_width_min: '10',
+      attr_weight_min: '1.5',
+      attr_color: 'rojo',
+    })
+
+    const many = Array.from({ length: 11 }, (_, i) => ({
+      key: `n${i}`,
+      label: `N${i}`,
+      type: 'integer' as const,
+      filterable: true,
+    }))
+    const params = Object.fromEntries(many.map((def) => [`attr_${def.key}_min`, '1']))
+    const forwarded = attributeQueryForApi(params, many)
+    expect(Object.keys(forwarded)).toHaveLength(10)
+    expect(forwarded).not.toHaveProperty('attr_n10_min')
   })
 })
 
