@@ -11,6 +11,7 @@ import { Input } from '../../components/ui/Input'
 import { FilterChip } from '../../components/ui/FilterChip'
 import RequireAuth from '../../components/RequireAuth'
 import ClassifiedList from '../../components/ClassifiedList'
+import { useCanPublish } from '../../components/PublishLink'
 import { translateApiError } from '@/lib/api-error'
 
 const PAGE_SIZE = 24
@@ -79,6 +80,7 @@ function MyClassifiedsInner() {
   }, [load])
 
   const dealership = user?.dealership
+  const canPublish = useCanPublish()
   const filtering = Boolean(status || appliedQ)
 
   return (
@@ -100,9 +102,11 @@ function MyClassifiedsInner() {
               Mi comercio
             </ButtonLink>
           )}
-          <ButtonLink href="/clasificados/nuevo" iconLeft={<Plus size={16} aria-hidden="true" />}>
-            Publicá tu aviso
-          </ButtonLink>
+          {canPublish && (
+            <ButtonLink href="/clasificados/nuevo" iconLeft={<Plus size={16} aria-hidden="true" />}>
+              Publicá tu aviso
+            </ButtonLink>
+          )}
         </div>
       </div>
 
@@ -183,7 +187,7 @@ function MyClassifiedsInner() {
             : {
                 emptyTitle: 'Todavía no publicaste nada',
                 emptyDescription: 'Creá tu primer aviso y conectá con compradores.',
-                emptyCta: { label: 'Publicá tu primer aviso', href: '/clasificados/nuevo' },
+                ...(canPublish && { emptyCta: { label: 'Publicá tu primer aviso', href: '/clasificados/nuevo' } }),
               })}
         />
       )}

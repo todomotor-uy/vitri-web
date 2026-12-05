@@ -10,7 +10,7 @@ import { getLatestBlogPosts } from '@/lib/blog'
 import { fetchEvents } from '@/lib/events'
 import { formatDate } from '@/lib/format'
 import { placeLabel } from '@/lib/location'
-import { SITE_CONFIG } from '@/lib/tenant'
+import { BIZ, SITE_CONFIG } from '@/lib/tenant'
 import { SITE_LOGO, SITE_NAME, SITE_URL } from '@/lib/site'
 import { getSiteSettings } from '@/lib/site-settings.server'
 import { hasModule } from '@/lib/site-settings'
@@ -20,6 +20,7 @@ import type { BlogPost } from '@/types/blog'
 import ClassifiedCard from '../ClassifiedCard'
 import EventListItem from '../EventListItem'
 import JsonLd from '../JsonLd'
+import PublishLink from '../PublishLink'
 import { Avatar } from '../ui/Avatar'
 
 const CATEGORY_ICONS: Record<string, LucideIcon> = {
@@ -87,9 +88,12 @@ export default async function CuadraHome() {
                 </Link>
               )}
               {on('classifieds') && (
-                <Link href="/clasificados/nuevo" className="tm-btn tm-btn--lg tm-btn--secondary">
+                <PublishLink
+                  className="tm-btn tm-btn--lg tm-btn--secondary"
+                  join={<>Sumate como {BIZ.one}</>}
+                >
                   <Plus size={16} aria-hidden="true" /> Publicar mi trabajo
-                </Link>
+                </PublishLink>
               )}
             </div>
           </div>
