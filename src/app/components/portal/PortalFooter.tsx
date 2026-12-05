@@ -7,6 +7,7 @@ const navLabel = (href: string, fallback: string) => SITE_CONFIG.nav.find((l) =>
 import { getSiteSettings } from '@/lib/site-settings.server'
 import { hasModule } from '@/lib/site-settings'
 import { BrandLogo } from './BrandLogo'
+import PublishLink from '../PublishLink'
 
 export default async function PortalFooter() {
   const settings = await getSiteSettings()
@@ -35,7 +36,9 @@ export default async function PortalFooter() {
             {on('news') && <Link href="/blog">{SITE_CONFIG.copy.blog.title}</Link>}
             {on('events') && <Link href="/eventos">{navLabel('/eventos', 'Eventos')}</Link>}
             {on('classifieds') && <Link href="/clasificados">{SITE_CONFIG.copy.classifieds.allLink}</Link>}
-            {on('classifieds') && <Link href="/clasificados/nuevo">{SITE_CONFIG.copy.classifieds.publishCta}</Link>}
+            {on('classifieds') && (
+              <PublishLink join={`Sumate como ${BIZ.one}`}>{SITE_CONFIG.copy.classifieds.publishCta}</PublishLink>
+            )}
             {on('storefronts') && <Link href="/comercios">{BIZ.Many}</Link>}
             <a href={`mailto:${email}`}>Escribinos</a>
             <FeedbackButton className="k-footer__btn" />

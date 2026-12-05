@@ -3,7 +3,9 @@
 import Link from 'next/link'
 import { useState, useRef, useEffect } from 'react'
 import { Menu, X } from 'lucide-react'
+import { BIZ } from '@/lib/tenant'
 import { useModule, useSiteNav } from '../SiteSettingsProvider'
+import PublishLink from '../PublishLink'
 
 export default function PortalMobileNav() {
   const nav = useSiteNav()
@@ -36,7 +38,7 @@ export default function PortalMobileNav() {
           {nav.map((l) => (
             <Link key={l.href} href={l.href}>{l.label}</Link>
           ))}
-          {classifieds && <Link href="/clasificados/nuevo">Publicar</Link>}
+          {classifieds && <PublishLink join={`Sumate como ${BIZ.one}`}>Publicar</PublishLink>}
         </nav>
       )}
     </div>

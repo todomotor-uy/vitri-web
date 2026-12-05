@@ -7,14 +7,14 @@ import { categoryLabel, hasModule, isCategory } from '@/lib/site-settings'
 import { attributeQueryForApi, loadListingAttributes, readAttributeQuery } from '@/lib/listing-attributes'
 import { absoluteUrl } from '@/lib/site'
 import JsonLd from '../components/JsonLd'
-import { ButtonLink } from '../components/ui/Button'
 import ClassifiedFilters from '../components/ClassifiedFilters'
 import ClassifiedToolbar from '../components/ClassifiedToolbar'
 import ClassifiedList from '../components/ClassifiedList'
 import Pagination from '../components/Pagination'
 import LoginAutoOpener from '../components/LoginAutoOpener'
+import PublishLink from '../components/PublishLink'
 import { translateApiError } from '@/lib/api-error'
-import { SITE_CONFIG } from '@/lib/tenant'
+import { BIZ, SITE_CONFIG } from '@/lib/tenant'
 
 export const dynamic = 'force-dynamic'
 
@@ -181,9 +181,10 @@ export default async function ClassifiedsPage({ searchParams }: PageProps) {
             {SITE_CONFIG.copy.classifieds.summary}
           </p>
         </div>
-        <ButtonLink href="/clasificados/nuevo" iconLeft={<Plus size={16} aria-hidden="true" />}>
+        <PublishLink className="tm-btn tm-btn--md" join={<>Sumate como {BIZ.one}</>}>
+          <Plus size={16} aria-hidden="true" />
           {SITE_CONFIG.copy.classifieds.publishCta}
-        </ButtonLink>
+        </PublishLink>
       </div>
 
       {/* The catalogue's sidebar layout: eleven filters will not fit across
