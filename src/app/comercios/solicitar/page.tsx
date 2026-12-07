@@ -2,9 +2,10 @@
 
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { AlertCircle, Store } from 'lucide-react'
 import { applyForDealership } from '@/lib/dealerships-api'
+import { INSTAGRAM_ERROR, looksLikeInstagram } from '@/lib/instagram'
 import { translateApiError } from '@/lib/api-error'
 import RequireAuth from '../../components/RequireAuth'
 import { useAuth } from '../../components/AuthProvider'
@@ -19,7 +20,10 @@ const COUNTRY = process.env.NEXT_PUBLIC_COUNTRY || 'uy'
 
 function ApplyInner() {
   const router = useRouter()
-  const { user } = useAuth()
+  const { user, loading, login } = useAuth()
+  const openApply = SITE_CONFIG.features.openStorefrontApply
+  const showInstagram = SITE_CONFIG.features.instagram
+  const copy = SITE_CONFIG.copy.storefronts
 
   const [name, setName] = useState('')
   const [description, setDescription] = useState('')
@@ -31,42 +35,14 @@ function ApplyInner() {
   const [whatsapp, setWhatsapp] = useState('')
   const [website, setWebsite] = useState('')
   const [hours, setHours] = useState('')
+  const [instagram, setInstagram] = useState('')
   const [error, setError] = useState<string | null>(null)
   const [submitting, setSubmitting] = useState(false)
+  const [receivedSlug, setReceivedSlug] = useState<string | null>(null)
+  // A visitor pressed submit and is signing in; send as soon as there is a user.
+  const awaitingLogin = useRef(false)
 
-  const existing = user?.dealership
-
-  // Pending and approved accounts have nothing to do here, and a suspended one
-  // must not be able to re-apply its way back in — that is the whole reason
-  // suspended and rejected are separate states.
-  if (existing && existing.status !== 'rejected') {
-    return (
-      <div className="max-w-2xl mx-auto px-4 py-20 text-center space-y-4">
-        <h1 className="font-display text-2xl font-bold text-ink">
-          {existing.status === 'approved'
-            ? `Ya tenés un ${BIZ.account}`
-            : existing.status === 'pending'
-              ? 'Tu solicitud está en revisión'
-              : 'Tu cuenta está suspendida'}
-        </h1>
-        <p className="text-sm text-muted">
-          {existing.status === 'approved'
-            ? 'Podés editar sus datos desde tu panel.'
-            : existing.status === 'pending'
-              ? 'Te avisamos en cuanto la revisemos.'
-              : 'Escribinos si creés que es un error.'}
-        </p>
-        {existing.status === 'approved' && (
-          <Link href="/comercios/panel" className="text-accent underline">
-            Ir a mi panel
-          </Link>
-        )}
-      </div>
-    )
-  }
-
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault()
+  const send = async () => {
     setError(null)
 
     const trimmedName = name.trim()
@@ -78,10 +54,19 @@ function ApplyInner() {
       setError('El nombre debe tener máximo 80 caracteres.')
       return
     }
+    if (showInstagram && !looksLikeInstagram(instagram)) {
+      setError(INSTAGRAM_ERROR)
+      return
+    }
+    if (openApply && !user) {
+      awaitingLogin.current = true
+      login()
+      return
+    }
 
     setSubmitting(true)
     try {
-      await applyForDealership({
+      const created = await applyForDealership({
         name: trimmedName,
         countryCode: COUNTRY,
         description: description.trim() || undefined,
@@ -93,7 +78,12 @@ function ApplyInner() {
         whatsapp: whatsapp.trim() || undefined,
         website: website.trim() || undefined,
         hours: hours.trim() || undefined,
+        ...(showInstagram ? { instagram: instagram.trim() || undefined } : {}),
       })
+      if (openApply) {
+        setReceivedSlug(created.slug)
+        return
+      }
       router.push('/clasificados/mis')
       // Left disabled on purpose: the redirect is in flight and a second
       // submit would collide with the one-application-per-user index.
@@ -101,6 +91,69 @@ function ApplyInner() {
       setError(translateApiError(err, 'No pudimos enviar tu solicitud'))
       setSubmitting(false)
     }
+  }
+
+  // Resumes the submit that opened the login modal. Someone who turns out to
+  // have an account already gets its status below instead of a second request.
+  useEffect(() => {
+    if (!user || !awaitingLogin.current) return
+    awaitingLogin.current = false
+    if (user.dealership && user.dealership.status !== 'rejected') return
+    queueMicrotask(send)
+    // Only the arrival of a session resumes; the fields are read as they are then.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [user])
+
+  const existing = user?.dealership
+
+  if (receivedSlug !== null) {
+    return (
+      <div className="max-w-2xl mx-auto px-4 py-20 text-center space-y-4" role="status">
+        <h1
+          className="font-display text-2xl font-bold text-ink outline-none"
+          tabIndex={-1}
+          // The form was longer than this: bring the confirmation into view.
+          ref={(node) => node?.focus()}
+        >
+          {copy.receivedTitle}
+        </h1>
+        <p className="text-sm text-muted">{copy.receivedBody?.replace('{slug}', receivedSlug)}</p>
+      </div>
+    )
+  }
+
+  // Pending and approved accounts have nothing to do here, and a suspended one
+  // must not be able to re-apply its way back in — that is the whole reason
+  // suspended and rejected are separate states.
+  if (existing && existing.status !== 'rejected') {
+    return (
+      <div className="max-w-2xl mx-auto px-4 py-20 text-center space-y-4">
+        <h1 className="font-display text-2xl font-bold text-ink">
+          {existing.status === 'approved'
+            ? `Ya tenés un ${BIZ.account}`
+            : existing.status === 'pending'
+              ? copy.pendingReviewTitle
+              : 'Tu cuenta está suspendida'}
+        </h1>
+        <p className="text-sm text-muted">
+          {existing.status === 'approved'
+            ? 'Podés editar sus datos desde tu panel.'
+            : existing.status === 'pending'
+              ? copy.pendingReviewBody
+              : 'Escribinos si creés que es un error.'}
+        </p>
+        {existing.status === 'approved' && (
+          <Link href="/comercios/panel" className="text-accent underline">
+            Ir a mi panel
+          </Link>
+        )}
+      </div>
+    )
+  }
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault()
+    void send()
   }
 
   return (
@@ -125,9 +178,16 @@ function ApplyInner() {
         </div>
       )}
 
-      <form onSubmit={handleSubmit} className="space-y-6">
+      <form
+        onSubmit={handleSubmit}
+        // Editing after dismissing the login modal withdraws the pending submit.
+        onChange={() => {
+          awaitingLogin.current = false
+        }}
+        className="space-y-6"
+      >
         <div className="bg-surface border border-line rounded-[var(--radius-lg)] p-6 space-y-4">
-          <h2 className="font-display text-lg font-bold text-ink">Datos del negocio</h2>
+          <h2 className="font-display text-lg font-bold text-ink">{copy.formSectionTitle}</h2>
 
           <Input
             label="Nombre"
@@ -214,9 +274,22 @@ function ApplyInner() {
               value={hours}
               onChange={(e) => setHours(e.target.value)}
               maxLength={200}
-              placeholder="Lun a vie de 9 a 18, sáb de 9 a 13"
+              placeholder={copy.hoursPlaceholder}
             />
           </div>
+
+          {showInstagram && (
+            <Input
+              label={copy.instagramLabel}
+              type="text"
+              value={instagram}
+              onChange={(e) => setInstagram(e.target.value)}
+              maxLength={200}
+              placeholder={copy.instagramPlaceholder}
+              autoCapitalize="none"
+              autoCorrect="off"
+            />
+          )}
         </div>
 
         {error && (
@@ -227,7 +300,7 @@ function ApplyInner() {
         )}
 
         <div className="flex items-center gap-3">
-          <Button type="submit" loading={submitting} iconLeft={<Store size={16} aria-hidden="true" />}>
+          <Button type="submit" loading={submitting} disabled={openApply && loading} iconLeft={<Store size={16} aria-hidden="true" />}>
             Enviá tu solicitud
           </Button>
           <Button variant="ghost" onClick={() => router.back()} disabled={submitting}>
@@ -240,6 +313,8 @@ function ApplyInner() {
 }
 
 export default function ApplyForDealershipPage() {
+  // The form is the pitch on an open site: it shows before any sign-in.
+  if (SITE_CONFIG.features.openStorefrontApply) return <ApplyInner />
   return (
     <RequireAuth>
       <ApplyInner />

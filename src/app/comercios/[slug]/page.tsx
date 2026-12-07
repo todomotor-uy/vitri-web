@@ -15,6 +15,8 @@ import { pinOf, placeLabel } from '@/lib/location'
 import MapView from '../../components/map/MapView'
 import { BIZ, IS_TODOMOTOR, SITE_CONFIG } from '@/lib/tenant'
 import ClassifiedCard from '../../components/ClassifiedCard'
+import InstagramRow from '../../components/InstagramRow'
+import { visibleInstagram } from '@/lib/instagram'
 
 interface PageProps {
   params: Promise<{ slug: string }>
@@ -69,6 +71,7 @@ export default async function DealershipPage({ params }: PageProps) {
     : []
 
   const pin = pinOf(dealership)
+  const instagram = visibleInstagram(dealership.instagram)
   const contactPoints = [
     dealership.address && { icon: MapPin, text: dealership.address },
     dealership.phone && { icon: Phone, text: dealership.phone },
@@ -158,7 +161,7 @@ export default async function DealershipPage({ params }: PageProps) {
           </div>
         </div>
 
-        {contactPoints.length > 0 && (
+        {(contactPoints.length > 0 || instagram) && (
           <dl className="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-5 pt-5 border-t border-line">
             {contactPoints.map(({ icon: Icon, text }) => (
               <div key={text} className="flex items-start gap-2 text-sm text-body">
@@ -166,6 +169,7 @@ export default async function DealershipPage({ params }: PageProps) {
                 <span className="break-words">{text}</span>
               </div>
             ))}
+            {instagram && <InstagramRow handle={instagram} />}
           </dl>
         )}
 
