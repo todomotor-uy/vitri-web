@@ -45,6 +45,8 @@ export interface Dealership {
   whatsapp?: string | null
   website?: string | null
   hours?: string | null
+  /** Handle without "@". */
+  instagram?: string | null
   logoUrl?: string | null
   /** The storefront page's banner. */
   coverImage?: string | null

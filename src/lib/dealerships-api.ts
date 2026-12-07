@@ -115,6 +115,8 @@ export interface DealershipApplicationPayload {
   whatsapp?: string
   website?: string
   hours?: string
+  /** Handle or profile link; "" removes it on update. */
+  instagram?: string
   /** Storefront page, on update only; "" removes each. */
   pageMarkdown?: string
   coverImage?: string
