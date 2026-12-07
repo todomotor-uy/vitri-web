@@ -74,7 +74,9 @@ async function fresh(tenant: TenantId, on: boolean) {
   vi.resetModules()
   mocks.modules = on ? ['classifieds', 'storefronts', 'seller_location'] : ['classifieds', 'storefronts']
   const { default: Provider } = await import('./components/SiteSettingsProvider')
-  return (node: React.ReactNode) => <Provider settings={SETTINGS(mocks.modules)}>{node}</Provider>
+  return function wrap(node: React.ReactNode) {
+    return <Provider settings={SETTINGS(mocks.modules)}>{node}</Provider>
+  }
 }
 
 const select = (name: string) => screen.getByRole('combobox', { name }) as HTMLSelectElement
