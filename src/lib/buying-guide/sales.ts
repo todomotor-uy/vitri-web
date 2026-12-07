@@ -124,6 +124,9 @@ export const SALES_ALIASES: Record<string, string | string[]> = {
   'citroen|basalt': ['basalt', 'basalt t 200 shine'],
   'subaru|crosstrek': ['crosstrek 2 0 is es', 'crosstrek 2 0 il es'],
   'kia|sportage': ['sportage', 'sportage xline', 'sportage xline plus'],
+  'riddara|rd 6': ['rd 6'],
+  'riddara|rd 6 eco': ['rd 6'],
+  'riddara|rd 6 eco 55': ['rd 6'],
 }
 
 /** Trailing tokens that are trims rather than model identity ("EX5 Max" → "ex 5"). */
