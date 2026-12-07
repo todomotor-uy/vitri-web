@@ -10,7 +10,7 @@
 
 import type { CuratedNode } from '@/lib/buying-guide/types'
 
-export const PICKS_UPDATED_AT = '2026-11-23'
+export const PICKS_UPDATED_AT = '2026-12-07'
 
 export const CURATED_PICKS: CuratedNode[] = [
   // ───────────────────────────── FAMILIA ─────────────────────────────
@@ -70,7 +70,7 @@ export const CURATED_PICKS: CuratedNode[] = [
     picks: [
       { slug: 'uy-hyundai-hb20-2025-10-comfort-m-t', why: ['6 airbags, AEB y asistente de carril desde 16.990', '3,94 m: fácil de estacionar', 'Red Hyundai y buena reventa'] },
       { slug: 'uy-leapmotor-t03-2025-luxury', why: ['Eléctrico con 280 km de autonomía por 19.990', '6 airbags, AEB y asistente de carril', '3,62 m, ideal para el centro'] },
-      { slug: 'uy-volkswagen-polo-2025-track-1-0-mpi-m-t', why: ['6 airbags y baúl de 351 L', 'Climatizador, cámara y control crucero de serie', 'Respaldo de la red VW'] },
+      { slug: 'uy-suzuki-swift-hybrid-2027-gl-12-mt', why: ['6 airbags, AEB, carril y crucero adaptativo desde 16.990', '3,86 m: fácil de estacionar', 'CarPlay y acceso sin llave', 'Marca con red de servicio consolidada'] },
       { slug: 'uy-byd-seagull-2025-gl', why: ['Eléctrico de 300 km de autonomía', 'CarPlay, cámara y sensores de estacionamiento', '3,78 m y bajo costo por km'] },
       { slug: 'uy-chevrolet-onix-2025-lt-1-0', why: ['6 airbags y acceso sin llave', 'Uno de los hatch más vendidos: repuestos y reventa', 'Motor 1.0 de bajo consumo'] },
     ],
@@ -92,7 +92,7 @@ export const CURATED_PICKS: CuratedNode[] = [
       { slug: 'uy-byd-yuan-plus-2025-gs', why: ['Eléctrico con 480 km de autonomía', '6 airbags, AEB, carril y punto ciego', '201 hp y baúl de 440 L'] },
       { slug: 'uy-leapmotor-b10-2026-life', why: ['Eléctrico de 440 km y 218 hp por 30.990', '7 airbags y ADAS completo', 'Baúl de 430 L y techo panorámico'] },
       { slug: 'uy-honda-wr-v-2025-ex-l-15-cvt', why: ['6 airbags, AEB, carril y crucero adaptativo', 'Confiabilidad Honda y consumo bajo', 'Interior en cuero y climatizador'] },
-      { slug: 'uy-volvo-ex30-2025-core-single-engine-e40-rwd-51-kwh', why: ['Eléctrico premium de 4,23 m con 272 hp', '7 airbags, AEB, carril y crucero adaptativo', 'Seguridad Volvo a precio de compacto generalista'] },
+      { slug: 'uy-suzuki-e-vitara-2026-gl-fwd-61-kwh', why: ['Eléctrico de 174 hp con 426 km de autonomía', '7 airbags, AEB, carril, crucero adaptativo y punto ciego', 'SUV de 4,28 m con climatizador y CarPlay'] },
     ],
   },
   {
@@ -132,7 +132,7 @@ export const CURATED_PICKS: CuratedNode[] = [
     picks: [
       { slug: 'uy-fiat-toro-2026-freedom-13-t270-at6', why: ['1.3 turbo de 175 hp y 270 Nm con caja automática', '6 airbags y caja de 937 L', 'Confort de auto: climatizador y asientos eléctricos'] },
       { slug: 'uy-chevrolet-montana-2027-ltz-12t-at', why: ['6 airbags y frenado autónomo de emergencia', 'Caja de 874 L y motor 1.2 turbo automático', 'Red Chevrolet y bajo costo de mantenimiento'] },
-      { slug: 'uy-gwm-poer-2025-2-0-t-tool-elite-4x4-m-t', why: ['Tracción 4x4 y 2.0 turbo de 163 hp por 27.990', 'Pickup de tamaño completo (5,42 m)', 'Climatizador y CarPlay de serie'] },
+      { slug: 'uy-riddara-rd6-2026-eco-55-rwd-55-kwh', why: ['Pickup eléctrica de 241 hp y 309 Nm por 29.990', '253 km de autonomía y frenado autónomo de emergencia', 'Doble cabina de 5,50 m con CarPlay y acceso sin llave', 'Entre los 10 utilitarios más vendidos 2026 en Uruguay (ACAU)'] },
       { slug: 'uy-foton-tunland-g7-2025-2-0t-4x2-m-t', why: ['6 airbags, AEB y detector de punto ciego', '2.0 turbo de 163 hp y caja de 1.800 L', 'Cámara 360 y tapizado en cuero'] },
       { slug: 'uy-volkswagen-saveiro-2025-trendline-1-6-cd-m-t', why: ['Doble cabina con 6 airbags', 'Climatizador, cámara y control crucero', '1.6 de 110 hp, mecánica probada'] },
     ],
