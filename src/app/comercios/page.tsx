@@ -1,12 +1,13 @@
 import Link from 'next/link'
 import type { Metadata } from 'next'
-import { MapPin } from 'lucide-react'
 import { fetchDealerships } from '@/lib/dealerships-api'
 import { absoluteUrl } from '@/lib/site'
 import JsonLd from '../components/JsonLd'
-import { Avatar } from '../components/ui/Avatar'
 import { BIZ, SITE_CONFIG } from '@/lib/tenant'
-import { placeLabel } from '@/lib/location'
+import { getSiteSettings } from '@/lib/site-settings.server'
+import { hasModule } from '@/lib/site-settings'
+import DealershipCard from './DealershipCard'
+import DealershipDirectory from './DealershipDirectory'
 
 export const revalidate = 300
 
@@ -26,6 +27,11 @@ export default async function DealershipsPage() {
     meta: { total: 0, page: 1, limit: 50, lastPage: 1 },
   }))
 
+  // searchParams is deliberately not read here: this page is static, and a
+  // site that switches the module on later must not turn it dynamic under ISR.
+  // The filters run in the browser.
+  const filterable = hasModule(await getSiteSettings(), 'seller_location')
+
   const itemListJsonLd = {
     '@context': 'https://schema.org',
     '@type': 'ItemList',
@@ -43,12 +49,16 @@ export default async function DealershipsPage() {
 
       <div className="mb-6">
         <h1 className="iv__title">{BIZ.Many}</h1>
-        <p className="iv__count">
-          <span className="font-mono">{data.meta.total}</span> con vidriera en {SITE_CONFIG.shortName}
-        </p>
+        {!filterable && (
+          <p className="iv__count">
+            <span className="font-mono">{data.meta.total}</span> con vidriera en {SITE_CONFIG.shortName}
+          </p>
+        )}
       </div>
 
-      {data.data.length === 0 ? (
+      {filterable ? (
+        <DealershipDirectory initial={data} />
+      ) : data.data.length === 0 ? (
         <div className="iv__empty">
           <h3 className="font-display text-lg font-bold text-ink mb-2">Todavía no hay {BIZ.many}</h3>
           <p className="text-sm text-muted mb-6">
@@ -61,25 +71,7 @@ export default async function DealershipsPage() {
       ) : (
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
           {data.data.map((d) => (
-            <Link
-              key={d.id}
-              href={`/comercios/${d.slug}`}
-              className="bg-surface border border-line rounded-[var(--radius-lg)] p-5 flex items-start gap-3 hover:border-accent transition-colors"
-            >
-              <Avatar src={d.logoUrl} name={d.name} size="md" tone="accent-soft" />
-              <div className="min-w-0">
-                <h2 className="font-display font-bold text-ink truncate">{d.name}</h2>
-                {(d.city || d.department) && (
-                  <p className="text-sm text-muted inline-flex items-center gap-1.5 mt-0.5">
-                    <MapPin size={12} aria-hidden="true" />
-                    {placeLabel(d.city, d.department)}
-                  </p>
-                )}
-                {d.description && (
-                  <p className="text-sm text-muted mt-2 line-clamp-2">{d.description}</p>
-                )}
-              </div>
-            </Link>
+            <DealershipCard key={d.id} dealership={d} />
           ))}
         </div>
       )}

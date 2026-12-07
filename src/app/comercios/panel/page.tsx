@@ -16,11 +16,17 @@ import MapPicker from '../../components/map/MapPicker'
 import { RichEditor } from '../../components/editor/RichEditor'
 import ImageUploadField from '../../components/editor/ImageUploadField'
 import { UY_DEPARTMENTS, UY_DEPARTMENT_CENTERS, pinOf, type LatLng } from '@/lib/location'
+import { useModule } from '../../components/SiteSettingsProvider'
+import LocationFields from '../../components/LocationFields'
+import { useLocations } from '../../components/useLocations'
+import { sellerPlaceError, sellerPlacePayload, storedPlace } from '@/lib/locations'
 
 function PanelInner() {
   const { user } = useAuth()
   const dealership = user?.dealership
   const showInstagram = SITE_CONFIG.features.instagram
+  const sellerLocation = useModule('seller_location')
+  const locations = useLocations(sellerLocation)
   const copy = SITE_CONFIG.copy.storefronts
 
   const [name, setName] = useState(dealership?.name ?? '')
@@ -29,6 +35,8 @@ function PanelInner() {
   const [address, setAddress] = useState(dealership?.address ?? '')
   const [department, setDepartment] = useState(dealership?.department ?? '')
   const [pin, setPin] = useState<LatLng | null>(dealership ? pinOf(dealership) : null)
+  const [localityCode, setLocalityCode] = useState(() => storedPlace(dealership ?? undefined).localityCode)
+  const place = { department, localityCode, city }
   const [phone, setPhone] = useState(dealership?.phone ?? '')
   const [whatsapp, setWhatsapp] = useState(dealership?.whatsapp ?? '')
   const [website, setWebsite] = useState(dealership?.website ?? '')
@@ -60,6 +68,11 @@ function PanelInner() {
       setError('El nombre no puede quedar vacío.')
       return
     }
+    const placeError = sellerLocation ? sellerPlaceError(locations.list, place) : null
+    if (placeError) {
+      setError(placeError)
+      return
+    }
     if (showInstagram && !looksLikeInstagram(instagram)) {
       setError(INSTAGRAM_ERROR)
       return
@@ -73,6 +86,7 @@ function PanelInner() {
         city: city.trim(),
         address: address.trim(),
         department,
+        ...(sellerLocation ? sellerPlacePayload(locations.list, place) : {}),
         pin,
         phone: phone.trim(),
         whatsapp: whatsapp.trim(),
@@ -150,16 +164,35 @@ function PanelInner() {
           />
 
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-            <Select
-              label="Departamento"
-              value={department}
-              onChange={(e) => setDepartment(e.target.value)}
-              placeholder="Elegí el departamento"
-              options={[...UY_DEPARTMENTS]}
-            />
-            <Input label="Ciudad o barrio" type="text" value={city} onChange={(e) => setCity(e.target.value)} maxLength={100} />
+            {sellerLocation ? (
+              <LocationFields
+                list={locations.list}
+                failed={locations.failed}
+                value={place}
+                onChange={(p) => {
+                  setDepartment(p.department)
+                  setLocalityCode(p.localityCode)
+                  setCity(p.city)
+                }}
+              />
+            ) : (
+              <>
+                <Select
+                  label="Departamento"
+                  value={department}
+                  onChange={(e) => setDepartment(e.target.value)}
+                  placeholder="Elegí el departamento"
+                  options={[...UY_DEPARTMENTS]}
+                />
+                <Input label="Ciudad o barrio" type="text" value={city} onChange={(e) => setCity(e.target.value)} maxLength={100} />
+              </>
+            )}
             <Input label="Dirección" type="text" value={address} onChange={(e) => setAddress(e.target.value)} maxLength={200} />
           </div>
+
+          {sellerLocation && (
+            <p className="text-xs text-muted">La dirección y el mapa son opcionales y no se publican.</p>
+          )}
 
           <div>
             <p className="tm-field__label mb-2">Ubicación en el mapa</p>

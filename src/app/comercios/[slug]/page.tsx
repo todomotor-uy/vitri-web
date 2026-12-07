@@ -12,6 +12,8 @@ import ClassifiedList from '../../components/ClassifiedList'
 import { Avatar } from '../../components/ui/Avatar'
 import DealershipInventory from './DealershipInventory'
 import { pinOf, placeLabel } from '@/lib/location'
+import { getSiteSettings } from '@/lib/site-settings.server'
+import { hasModule } from '@/lib/site-settings'
 import MapView from '../../components/map/MapView'
 import { BIZ, IS_TODOMOTOR, SITE_CONFIG } from '@/lib/tenant'
 import ClassifiedCard from '../../components/ClassifiedCard'
@@ -50,10 +52,15 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
 export default async function DealershipPage({ params }: PageProps) {
   const { slug } = await params
-  const dealership = await getDealership(slug)
+  const stored = await getDealership(slug)
   // A suspended or rejected storefront stops resolving, so it 404s rather than
   // rendering an empty shell that still carries the business name.
-  if (!dealership) notFound()
+  if (!stored) notFound()
+  // seller_location: only city and departamento are public. The API already
+  // leaves the rest out; this keeps a response cached before the switch from
+  // showing it.
+  const privatePlace = hasModule(await getSiteSettings(), 'seller_location')
+  const dealership = privatePlace ? { ...stored, address: null, latitude: null, longitude: null } : stored
 
   // Page one, unfiltered, rendered server-side so crawlers see real stock. Any
   // filtering after that is handled by the client component below.
@@ -101,6 +108,16 @@ export default async function DealershipPage({ params }: PageProps) {
         addressCountry: dealership.countryCode.toUpperCase(),
       },
     }),
+    // City and departamento only, with no street and no coordinates.
+    ...(privatePlace &&
+      (dealership.city || dealership.department) && {
+        address: {
+          '@type': 'PostalAddress',
+          addressLocality: dealership.city ?? undefined,
+          addressRegion: dealership.department ?? undefined,
+          addressCountry: dealership.countryCode.toUpperCase(),
+        },
+      }),
     ...(pinOf(dealership) && {
       geo: { '@type': 'GeoCoordinates', latitude: dealership.latitude, longitude: dealership.longitude },
     }),

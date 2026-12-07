@@ -15,12 +15,18 @@ import { BIZ, SITE_CONFIG } from '@/lib/tenant'
 import { Select } from '../../components/ui/Select'
 import MapPicker from '../../components/map/MapPicker'
 import { UY_DEPARTMENTS, UY_DEPARTMENT_CENTERS, type LatLng } from '@/lib/location'
+import { useModule } from '../../components/SiteSettingsProvider'
+import LocationFields from '../../components/LocationFields'
+import { useLocations } from '../../components/useLocations'
+import { sellerPlaceError, sellerPlacePayload } from '@/lib/locations'
 
 const COUNTRY = process.env.NEXT_PUBLIC_COUNTRY || 'uy'
 
 function ApplyInner() {
   const router = useRouter()
-  const { user, loading, login } = useAuth()
+  const { user, loading, login, loginDismissals } = useAuth()
+  const sellerLocation = useModule('seller_location')
+  const locations = useLocations(sellerLocation)
   const openApply = SITE_CONFIG.features.openStorefrontApply
   const showInstagram = SITE_CONFIG.features.instagram
   const copy = SITE_CONFIG.copy.storefronts
@@ -31,6 +37,9 @@ function ApplyInner() {
   const [address, setAddress] = useState('')
   const [department, setDepartment] = useState('')
   const [pin, setPin] = useState<LatLng | null>(null)
+  // The localidad choice; department and city above hold the rest.
+  const [localityCode, setLocalityCode] = useState('')
+  const place = { department, localityCode, city }
   const [phone, setPhone] = useState('')
   const [whatsapp, setWhatsapp] = useState('')
   const [website, setWebsite] = useState('')
@@ -54,6 +63,11 @@ function ApplyInner() {
       setError('El nombre debe tener máximo 80 caracteres.')
       return
     }
+    const placeError = sellerLocation ? sellerPlaceError(locations.list, place) : null
+    if (placeError) {
+      setError(placeError)
+      return
+    }
     if (showInstagram && !looksLikeInstagram(instagram)) {
       setError(INSTAGRAM_ERROR)
       return
@@ -73,6 +87,7 @@ function ApplyInner() {
         city: city.trim() || undefined,
         address: address.trim() || undefined,
         department: department || undefined,
+        ...(sellerLocation ? sellerPlacePayload(locations.list, place) : {}),
         ...(pin ? { pin } : {}),
         phone: phone.trim() || undefined,
         whatsapp: whatsapp.trim() || undefined,
@@ -92,6 +107,12 @@ function ApplyInner() {
       setSubmitting(false)
     }
   }
+
+  // Closing the login modal ends that attempt: signing in later, from
+  // anywhere, must not send the form by itself.
+  useEffect(() => {
+    awaitingLogin.current = false
+  }, [loginDismissals])
 
   // Resumes the submit that opened the login modal. Someone who turns out to
   // have an account already gets its status below instead of a second request.
@@ -160,7 +181,7 @@ function ApplyInner() {
     <div className="max-w-2xl mx-auto px-4 py-8 space-y-6">
       <div>
         <nav className="iv__crumb mb-3">
-          <Link href="/clasificados">Clasificados</Link>
+          <Link href={copy.applyCrumb?.href ?? '/clasificados'}>{copy.applyCrumb?.label ?? 'Clasificados'}</Link>
           <span>/</span>
           <span>Registrar {BIZ.account}</span>
         </nav>
@@ -197,7 +218,7 @@ function ApplyInner() {
             onChange={(e) => setName(e.target.value)}
             maxLength={80}
             placeholder={SITE_CONFIG.copy.storefronts.namePlaceholder}
-            hint="Así te van a ver los compradores, y define la dirección de tu vidriera."
+            hint={copy.nameHint ?? 'Así te van a ver los compradores, y define la dirección de tu vidriera.'}
           />
 
           <Textarea
@@ -210,21 +231,36 @@ function ApplyInner() {
           />
 
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-            <Select
-              label="Departamento"
-              value={department}
-              onChange={(e) => setDepartment(e.target.value)}
-              placeholder="Elegí el departamento"
-              options={[...UY_DEPARTMENTS]}
-            />
-            <Input
-              label="Ciudad o barrio"
-              type="text"
-              value={city}
-              onChange={(e) => setCity(e.target.value)}
-              maxLength={100}
-              placeholder={SITE_CONFIG.copy.cityPlaceholder}
-            />
+            {sellerLocation ? (
+              <LocationFields
+                list={locations.list}
+                failed={locations.failed}
+                value={place}
+                onChange={(p) => {
+                  setDepartment(p.department)
+                  setLocalityCode(p.localityCode)
+                  setCity(p.city)
+                }}
+              />
+            ) : (
+              <>
+                <Select
+                  label="Departamento"
+                  value={department}
+                  onChange={(e) => setDepartment(e.target.value)}
+                  placeholder="Elegí el departamento"
+                  options={[...UY_DEPARTMENTS]}
+                />
+                <Input
+                  label="Ciudad o barrio"
+                  type="text"
+                  value={city}
+                  onChange={(e) => setCity(e.target.value)}
+                  maxLength={100}
+                  placeholder={SITE_CONFIG.copy.cityPlaceholder}
+                />
+              </>
+            )}
             <Input
               label="Dirección"
               type="text"
@@ -234,6 +270,10 @@ function ApplyInner() {
               placeholder={SITE_CONFIG.copy.storefronts.addressPlaceholder}
             />
           </div>
+
+          {sellerLocation && (
+            <p className="text-xs text-muted">La dirección y el mapa son opcionales y no se publican.</p>
+          )}
 
           <div>
             <p className="tm-field__label mb-2">Ubicación en el mapa</p>

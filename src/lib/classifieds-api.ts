@@ -283,7 +283,8 @@ export interface CreateClassifiedPayload extends VehicleFieldsPayload {
   price: number
   currency: string
   countryCode: string
-  city: string
+  /** Left out where the listing inherits its seller's location. */
+  city?: string
   department?: string
   /** Optional map pin. */
   pin?: LatLng | null
