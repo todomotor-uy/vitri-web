@@ -121,6 +121,10 @@ export interface SiteCopy {
     /** What approval gives, for the admin reviewing requests. */
     adminPerks: string
     namePlaceholder: string
+    /** Under "Nombre" on the request form, when the default does not fit. */
+    nameHint?: string
+    /** First crumb of the request form; /clasificados when left out. */
+    applyCrumb?: NavLink
     addressPlaceholder: string
     /** "<word> de <name>", the fallback description of a storefront page. */
     listingsWord: string
@@ -466,6 +470,8 @@ const CUADRA: SiteConfig = {
       perks: 'Tu trabajo pasa a tener un portfolio propio con tu nombre y podés subir más fotos por obra.',
       adminPerks: 'Aprobar le da portfolio propio y más fotos por obra.',
       namePlaceholder: 'Ej. Taller Mar de Fondo',
+      nameHint: 'Así firmás tu trabajo, y define la dirección de tu perfil.',
+      applyCrumb: { href: '/comercios', label: 'Artistas' },
       addressPlaceholder: 'Ej. Ciudad Vieja, taller con cita previa',
       listingsWord: 'Obras',
       emptyHint: 'Si hacés fotos, cuadros o artesanías, pedí tu perfil y mostrá todo tu trabajo en un solo lugar.',

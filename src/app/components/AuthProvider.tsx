@@ -31,6 +31,8 @@ interface AuthContextType {
     loading: boolean
     login: () => void
     logout: () => void
+    /** How many times the login modal was closed without signing in. */
+    loginDismissals?: number
 }
 
 const AuthContext = createContext<AuthContextType>({
@@ -54,6 +56,11 @@ export default function AuthProvider({ children }: { children: React.ReactNode }
     const [gsiReady, setGsiReady] = useState(false)
     const [showLoginModal, setShowLoginModal] = useState(false)
     const googleBtnRef = useRef<HTMLDivElement | null>(null)
+    const [loginDismissals, setLoginDismissals] = useState(0)
+    const dismissLogin = useCallback(() => {
+        setShowLoginModal(false)
+        setLoginDismissals((n) => n + 1)
+    }, [])
 
     // Handle Google credential response
     const handleCredentialResponse = useCallback(async (response: { credential: string }) => {
@@ -146,7 +153,7 @@ export default function AuthProvider({ children }: { children: React.ReactNode }
 
         const previouslyFocused = document.activeElement as HTMLElement | null
         const onKeyDown = (e: KeyboardEvent) => {
-            if (e.key === 'Escape') setShowLoginModal(false)
+            if (e.key === 'Escape') dismissLogin()
         }
         document.addEventListener('keydown', onKeyDown)
 
@@ -154,7 +161,7 @@ export default function AuthProvider({ children }: { children: React.ReactNode }
             document.removeEventListener('keydown', onKeyDown)
             previouslyFocused?.focus?.()
         }
-    }, [showLoginModal])
+    }, [showLoginModal, dismissLogin])
 
     // On mount: validate stored token
     useEffect(() => {
@@ -186,7 +193,7 @@ export default function AuthProvider({ children }: { children: React.ReactNode }
     }, [])
 
     return (
-        <AuthContext.Provider value={{ user, token, loading, login, logout }}>
+        <AuthContext.Provider value={{ user, token, loading, login, logout, loginDismissals }}>
             {children}
 
             {/* Login modal with real Google button */}
@@ -194,7 +201,7 @@ export default function AuthProvider({ children }: { children: React.ReactNode }
                 <div
                     className="fixed inset-0 z-[1100] flex items-center justify-center bg-[rgba(8,21,46,0.45)] backdrop-blur-sm"
                     onClick={(e) => {
-                        if (e.target === e.currentTarget) setShowLoginModal(false)
+                        if (e.target === e.currentTarget) dismissLogin()
                     }}
                 >
                     <div
@@ -220,7 +227,7 @@ export default function AuthProvider({ children }: { children: React.ReactNode }
                             <div ref={googleBtnRef} />
                         </div>
                         <button
-                            onClick={() => setShowLoginModal(false)}
+                            onClick={dismissLogin}
                             className="text-xs text-muted hover:text-ink transition-colors mt-2 cursor-pointer"
                         >
                             Cancelar

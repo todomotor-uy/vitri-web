@@ -39,6 +39,8 @@ export interface Dealership {
   city?: string | null
   address?: string | null
   department?: string | null
+  /** INE code of the city; only on the owner's own account (seller_location). */
+  localityCode?: string | null
   latitude?: number | null
   longitude?: number | null
   phone?: string | null

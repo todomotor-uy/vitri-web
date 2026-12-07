@@ -102,9 +102,13 @@ function formatFullDate(iso: string) {
 
 export default async function ClassifiedDetailPage({ params }: PageProps) {
   const { id } = await params
-  const classified = await getClassified(id)
-  if (!classified) notFound()
+  const stored = await getClassified(id)
+  if (!stored) notFound()
   const settings = await getSiteSettings()
+  // seller_location: a listing never shows a pin, even one cached from before.
+  const classified = hasModule(settings, 'seller_location')
+    ? { ...stored, latitude: undefined, longitude: undefined }
+    : stored
   const attributeDefinitions = hasModule(settings, 'listing_attributes')
     ? await loadListingAttributes(true, classified.category).catch(() => [])
     : null

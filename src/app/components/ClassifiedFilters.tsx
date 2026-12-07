@@ -9,7 +9,9 @@ import {
   fuelTypeLabels,
   transmissionLabels,
 } from '@/types/classified'
-import { useCategories } from './SiteSettingsProvider'
+import { useCategories, useModule } from './SiteSettingsProvider'
+import { useLocations } from './useLocations'
+import { localitiesOf } from '@/lib/locations'
 import ListingAttributeFilters from './ListingAttributeFilters'
 import type { ListingAttributeDefinition } from '@/lib/listing-attributes'
 import { Button } from './ui/Button'
@@ -47,6 +49,10 @@ export default function ClassifiedFilters({
   attributeDefinitions?: ListingAttributeDefinition[]
 }) {
   const categories = useCategories()
+  // seller_location: the city is picked from the departamento's localidades
+  // (or typed, for sellers outside the list).
+  const sellerLocation = useModule('seller_location')
+  const locations = useLocations(sellerLocation)
   const router = useRouter()
   const searchParams = useSearchParams()
 
@@ -171,7 +177,11 @@ export default function ClassifiedFilters({
           <Select
             aria-label="Departamento"
             value={current('department')}
-            onChange={(e) => update({ department: e.target.value || null })}
+            onChange={(e) => {
+              // A localidad belongs to its departamento. The input follows
+              // the URL.
+              update({ department: e.target.value || null, ...(sellerLocation ? { city: null } : {}) })
+            }}
             placeholder="Todos"
             options={[...UY_DEPARTMENTS]}
           />
@@ -185,8 +195,18 @@ export default function ClassifiedFilters({
               aria-label="Ciudad"
               value={city}
               onChange={(e) => setCity(e.target.value)}
-              placeholder="Ej. Montevideo"
+              placeholder={sellerLocation && !current('department') ? 'Elegí un departamento' : 'Ej. Montevideo'}
+              {...(sellerLocation
+                ? { list: 'filter-localities', disabled: !current('department') && !city }
+                : {})}
             />
+            {sellerLocation && (
+              <datalist id="filter-localities">
+                {localitiesOf(locations.list, current('department')).map((l) => (
+                  <option key={l.code} value={l.name} />
+                ))}
+              </datalist>
+            )}
           </div>
         </div>
 
