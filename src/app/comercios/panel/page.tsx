@@ -7,6 +7,7 @@ import { updateMyDealership, uploadMyDealershipImage } from '@/lib/dealerships-a
 import { translateApiError } from '@/lib/api-error'
 import RequireAuth from '../../components/RequireAuth'
 import { useAuth } from '../../components/AuthProvider'
+import { useModule } from '../../components/SiteSettingsProvider'
 import { Button, ButtonLink } from '../../components/ui/Button'
 import { Input, Textarea } from '../../components/ui/Input'
 import { Select } from '../../components/ui/Select'
@@ -17,6 +18,7 @@ import { UY_DEPARTMENTS, UY_DEPARTMENT_CENTERS, pinOf, type LatLng } from '@/lib
 
 function PanelInner() {
   const { user } = useAuth()
+  const bookings = useModule('bookings')
   const dealership = user?.dealership
 
   const [name, setName] = useState(dealership?.name ?? '')
@@ -101,6 +103,12 @@ function PanelInner() {
             <ExternalLink size={13} aria-hidden="true" />
           </Link>
         )}
+        <Link
+          href={`/negocio/${dealership.id}`}
+          className="inline-flex items-center gap-1.5 text-sm text-accent mt-2 ml-4"
+        >
+          {bookings ? 'Agenda, equipo y horarios' : 'Equipo y locales'}
+        </Link>
       </div>
 
       {dealership.status !== 'approved' && (

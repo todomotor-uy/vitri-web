@@ -49,6 +49,8 @@ Después, todo lo demás se edita desde **`/admin/sitio`** del propio sitio (con
 - Nombre, hashtag de Instagram, módulos, rubros, duración de los avisos.
 - **Solo superadmins**: dirección pública (`baseUrl`, adonde la API manda la revalidación de cache e IndexNow) y cliente de Google (`googleClientId`).
 
+**Módulos de gestión (ERP).** `bookings` (reservas y agendas) se suma a `modules` y necesita `storefronts`. Sus ajustes por sitio (plantillas, reglas y vocabulario) van en `moduleSettings.bookings`, también editables en `/admin/sitio`; la zona horaria en `timezone`. Después cada comercio lo prende en su panel (**Módulos**). Ver `vitri-api/ERP.md` y `vitri-api/BOOKINGS_PLAN.md`.
+
 Los superadmins salen de `SUPERADMIN_EMAILS` en Railway. Los admins de cada sitio se asignan en `/admin/usuarios` después de su primer login.
 
 ## 4. Código del front

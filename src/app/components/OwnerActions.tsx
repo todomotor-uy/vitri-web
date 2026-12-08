@@ -8,6 +8,7 @@ import { formatDate } from '@/lib/format'
 import { deleteClassified, renewClassified, updateClassified } from '@/lib/classifieds-api'
 import { translateApiError } from '@/lib/api-error'
 import { useAuth } from './AuthProvider'
+import { canManageListing, useManagedBusinesses } from './useManagedBusinesses'
 import { Button, ButtonLink } from './ui/Button'
 import StatusBadge from './StatusBadge'
 
@@ -23,8 +24,10 @@ export default function OwnerActions({ classified }: OwnerActionsProps) {
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState<string | null>(null)
 
-  // Only render for the owner
-  if (!user || user.id !== classified.userId) {
+  const managed = useManagedBusinesses()
+
+  // Only for its author, or a manager of the business it is a product of
+  if (!canManageListing(user?.id, classified, managed)) {
     return null
   }
 

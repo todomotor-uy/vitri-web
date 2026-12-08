@@ -12,13 +12,18 @@
  */
 import { SITE_CONFIG, type NavLink } from '@/lib/tenant'
 
-export type ModuleName = 'news' | 'events' | 'classifieds' | 'storefronts' | 'catalog' | 'ads'
+export type ModuleName = 'news' | 'events' | 'classifieds' | 'storefronts' | 'bookings' | 'catalog' | 'ads'
 
 export const MODULES: { id: ModuleName; label: string; description: string }[] = [
   { id: 'news', label: 'Novedades', description: 'Notas, etiquetas y RSS.' },
   { id: 'events', label: 'Eventos', description: 'El calendario en /eventos.' },
   { id: 'classifieds', label: 'Clasificados', description: 'Avisos de los usuarios, con renovación.' },
   { id: 'storefronts', label: 'Comercios', description: 'Cuentas de negocio con su propia página.' },
+  {
+    id: 'bookings',
+    label: 'Reservas y agendas',
+    description: 'Los comercios reciben turnos o reservas: equipo, horarios, locales y servicios. Necesita Comercios.',
+  },
   { id: 'catalog', label: 'Catálogo de vehículos', description: 'Fichas, marcas, comparador, guía de compra y búsqueda.' },
   { id: 'ads', label: 'Publicidad', description: 'Espacios de anuncios del sistema de publicidad.' },
 ]
@@ -127,6 +132,7 @@ const NAV_MODULE: Record<string, ModuleName> = {
   '/eventos': 'events',
   '/clasificados': 'classifieds',
   '/comercios': 'storefronts',
+  '/reservas': 'bookings',
 }
 
 /** The site's menu, without the sections whose module is off. */

@@ -12,6 +12,7 @@ export const PERM = {
   users: 'users.manage',
   catalog: 'catalog.manage',
   site: 'site.manage',
+  bookings: 'bookings.manage',
 } as const
 
 export type Permission = (typeof PERM)[keyof typeof PERM]

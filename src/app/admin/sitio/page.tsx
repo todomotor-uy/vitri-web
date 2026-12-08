@@ -4,6 +4,8 @@ import { useEffect, useMemo, useState } from 'react'
 import { AlertCircle, ArrowDown, ArrowUp, CheckCircle, Plus, Trash2 } from 'lucide-react'
 import { fetchSiteSettings, updateSiteSettings, type AdminSiteSettings } from '@/lib/ops-api'
 import { MODULES, type CategoryOption, type ModuleName } from '@/lib/site-settings'
+import { Select } from '../../components/ui/Select'
+import { ASSIGN_STRATEGY_LABELS, MODE_LABELS, type AssignStrategy, type BookingPolicy, type BookingSettings, type Vocabulary } from '@/lib/erp'
 import { translateApiError } from '@/lib/api-error'
 import { BIZ } from '@/lib/tenant'
 import { Button } from '../../components/ui/Button'
@@ -29,6 +31,49 @@ function keyFromLabel(label: string): string {
     .replace(/_+$/, '')
   return k.slice(0, 30)
 }
+
+/** Drops empty fields so "nothing set" always looks the same. */
+function cleanBookingSettings(b: BookingSettings): BookingSettings {
+  const vocabulary = Object.fromEntries(
+    Object.entries(b.vocabulary ?? {})
+      .map(([k, v]) => [k, (v ?? '').trim()])
+      .filter(([, v]) => v)
+  )
+  const policy = Object.fromEntries(Object.entries(b.policy ?? {}).filter(([, v]) => v !== undefined && v !== null))
+  const out: BookingSettings = {}
+  if (b.templates && b.templates.length) out.templates = [...b.templates].sort()
+  if (Object.keys(policy).length) out.policy = policy
+  if (Object.keys(vocabulary).length) out.vocabulary = vocabulary
+  // {} rather than null: the API reads null as "leave it", {} as "clear it".
+  return out
+}
+
+const VOCAB_FIELDS: { key: keyof Vocabulary; label: string }[] = [
+  { key: 'booking', label: 'Una reserva' },
+  { key: 'bookings', label: 'Varias' },
+  { key: 'offering', label: 'Lo que se reserva' },
+  { key: 'offerings', label: 'En plural' },
+  { key: 'resource', label: 'Quién atiende' },
+  { key: 'resources', label: 'En plural' },
+  { key: 'location', label: 'El lugar' },
+  { key: 'locations', label: 'En plural' },
+  { key: 'party', label: 'La gente' },
+]
+
+const POLICY_NUM: { key: keyof BookingPolicy; label: string }[] = [
+  { key: 'slotIntervalMin', label: 'Minutos entre horarios' },
+  { key: 'minLeadMin', label: 'Anticipación mínima (min)' },
+  { key: 'maxAdvanceDays', label: 'Días hacia adelante' },
+  { key: 'cancelUntilMin', label: 'Cancelar hasta (min antes)' },
+  { key: 'rescheduleUntilMin', label: 'Reprogramar hasta (min antes)' },
+  { key: 'maxActivePerCustomer', label: 'Activas por cliente (0 = sin límite)' },
+]
+
+const POLICY_BOOL: { key: keyof BookingPolicy; label: string }[] = [
+  { key: 'requiresApproval', label: 'El negocio confirma cada reserva' },
+  { key: 'allowGuest', label: 'Se puede reservar sin cuenta' },
+  { key: 'allowResourceChoice', label: 'El cliente elige quién lo atiende' },
+]
 
 let nextRow = 0
 const rowId = () => `row-${nextRow++}`
@@ -87,6 +132,10 @@ export default function SiteSettingsPage() {
   const [listingDays, setListingDays] = useState('30')
   const [storefrontNeverExpire, setStorefrontNeverExpire] = useState(false)
   const [verifiedOnly, setVerifiedOnly] = useState(false)
+  const [timezone, setTimezone] = useState('')
+  const [templates, setTemplates] = useState<string[]>([])
+  const [vocab, setVocab] = useState<Partial<Vocabulary>>({})
+  const [policy, setPolicy] = useState<BookingPolicy>({})
   const [error, setError] = useState<string | null>(null)
   const [saved, setSaved] = useState(false)
   const [saving, setSaving] = useState(false)
@@ -102,6 +151,10 @@ export default function SiteSettingsPage() {
     setListingDays(String(s.listingDays))
     setStorefrontNeverExpire(s.storefrontListingsNeverExpire)
     setVerifiedOnly(s.verifiedSellersOnly)
+    setTimezone(s.timezone ?? '')
+    setTemplates(s.moduleSettings.bookings?.templates ?? [])
+    setVocab(s.moduleSettings.bookings?.vocabulary ?? {})
+    setPolicy(s.moduleSettings.bookings?.policy ?? {})
   }
 
   useEffect(() => {
@@ -126,8 +179,10 @@ export default function SiteSettingsPage() {
       listingDays: Number(listingDays),
       storefrontListingsNeverExpire: storefrontNeverExpire,
       verifiedSellersOnly: verifiedOnly,
+      timezone: timezone.trim(),
+      moduleSettings: { bookings: cleanBookingSettings({ templates, vocabulary: vocab, policy }) },
     }),
-    [name, hashtag, baseUrl, googleClientId, superAdmin, modules, rows, listingDays, storefrontNeverExpire, verifiedOnly]
+    [name, hashtag, baseUrl, googleClientId, superAdmin, modules, rows, listingDays, storefrontNeverExpire, verifiedOnly, timezone, templates, vocab, policy]
   )
 
   const dirty = useMemo(() => {
@@ -146,6 +201,8 @@ export default function SiteSettingsPage() {
       listingDays: loaded.listingDays,
       storefrontListingsNeverExpire: loaded.storefrontListingsNeverExpire,
       verifiedSellersOnly: loaded.verifiedSellersOnly,
+      timezone: loaded.timezone ?? '',
+      moduleSettings: { bookings: cleanBookingSettings(loaded.moduleSettings.bookings ?? {}) },
     }
     return JSON.stringify(before) !== JSON.stringify(payload)
   }, [loaded, payload, superAdmin])
@@ -166,6 +223,7 @@ export default function SiteSettingsPage() {
   }
 
   const usage = (key: string) => loaded.categoryUsage[key] ?? 0
+  const bookingDefaults = loaded.moduleDefaults.bookings
   const on = (m: ModuleName) => modules.includes(m)
   const toggleModule = (m: ModuleName, value: boolean) =>
     setModules((prev) => (value ? [...prev, m] : prev.filter((x) => x !== m)))
@@ -269,6 +327,98 @@ export default function SiteSettingsPage() {
             </Checkbox>
           ))}
         </div>
+      </Card>
+
+      <Card
+        title="Reservas y horarios"
+        hint="La zona horaria vale para todo el sitio. Lo demás es lo que heredan los negocios que reciben reservas; cada uno lo puede cambiar en su panel."
+      >
+        <div className="max-w-[320px]">
+          <Input
+            label="Zona horaria (IANA)"
+            value={timezone}
+            placeholder="America/Montevideo"
+            onChange={(e) => setTimezone(e.target.value)}
+            hint="Vacío la deduce del país del sitio."
+          />
+        </div>
+        {on('bookings') && bookingDefaults && (
+          <>
+            <div className="space-y-2">
+              <p className="tm-field__label">Tipos de negocio que se ofrecen (ninguno marcado = todos)</p>
+              {bookingDefaults.availableTemplates.map((t) => (
+                <Checkbox
+                  key={t.key}
+                  checked={templates.includes(t.key)}
+                  onChange={(v) => setTemplates((prev) => (v ? [...prev, t.key] : prev.filter((x) => x !== t.key)))}
+                >
+                  <span className="font-semibold text-ink">{t.label}</span>
+                  <span className="block text-xs text-muted">{MODE_LABELS[t.mode]}</span>
+                </Checkbox>
+              ))}
+            </div>
+            <div>
+              <p className="tm-field__label mb-2">Cómo se llaman las cosas (vacío usa lo de la plantilla)</p>
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                {VOCAB_FIELDS.map((f) => (
+                  <Input
+                    key={f.key}
+                    label={f.label}
+                    size="sm"
+                    maxLength={30}
+                    placeholder={bookingDefaults.vocabulary[f.key]}
+                    value={vocab[f.key] ?? ''}
+                    onChange={(e) => setVocab((x) => ({ ...x, [f.key]: e.target.value }))}
+                  />
+                ))}
+              </div>
+            </div>
+            <div>
+              <p className="tm-field__label mb-2">Reglas por defecto (vacío usa la del sistema)</p>
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                {POLICY_NUM.map((f) => (
+                  <Input
+                    key={f.key}
+                    label={f.label}
+                    size="sm"
+                    type="number"
+                    min={0}
+                    placeholder={String(bookingDefaults.policy[f.key])}
+                    value={policy[f.key] === undefined ? '' : String(policy[f.key])}
+                    onChange={(e) =>
+                      setPolicy((p) => {
+                        const next = { ...p }
+                        if (e.target.value === '') delete next[f.key]
+                        else (next as Record<string, number>)[f.key] = Number(e.target.value)
+                        return next
+                      })
+                    }
+                  />
+                ))}
+              </div>
+              <div className="space-y-2 mt-3">
+                {POLICY_BOOL.map((f) => (
+                  <Checkbox
+                    key={f.key}
+                    checked={policy[f.key] === undefined ? !!bookingDefaults.policy[f.key] : !!policy[f.key]}
+                    onChange={(v) => setPolicy((p) => ({ ...p, [f.key]: v }))}
+                  >
+                    {f.label}
+                  </Checkbox>
+                ))}
+              </div>
+              <div className="mt-3 max-w-sm">
+                <Select
+                  label="Si el cliente no elige, la reserva va a"
+                  size="sm"
+                  value={policy.assignStrategy ?? bookingDefaults.policy.assignStrategy}
+                  onChange={(e) => setPolicy((p) => ({ ...p, assignStrategy: e.target.value as AssignStrategy }))}
+                  options={Object.entries(ASSIGN_STRATEGY_LABELS).map(([value, label]) => ({ value, label }))}
+                />
+              </div>
+            </div>
+          </>
+        )}
       </Card>
 
       <Card title="Vencimiento de los avisos">

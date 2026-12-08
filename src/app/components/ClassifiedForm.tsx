@@ -42,9 +42,11 @@ interface ClassifiedFormProps {
   mode: 'create' | 'edit'
   initial?: Classified
   facets: ClassifiedFacets
+  /** On create: publish it as a product of this business. */
+  businessId?: string
 }
 
-export default function ClassifiedForm({ mode, initial, facets }: ClassifiedFormProps) {
+export default function ClassifiedForm({ mode, initial, facets, businessId }: ClassifiedFormProps) {
   const router = useRouter()
   const { user } = useAuth()
 
@@ -248,6 +250,7 @@ export default function ClassifiedForm({ mode, initial, facets }: ClassifiedForm
           ...(showsPin && pin ? { pin } : {}),
           showContactInfo,
           ...buildVehicleFields(),
+          ...(businessId ? { businessId } : {}),
         }
         if (contactInfo.trim()) payload.contactInfo = contactInfo.trim()
 

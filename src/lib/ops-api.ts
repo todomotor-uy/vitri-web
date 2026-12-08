@@ -6,6 +6,7 @@ import type { SiteEvent } from '@/types/event'
 import { tenantHeader } from '@/lib/tenant'
 import { refreshPublicContent } from './content-cache'
 import type { CategoryOption, ModuleName } from './site-settings'
+import type { BookingSettings, BusinessTemplate, Policy, Vocabulary } from './erp'
 
 /**
  * The operator side of the API — `/api/ops/*`, behind the admin role on a real
@@ -498,6 +499,19 @@ export interface AdminSiteSettings {
   /** Only accounts with an approved storefront may publish. */
   verifiedSellersOnly: boolean
   paidListings: boolean
+  /** IANA zone the site's businesses default to ("America/Montevideo"). */
+  timezone: string
+  /** What the site sets for each ERP module, by module key; absent inherits the defaults. */
+  moduleSettings: { bookings?: BookingSettings } & Record<string, unknown>
+  /** What each configurable module's businesses start from on this site, defaults filled in. */
+  moduleDefaults: { bookings?: BookingSiteDefaults } & Record<string, unknown>
+}
+
+/** The bookings module's starting point on a site. */
+export interface BookingSiteDefaults {
+  vocabulary: Vocabulary
+  policy: Policy
+  availableTemplates: BusinessTemplate[]
 }
 
 export interface SiteSettingsInput {
@@ -512,6 +526,9 @@ export interface SiteSettingsInput {
   listingDays?: number
   storefrontListingsNeverExpire?: boolean
   verifiedSellersOnly?: boolean
+  timezone?: string
+  /** By module key; null clears a module's settings. */
+  moduleSettings?: { bookings?: BookingSettings | null } & Record<string, unknown>
 }
 
 export async function fetchSiteSettings(): Promise<AdminSiteSettings> {

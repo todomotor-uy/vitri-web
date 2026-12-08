@@ -1,12 +1,15 @@
 'use client'
 
 import Link from 'next/link'
-import { BadgeCheck, Clock } from 'lucide-react'
+import { Suspense } from 'react'
+import { useSearchParams } from 'next/navigation'
+import { BadgeCheck, Clock, Store } from 'lucide-react'
 import { ClassifiedFacets } from '@/types/classified'
 import { BIZ, SITE_CONFIG } from '@/lib/tenant'
 import RequireAuth from '../../components/RequireAuth'
 import ClassifiedForm from '../../components/ClassifiedForm'
 import { useAuth } from '../../components/AuthProvider'
+import { useManagedBusinesses } from '../../components/useManagedBusinesses'
 
 interface Props {
   facets: ClassifiedFacets
@@ -29,15 +32,53 @@ export default function NewClassifiedClient({ facets, verifiedSellersOnly }: Pro
           </h1>
         </div>
 
-        <Gate verifiedSellersOnly={verifiedSellersOnly}>
-          <p className="text-sm text-muted -mt-3">
-            Publicar es gratis. Queda activo 30 días y lo podés renovar cuando esté por vencer.
-          </p>
-          <ClassifiedForm mode="create" facets={facets} />
-        </Gate>
+        <Suspense fallback={null}>
+          <ForBusiness verifiedSellersOnly={verifiedSellersOnly} facets={facets} />
+        </Suspense>
       </div>
     </RequireAuth>
   )
+}
+
+/**
+ * `?negocio=<id>` publishes the listing as a product of a business the user
+ * runs, from its panel. Without it, as before: the user's own listing.
+ */
+function ForBusiness({ verifiedSellersOnly, facets }: Props) {
+  const businessId = useSearchParams().get('negocio') || undefined
+  const managed = useManagedBusinesses()
+  const business = businessId ? managed?.find((b) => b.id === businessId) : undefined
+
+  if (businessId) {
+    if (!managed) return <p className="text-sm text-muted">Cargando…</p>
+    if (!business) {
+      return (
+        <Notice icon={<Store size={22} aria-hidden="true" />} title="No podés publicar para ese negocio">
+          Solo los dueños y encargados publican productos de un negocio.
+        </Notice>
+      )
+    }
+  }
+
+  const form = (
+    <>
+      {business ? (
+        <p className="text-sm text-muted -mt-3">
+          Lo publicás como producto de <strong className="text-ink">{business.name}</strong>: aparece en su página y
+          cualquier encargado lo puede editar. Queda activo 30 días y se puede renovar.
+        </p>
+      ) : (
+        <p className="text-sm text-muted -mt-3">
+          Publicar es gratis. Queda activo 30 días y lo podés renovar cuando esté por vencer.
+        </p>
+      )}
+      <ClassifiedForm mode="create" facets={facets} businessId={business?.id} />
+    </>
+  )
+  // An approved business can publish on a verified-sellers site even when
+  // the person doing it has no storefront of their own.
+  if (business && business.status === 'approved') return form
+  return <Gate verifiedSellersOnly={verifiedSellersOnly}>{form}</Gate>
 }
 
 /**

@@ -57,11 +57,15 @@ export interface Dealership {
   /** What the applicant is shown when turned down. Never the internal note. */
   rejectionReason?: string | null
   createdAt: string
+  /** The ERP modules its business has on that its page links to ("bookings"). */
+  modules?: string[]
 }
 
 export interface Classified {
   id: string
   userId: string
+  /** The business this listing is a product of, when it is one. */
+  businessId?: string
   user: ClassifiedUser
   countryCode: string
   city: string
