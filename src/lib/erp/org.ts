@@ -106,6 +106,8 @@ export interface ModuleState<C = unknown> {
   /** The site offers it. */
   offered: boolean
   enabled: boolean
+  /** The owner may turn it on: the site's admin has the last word. */
+  allowed: boolean
   /** What the module hands its screens, when it is on. */
   context?: C
 }

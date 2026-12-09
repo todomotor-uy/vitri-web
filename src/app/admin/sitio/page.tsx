@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useState } from 'react'
 import { AlertCircle, ArrowDown, ArrowUp, CheckCircle, Plus, Trash2 } from 'lucide-react'
-import { fetchSiteSettings, updateSiteSettings, type AdminSiteSettings } from '@/lib/ops-api'
+import { fetchSiteSettings, updateSiteSettings, type AdminSiteSettings, type ModulePolicy } from '@/lib/ops-api'
 import { MODULES, type CategoryOption, type ModuleName } from '@/lib/site-settings'
 import { Select } from '../../components/ui/Select'
 import { ASSIGN_STRATEGY_LABELS, MODE_LABELS, type AssignStrategy, type BookingPolicy, type BookingSettings, type Vocabulary } from '@/lib/erp'
@@ -137,6 +137,7 @@ export default function SiteSettingsPage() {
   const [templates, setTemplates] = useState<string[]>([])
   const [vocab, setVocab] = useState<Partial<Vocabulary>>({})
   const [policy, setPolicy] = useState<BookingPolicy>({})
+  const [access, setAccess] = useState<Record<string, ModulePolicy>>({})
   const [error, setError] = useState<string | null>(null)
   const [saved, setSaved] = useState(false)
   const [saving, setSaving] = useState(false)
@@ -156,6 +157,7 @@ export default function SiteSettingsPage() {
     setTemplates(s.moduleSettings.bookings?.templates ?? [])
     setVocab(s.moduleSettings.bookings?.vocabulary ?? {})
     setPolicy(s.moduleSettings.bookings?.policy ?? {})
+    setAccess(Object.fromEntries(s.orgModules.map((m) => [m.key, m.policy])))
   }
 
   useEffect(() => {
@@ -182,8 +184,9 @@ export default function SiteSettingsPage() {
       verifiedSellersOnly: verifiedOnly,
       timezone: timezone.trim(),
       moduleSettings: { bookings: cleanBookingSettings({ templates, vocabulary: vocab, policy }) },
+      orgModulePolicies: access,
     }),
-    [name, hashtag, baseUrl, googleClientId, superAdmin, modules, rows, listingDays, storefrontNeverExpire, verifiedOnly, timezone, templates, vocab, policy]
+    [name, hashtag, baseUrl, googleClientId, superAdmin, modules, rows, listingDays, storefrontNeverExpire, verifiedOnly, timezone, templates, vocab, policy, access]
   )
 
   const dirty = useMemo(() => {
@@ -204,6 +207,7 @@ export default function SiteSettingsPage() {
       verifiedSellersOnly: loaded.verifiedSellersOnly,
       timezone: loaded.timezone ?? '',
       moduleSettings: { bookings: cleanBookingSettings(loaded.moduleSettings.bookings ?? {}) },
+      orgModulePolicies: Object.fromEntries(loaded.orgModules.map((m) => [m.key, m.policy])),
     }
     return JSON.stringify(before) !== JSON.stringify(payload)
   }, [loaded, payload, superAdmin])
@@ -329,6 +333,40 @@ export default function SiteSettingsPage() {
           ))}
         </div>
       </Card>
+
+      {loaded.orgModules.some((m) => on(m.key)) && (
+        <Card
+          title="Módulos para las empresas"
+          hint="Lo que tiene cada empresa si no le definís otra cosa. Para una en particular, entrá a Comercios y abrí sus Módulos."
+        >
+          {loaded.orgModules
+            .filter((m) => on(m.key))
+            .map((m) => (
+              <div key={m.key} className="flex flex-wrap items-center justify-between gap-3">
+                {access[m.key] === 'restricted' && m.policy !== 'restricted' && (
+                  <p role="alert" className="order-last w-full text-xs text-danger-ink">
+                    Al guardar se apaga en las empresas que no habilites en Comercios. Sus datos quedan guardados.
+                  </p>
+                )}
+                <div className="min-w-0">
+                  <p className="text-sm font-semibold text-ink">{m.name}</p>
+                  <p className="text-xs text-muted">{m.description}</p>
+                </div>
+                <Select
+                  size="sm"
+                  aria-label={`${m.name} por defecto`}
+                  value={access[m.key] ?? 'optional'}
+                  onChange={(e) => setAccess((prev) => ({ ...prev, [m.key]: e.target.value as ModulePolicy }))}
+                  options={[
+                    { value: 'auto', label: 'Activado para todas' },
+                    { value: 'optional', label: 'Cada dueño decide' },
+                    { value: 'restricted', label: 'Solo las que habilite el portal' },
+                  ]}
+                />
+              </div>
+            ))}
+        </Card>
+      )}
 
       <Card
         title="Reservas y horarios"

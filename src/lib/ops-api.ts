@@ -491,6 +491,8 @@ export interface AdminSiteSettings {
   googleClientId: string
   modules: ModuleName[]
   availableModules: ModuleName[]
+  /** The ERP modules for this kind of site, with what its businesses get by default. */
+  orgModules: OrgModuleDefault[]
   categories: CategoryOption[]
   /** Listings per category key, deleted ones aside. A used key cannot be removed. */
   categoryUsage: Record<string, number>
@@ -529,6 +531,7 @@ export interface SiteSettingsInput {
   timezone?: string
   /** By module key; null clears a module's settings. */
   moduleSettings?: { bookings?: BookingSettings | null } & Record<string, unknown>
+  orgModulePolicies?: Partial<Record<string, ModulePolicy>>
 }
 
 export async function fetchSiteSettings(): Promise<AdminSiteSettings> {
@@ -569,5 +572,36 @@ export async function saveMailSettings(input: { username: string; password?: str
 
 export async function deleteMailSettings(): Promise<MailSettings> {
   const response = await opsFetch('/site/mail', { method: 'DELETE' })
+  return (await response.json()).data
+}
+
+/** What a site's businesses get of an ERP module by default. */
+export type ModulePolicy = 'auto' | 'optional' | 'restricted'
+/** What the site's admin set for one business. */
+export type ModuleSetting = 'default' | 'on' | 'off'
+
+export interface OrgModuleDefault {
+  key: ModuleName
+  name: string
+  description: string
+  policy: ModulePolicy
+}
+
+export interface OrgModuleAccess {
+  key: string
+  name: string
+  description: string
+  policy: ModulePolicy
+  setting: ModuleSetting
+  enabled: boolean
+}
+
+export async function fetchOrgModules(orgId: string): Promise<OrgModuleAccess[]> {
+  const response = await opsFetch(`/orgs/${orgId}/modules`)
+  return (await response.json()).data
+}
+
+export async function setOrgModule(orgId: string, key: string, setting: ModuleSetting): Promise<OrgModuleAccess[]> {
+  const response = await opsFetch(`/orgs/${orgId}/modules/${key}`, { method: 'PUT', body: JSON.stringify({ setting }) })
   return (await response.json()).data
 }

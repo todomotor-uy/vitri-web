@@ -3,6 +3,7 @@
 import { Badge } from '../../../components/ui/Badge'
 import { Button } from '../../../components/ui/Button'
 import { setModule, type ModuleState } from '@/lib/erp'
+import { SITE_CONFIG } from '@/lib/tenant'
 import { Card, Note, PageTitle, useAction } from '../../ui'
 import { useBiz } from '../BizContext'
 
@@ -44,7 +45,7 @@ export default function ModulesPage() {
           actions={
             <div className="flex items-center gap-2">
               <Badge tone={m.enabled ? 'positive' : 'neutral'}>{m.enabled ? 'Prendido' : 'Apagado'}</Badge>
-              {biz.isOwner && m.offered && (
+              {biz.isOwner && m.offered && m.allowed && (
                 <Button
                   size="sm"
                   variant={m.enabled ? 'ghost' : 'primary'}
@@ -62,6 +63,9 @@ export default function ModulesPage() {
         >
           {m.requires.length > 0 && (
             <p className="text-xs text-muted">Necesita: {m.requires.map((k) => names[k] ?? k).join(', ')}</p>
+          )}
+          {m.offered && !m.allowed && (
+            <p className="text-xs text-muted">No está habilitado para tu empresa. Pedíselo al equipo de {SITE_CONFIG.name}.</p>
           )}
           {!m.offered && <p className="text-xs text-muted">Este sitio ya no lo ofrece. Lo que cargaste queda guardado.</p>}
         </Card>
