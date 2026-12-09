@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import { AlertCircle, ArrowDown, ArrowUp, CheckCircle, Plus, Trash2 } from 'lucide-react'
 import { fetchSiteSettings, updateSiteSettings, type AdminSiteSettings, type ModulePolicy } from '@/lib/ops-api'
-import { MODULES, type CategoryOption, type ModuleName } from '@/lib/site-settings'
+import { type CategoryOption, type ModuleName } from '@/lib/site-settings'
 import { Select } from '../../components/ui/Select'
 import { ASSIGN_STRATEGY_LABELS, MODE_LABELS, type AssignStrategy, type BookingPolicy, type BookingSettings, type Vocabulary } from '@/lib/erp'
 import { translateApiError } from '@/lib/api-error'
@@ -128,6 +128,7 @@ export default function SiteSettingsPage() {
   const [hashtag, setHashtag] = useState('')
   const [baseUrl, setBaseUrl] = useState('')
   const [googleClientId, setGoogleClientId] = useState('')
+  // Which modules the site runs is set from the Vitri superadmin, not here: read only.
   const [modules, setModules] = useState<ModuleName[]>([])
   const [rows, setRows] = useState<CategoryRow[]>([])
   const [listingDays, setListingDays] = useState('30')
@@ -172,7 +173,6 @@ export default function SiteSettingsPage() {
       hashtag: hashtag.trim().replace(/^#/, ''),
       // Only a super admin may send these; the API answers 403 otherwise.
       ...(superAdmin ? { baseUrl: baseUrl.trim().replace(/\/+$/, ''), googleClientId: googleClientId.trim() } : {}),
-      modules,
       categories: rows.map(({ key, label, neverExpires, vehicleFields }) => ({
         key: key.trim(),
         label: label.trim(),
@@ -186,7 +186,7 @@ export default function SiteSettingsPage() {
       moduleSettings: { bookings: cleanBookingSettings({ templates, vocabulary: vocab, policy }) },
       orgModulePolicies: access,
     }),
-    [name, hashtag, baseUrl, googleClientId, superAdmin, modules, rows, listingDays, storefrontNeverExpire, verifiedOnly, timezone, templates, vocab, policy, access]
+    [name, hashtag, baseUrl, googleClientId, superAdmin, rows, listingDays, storefrontNeverExpire, verifiedOnly, timezone, templates, vocab, policy, access]
   )
 
   const dirty = useMemo(() => {
@@ -195,7 +195,6 @@ export default function SiteSettingsPage() {
       name: loaded.name,
       hashtag: loaded.hashtag,
       ...(superAdmin ? { baseUrl: loaded.baseUrl, googleClientId: loaded.googleClientId } : {}),
-      modules: loaded.modules,
       categories: loaded.categories.map(({ key, label, neverExpires, vehicleFields }) => ({
         key,
         label,
@@ -230,8 +229,6 @@ export default function SiteSettingsPage() {
   const usage = (key: string) => loaded.categoryUsage[key] ?? 0
   const bookingDefaults = loaded.moduleDefaults.bookings
   const on = (m: ModuleName) => modules.includes(m)
-  const toggleModule = (m: ModuleName, value: boolean) =>
-    setModules((prev) => (value ? [...prev, m] : prev.filter((x) => x !== m)))
   const updateRow = (id: string, patch: Partial<CategoryRow>) =>
     setRows((prev) => prev.map((r) => (r.rowId === id ? { ...r, ...patch } : r)))
   const move = (index: number, delta: number) =>
@@ -318,24 +315,6 @@ export default function SiteSettingsPage() {
             />
           </div>
         )}
-      </Card>
-
-      <Card
-        title="Módulos"
-        hint="Un módulo apagado desaparece del menú y sus páginas dan 404. No se borra nada: si lo volvés a prender, está todo como estaba."
-      >
-        <div className="space-y-3">
-          {[
-            ...MODULES.filter((m) => loaded.availableModules.includes(m.id) && !loaded.orgModules.some((o) => o.key === m.id)),
-            // The ERP's modules describe themselves, so a new one needs nothing here.
-            ...loaded.orgModules.map((o) => ({ id: o.key, label: o.name, description: `${o.description} Necesita Comercios.` })),
-          ].map((m) => (
-            <Checkbox key={m.id} checked={on(m.id)} onChange={(v) => toggleModule(m.id, v)}>
-              <span className="font-semibold text-ink">{m.label}</span>
-              <span className="block text-xs text-muted">{m.description}</span>
-            </Checkbox>
-          ))}
-        </div>
       </Card>
 
       {loaded.orgModules.some((m) => on(m.key)) && (
