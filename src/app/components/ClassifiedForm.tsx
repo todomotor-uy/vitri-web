@@ -1,6 +1,7 @@
 'use client'
 
 import { useRouter } from 'next/navigation'
+import Link from 'next/link'
 import { useEffect, useRef, useState } from 'react'
 import { AlertCircle, ImagePlus, Star, X } from 'lucide-react'
 import {
@@ -14,6 +15,7 @@ import {
   transmissionLabels,
 } from '@/types/classified'
 import { useCategories } from './SiteSettingsProvider'
+import ListingAttributeFields, { type ListingAttributeFieldsHandle } from './ListingAttributeFields'
 import {
   CreateClassifiedPayload,
   UpdateClassifiedPayload,
@@ -30,8 +32,9 @@ import ClassifiedImageUploader from './ClassifiedImageUploader'
 import { translateApiError } from '@/lib/api-error'
 
 import { SITE_CONFIG } from '@/lib/tenant'
-import { UY_DEPARTMENTS, UY_DEPARTMENT_CENTERS, pinOf, type LatLng } from '@/lib/location'
+import { UY_DEPARTMENTS, UY_DEPARTMENT_CENTERS, pinOf, type LatLng, placeLabel } from '@/lib/location'
 import MapPicker from './map/MapPicker'
+import { useModule } from './SiteSettingsProvider'
 
 /** The categories whose listings can carry a map pin: where the service is. */
 const PIN_CATEGORIES: string[] = ['services']
@@ -82,8 +85,14 @@ export default function ClassifiedForm({ mode, initial, facets, businessId }: Cl
   const [submitting, setSubmitting] = useState(false)
   const [progress, setProgress] = useState<string | null>(null)
   const fileInputRef = useRef<HTMLInputElement | null>(null)
+  const attributesRef = useRef<ListingAttributeFieldsHandle>(null)
 
   const isCreate = mode === 'create'
+  // With seller_location the listing takes its seller's place: nothing to edit.
+  const sellerLocation = useModule('seller_location')
+  const placeSource = isCreate ? user?.dealership : initial
+  const sellerPlaceLabel = placeLabel(placeSource?.city, placeSource?.department)
+  const missingSellerPlace = sellerLocation && isCreate && !(user?.dealership?.city && user.dealership.department)
 
   // The API decides the cap — it is higher for an approved business. Read it
   // off the listing when editing, off the session when publishing, and only
@@ -177,18 +186,26 @@ export default function ClassifiedForm({ mode, initial, facets, businessId }: Cl
     e.preventDefault()
     setError(null)
 
+    // Field errors render inside the section. With the module off, collect()
+    // succeeds and adds nothing to the payload.
+    const collected = attributesRef.current?.collect() ?? { ok: true as const }
+
     const trimmedTitle = title.trim()
     const trimmedDesc = description.trim()
     const trimmedCity = city.trim()
     const priceNum = Number(price)
 
-    if (!trimmedTitle || !trimmedDesc || !trimmedCity) {
-      setError('Completá título, descripción y ciudad.')
+    if (!trimmedTitle || !trimmedDesc || (!trimmedCity && !sellerLocation)) {
+      setError(sellerLocation ? 'Completá título y descripción.' : 'Completá título, descripción y ciudad.')
+      return
+    }
+    if (missingSellerPlace) {
+      setError('Completá el departamento y la localidad de tu perfil antes de publicar.')
       return
     }
     // Required on create; a listing from before departments existed can
     // still be saved without one.
-    if (isCreate && !department) {
+    if (isCreate && !department && !sellerLocation) {
       setError('Elegí el departamento.')
       return
     }
@@ -233,6 +250,10 @@ export default function ClassifiedForm({ mode, initial, facets, businessId }: Cl
       setError('El contacto debe tener máximo 200 caracteres.')
       return
     }
+    if (!collected.ok) {
+      setError(Object.values(collected.errors)[0] || 'Revisá los campos.')
+      return
+    }
 
     setSubmitting(true)
     try {
@@ -245,12 +266,13 @@ export default function ClassifiedForm({ mode, initial, facets, businessId }: Cl
           priceOnRequest,
           currency: currency.toUpperCase(),
           countryCode: COUNTRY,
-          city: trimmedCity,
-          department,
-          ...(showsPin && pin ? { pin } : {}),
+          ...(sellerLocation
+            ? {}
+            : { city: trimmedCity, department, ...(showsPin && pin ? { pin } : {}) }),
           showContactInfo,
           ...buildVehicleFields(),
           ...(businessId ? { businessId } : {}),
+          ...(collected.attributes ? { attributes: collected.attributes } : {}),
         }
         if (contactInfo.trim()) payload.contactInfo = contactInfo.trim()
 
@@ -290,12 +312,11 @@ export default function ClassifiedForm({ mode, initial, facets, businessId }: Cl
           ...(priceOnRequest ? {} : { price: priceNum }),
           priceOnRequest,
           currency: currency.toUpperCase(),
-          city: trimmedCity,
-          department,
           // Moving out of a pinned category drops the pin with it.
-          pin: showsPin ? pin : null,
+          ...(sellerLocation ? {} : { city: trimmedCity, department, pin: showsPin ? pin : null }),
           showContactInfo,
           ...buildVehicleFields(),
+          ...(collected.attributes ? { attributes: collected.attributes } : {}),
         }
         // Only send the contact when it actually changed. Sending it
         // unconditionally meant that any listing whose contactInfo failed to
@@ -355,25 +376,41 @@ export default function ClassifiedForm({ mode, initial, facets, businessId }: Cl
             onChange={(e) => setCategory(e.target.value as ClassifiedCategory)}
             options={categories.map((c) => ({ value: c.key, label: c.label }))}
           />
-          <Select
-            label="Departamento"
-            required={isCreate}
-            value={department}
-            onChange={(e) => setDepartment(e.target.value)}
-            placeholder="Elegí el departamento"
-            options={[...UY_DEPARTMENTS]}
-          />
+          {!sellerLocation && (
+            <Select
+              label="Departamento"
+              required={isCreate}
+              value={department}
+              onChange={(e) => setDepartment(e.target.value)}
+              placeholder="Elegí el departamento"
+              options={[...UY_DEPARTMENTS]}
+            />
+          )}
         </div>
 
-        <Input
-          label="Ciudad o barrio"
-          required
-          type="text"
-          value={city}
-          onChange={(e) => setCity(e.target.value)}
-          maxLength={100}
-          placeholder={SITE_CONFIG.copy.cityPlaceholder}
-        />
+        {sellerLocation ? (
+          <div className="tm-field">
+            <span className="tm-field__label">Ubicación</span>
+            <p className="text-sm text-body">{sellerPlaceLabel || 'Tu perfil todavía no tiene ubicación.'}</p>
+            <p className="text-xs text-muted">
+              Es la de tu perfil.{' '}
+              <Link href="/comercios/panel" className="text-accent underline">
+                Cambiala en tu panel
+              </Link>
+              .
+            </p>
+          </div>
+        ) : (
+          <Input
+            label="Ciudad o barrio"
+            required
+            type="text"
+            value={city}
+            onChange={(e) => setCity(e.target.value)}
+            maxLength={100}
+            placeholder={SITE_CONFIG.copy.cityPlaceholder}
+          />
+        )}
 
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
           <div className="sm:col-span-2">
@@ -429,7 +466,7 @@ export default function ClassifiedForm({ mode, initial, facets, businessId }: Cl
         </div>
       </div>
 
-      {showsPin && (
+      {showsPin && !sellerLocation && (
         <div className="bg-surface border border-line rounded-[var(--radius-lg)] p-6 space-y-4">
           <div>
             <h2 className="font-display text-lg font-bold text-ink">Ubicación en el mapa</h2>
@@ -595,6 +632,14 @@ export default function ClassifiedForm({ mode, initial, facets, businessId }: Cl
           )
         )}
       </div>
+
+      <ListingAttributeFields
+        ref={attributesRef}
+        category={category}
+        mode={mode}
+        initial={initial?.attributes}
+        initialCategory={initial?.category}
+      />
 
       {error && (
         <div className="flex items-start gap-2 p-4 rounded-[var(--radius-md)] bg-danger-soft text-danger-ink text-sm">

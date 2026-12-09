@@ -11,7 +11,9 @@ import {
 } from '@/types/classified'
 import { formatNumber, formatPrice, normalizeCurrency } from '@/lib/format'
 import { getSiteSettings } from '@/lib/site-settings.server'
-import { categoryLabel } from '@/lib/site-settings'
+import { categoryLabel, hasModule } from '@/lib/site-settings'
+import { loadListingAttributes } from '@/lib/listing-attributes'
+import ListingAttributeValues from '../../components/ListingAttributeValues'
 import { absoluteUrl, SITE_URL } from '@/lib/site'
 import JsonLd from '../../components/JsonLd'
 import CategoryBadge from '../../components/CategoryBadge'
@@ -100,9 +102,16 @@ function formatFullDate(iso: string) {
 
 export default async function ClassifiedDetailPage({ params }: PageProps) {
   const { id } = await params
-  const classified = await getClassified(id)
-  if (!classified) notFound()
+  const stored = await getClassified(id)
+  if (!stored) notFound()
   const settings = await getSiteSettings()
+  // seller_location: a listing never shows a pin, even one cached from before.
+  const classified = hasModule(settings, 'seller_location')
+    ? { ...stored, latitude: undefined, longitude: undefined }
+    : stored
+  const attributeDefinitions = hasModule(settings, 'listing_attributes')
+    ? await loadListingAttributes(true, classified.category).catch(() => [])
+    : null
 
   // Cached for an hour, so this is effectively free. Only the API can turn
   // "mercedes-benz" back into "Mercedes-Benz"; the label is not derivable.
@@ -242,6 +251,13 @@ export default async function ClassifiedDetailPage({ params }: PageProps) {
                   ))}
                 </dl>
               </div>
+            )}
+
+            {attributeDefinitions && (
+              <ListingAttributeValues
+                definitions={attributeDefinitions}
+                attributes={classified.attributes}
+              />
             )}
 
             <div>

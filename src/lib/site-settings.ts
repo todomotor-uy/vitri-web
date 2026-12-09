@@ -12,7 +12,16 @@
  */
 import { SITE_CONFIG, type NavLink } from '@/lib/tenant'
 
-export type ModuleName = 'news' | 'events' | 'classifieds' | 'storefronts' | 'bookings' | 'catalog' | 'ads'
+export type ModuleName =
+  | 'news'
+  | 'events'
+  | 'classifieds'
+  | 'storefronts'
+  | 'bookings'
+  | 'catalog'
+  | 'ads'
+  | 'listing_attributes'
+  | 'seller_location'
 
 export const MODULES: { id: ModuleName; label: string; description: string }[] = [
   { id: 'news', label: 'Novedades', description: 'Notas, etiquetas y RSS.' },
@@ -26,6 +35,16 @@ export const MODULES: { id: ModuleName; label: string; description: string }[] =
   },
   { id: 'catalog', label: 'Catálogo de vehículos', description: 'Fichas, marcas, comparador, guía de compra y búsqueda.' },
   { id: 'ads', label: 'Publicidad', description: 'Espacios de anuncios del sistema de publicidad.' },
+  {
+    id: 'listing_attributes',
+    label: 'Atributos de avisos',
+    description: 'Campos definidos por el sitio, en el formulario, la ficha y los filtros.',
+  },
+  {
+    id: 'seller_location',
+    label: 'Ubicación de vendedores',
+    description: 'Departamento y localidad obligatorios y filtrables; la dirección y el mapa no se publican.',
+  },
 ]
 
 export interface CategoryOption {

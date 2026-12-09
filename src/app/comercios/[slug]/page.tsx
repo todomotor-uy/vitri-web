@@ -12,13 +12,15 @@ import ClassifiedList from '../../components/ClassifiedList'
 import { Avatar } from '../../components/ui/Avatar'
 import DealershipInventory from './DealershipInventory'
 import { pinOf, placeLabel } from '@/lib/location'
+import { getSiteSettings } from '@/lib/site-settings.server'
+import { hasModule } from '@/lib/site-settings'
 import MapView from '../../components/map/MapView'
 import { BIZ, IS_TODOMOTOR, SITE_CONFIG } from '@/lib/tenant'
 import ClassifiedCard from '../../components/ClassifiedCard'
 import BookingSection from './BookingSection'
 import { fetchBookingInfo } from '@/lib/erp'
-import { getSiteSettings } from '@/lib/site-settings.server'
-import { hasModule } from '@/lib/site-settings'
+import InstagramRow from '../../components/InstagramRow'
+import { visibleInstagram } from '@/lib/instagram'
 
 interface PageProps {
   params: Promise<{ slug: string }>
@@ -52,10 +54,15 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
 export default async function DealershipPage({ params }: PageProps) {
   const { slug } = await params
-  const dealership = await getDealership(slug)
+  const stored = await getDealership(slug)
   // A suspended or rejected storefront stops resolving, so it 404s rather than
   // rendering an empty shell that still carries the business name.
-  if (!dealership) notFound()
+  if (!stored) notFound()
+  // seller_location: only city and departamento are public. The API already
+  // leaves the rest out; this keeps a response cached before the switch from
+  // showing it.
+  const privatePlace = hasModule(await getSiteSettings(), 'seller_location')
+  const dealership = privatePlace ? { ...stored, address: null, latitude: null, longitude: null } : stored
 
   // Page one, unfiltered, rendered server-side so crawlers see real stock. Any
   // filtering after that is handled by the client component below.
@@ -82,6 +89,7 @@ export default async function DealershipPage({ params }: PageProps) {
   const structuredHours = !!bookingInfo?.locations.some((l) => l.hours.length > 0)
 
   const pin = pinOf(dealership)
+  const instagram = visibleInstagram(dealership.instagram)
   const contactPoints = [
     dealership.address && { icon: MapPin, text: dealership.address },
     dealership.phone && { icon: Phone, text: dealership.phone },
@@ -112,6 +120,16 @@ export default async function DealershipPage({ params }: PageProps) {
         addressCountry: dealership.countryCode.toUpperCase(),
       },
     }),
+    // City and departamento only, with no street and no coordinates.
+    ...(privatePlace &&
+      (dealership.city || dealership.department) && {
+        address: {
+          '@type': 'PostalAddress',
+          addressLocality: dealership.city ?? undefined,
+          addressRegion: dealership.department ?? undefined,
+          addressCountry: dealership.countryCode.toUpperCase(),
+        },
+      }),
     ...(pinOf(dealership) && {
       geo: { '@type': 'GeoCoordinates', latitude: dealership.latitude, longitude: dealership.longitude },
     }),
@@ -172,7 +190,7 @@ export default async function DealershipPage({ params }: PageProps) {
           </div>
         </div>
 
-        {contactPoints.length > 0 && (
+        {(contactPoints.length > 0 || instagram) && (
           <dl className="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-5 pt-5 border-t border-line">
             {contactPoints.map(({ icon: Icon, text }) => (
               <div key={text} className="flex items-start gap-2 text-sm text-body">
@@ -180,6 +198,7 @@ export default async function DealershipPage({ params }: PageProps) {
                 <span className="break-words">{text}</span>
               </div>
             ))}
+            {instagram && <InstagramRow handle={instagram} />}
           </dl>
         )}
 

@@ -3,17 +3,18 @@ import type { Metadata } from 'next'
 import { Plus } from 'lucide-react'
 import { fetchClassifieds, fetchClassifiedFacets } from '@/lib/classifieds-api'
 import { getSiteSettings } from '@/lib/site-settings.server'
-import { categoryLabel, isCategory } from '@/lib/site-settings'
+import { categoryLabel, hasModule, isCategory } from '@/lib/site-settings'
+import { attributeQueryForApi, loadListingAttributes, readAttributeQuery } from '@/lib/listing-attributes'
 import { absoluteUrl } from '@/lib/site'
 import JsonLd from '../components/JsonLd'
-import { ButtonLink } from '../components/ui/Button'
 import ClassifiedFilters from '../components/ClassifiedFilters'
 import ClassifiedToolbar from '../components/ClassifiedToolbar'
 import ClassifiedList from '../components/ClassifiedList'
 import Pagination from '../components/Pagination'
 import LoginAutoOpener from '../components/LoginAutoOpener'
+import PublishLink from '../components/PublishLink'
 import { translateApiError } from '@/lib/api-error'
-import { SITE_CONFIG } from '@/lib/tenant'
+import { BIZ, SITE_CONFIG } from '@/lib/tenant'
 
 export const dynamic = 'force-dynamic'
 
@@ -42,8 +43,17 @@ const BASE_TITLE = SITE_CONFIG.copy.classifieds.title
 const BASE_DESCRIPTION = SITE_CONFIG.copy.classifieds.description
 
 export async function generateMetadata({ searchParams }: PageProps): Promise<Metadata> {
-  const { category, city, department, page } = await searchParams
-  const hasFilters = Boolean(category || city || department || (page && page !== '1'))
+  const params = await searchParams
+  const { category, city, department, page } = params
+  // Attribute params only count as filters on a site that actually runs the
+  // module. Anywhere else the URL means the same thing it does today.
+  let hasAttributeFilters = false
+  if (Object.keys(params).some((key) => key.startsWith('attr_'))) {
+    const settings = await getSiteSettings()
+    hasAttributeFilters =
+      hasModule(settings, 'listing_attributes') && Object.keys(readAttributeQuery(params)).length > 0
+  }
+  const hasFilters = Boolean(category || city || department || (page && page !== '1') || hasAttributeFilters)
 
   if (hasFilters) {
     const settings = await getSiteSettings()
@@ -78,6 +88,15 @@ export async function generateMetadata({ searchParams }: PageProps): Promise<Met
 export default async function ClassifiedsPage({ searchParams }: PageProps) {
   const params = await searchParams
   const settings = await getSiteSettings()
+  const attributesOn = hasModule(settings, 'listing_attributes')
+  const attributeDefinitions = attributesOn
+    ? await loadListingAttributes(true).catch(() => [])
+    : undefined
+  // Only values the handler accepts. With the module off this stays unset, so
+  // the classifieds request is built exactly as before.
+  const attributeQuery = attributesOn
+    ? attributeQueryForApi(params, attributeDefinitions ?? [])
+    : undefined
   const page = parseInt(params.page || '1', 10)
   const limit = 12
   const hasFilters = Boolean(
@@ -93,7 +112,8 @@ export default async function ClassifiedsPage({ searchParams }: PageProps) {
       params.transmission ||
       params.min_year ||
       params.max_year ||
-      params.max_mileage
+      params.max_mileage ||
+      (attributeQuery != null && Object.keys(attributeQuery).length > 0)
   )
 
   // Cached for an hour; a failure here must not take the whole page down, so
@@ -127,6 +147,7 @@ export default async function ClassifiedsPage({ searchParams }: PageProps) {
       minYear: params.min_year || undefined,
       maxYear: params.max_year || undefined,
       maxMileage: params.max_mileage || undefined,
+      ...(attributeQuery && Object.keys(attributeQuery).length > 0 ? { attributeQuery } : {}),
     })
   } catch (err) {
     errorMessage = translateApiError(err, 'Error al cargar clasificados')
@@ -160,9 +181,10 @@ export default async function ClassifiedsPage({ searchParams }: PageProps) {
             {SITE_CONFIG.copy.classifieds.summary}
           </p>
         </div>
-        <ButtonLink href="/clasificados/nuevo" iconLeft={<Plus size={16} aria-hidden="true" />}>
+        <PublishLink className="tm-btn tm-btn--md" join={<>Sumate como {BIZ.one}</>}>
+          <Plus size={16} aria-hidden="true" />
           {SITE_CONFIG.copy.classifieds.publishCta}
-        </ButtonLink>
+        </PublishLink>
       </div>
 
       {/* The catalogue's sidebar layout: eleven filters will not fit across
@@ -170,12 +192,12 @@ export default async function ClassifiedsPage({ searchParams }: PageProps) {
           below it. */}
       <div className="iv__body">
         <Suspense fallback={<div className="h-96 bg-sunken rounded-[var(--radius-md)] animate-pulse" />}>
-          <ClassifiedFilters facets={facets} />
+          <ClassifiedFilters facets={facets} attributeDefinitions={attributeDefinitions} />
         </Suspense>
 
         <div>
           <Suspense fallback={<div className="h-20 bg-sunken rounded-[var(--radius-md)] animate-pulse mb-4" />}>
-            <ClassifiedToolbar facets={facets} />
+            <ClassifiedToolbar facets={facets} attributeDefinitions={attributeDefinitions} />
           </Suspense>
 
           <div className="mb-4 text-sm text-muted">

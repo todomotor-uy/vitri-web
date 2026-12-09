@@ -50,11 +50,13 @@ export interface PaginatedDealerships {
  * wants what is true now.
  */
 export async function fetchDealerships(
-  params: { page?: number; limit?: number; revalidate?: number } = {}
+  params: { page?: number; limit?: number; revalidate?: number; department?: string; city?: string } = {}
 ): Promise<PaginatedDealerships> {
   const search = new URLSearchParams()
   if (params.page) search.set('page', String(params.page))
   if (params.limit) search.set('limit', String(params.limit))
+  if (params.department) search.set('department', params.department)
+  if (params.city) search.set('city', params.city)
 
   const response = await fetch(
     `${API_URL}/api/dealerships${search.toString() ? `?${search}` : ''}`,
@@ -109,12 +111,16 @@ export interface DealershipApplicationPayload {
   address?: string
   /** "" removes it on update. */
   department?: string
+  /** seller_location: an INE code, or "otra" for the free text in city. */
+  localityCode?: string
   /** Optional map pin; on update, left out keeps it and null removes it. */
   pin?: LatLng | null
   phone?: string
   whatsapp?: string
   website?: string
   hours?: string
+  /** Handle or profile link; "" removes it on update. */
+  instagram?: string
   /** Storefront page, on update only; "" removes each. */
   pageMarkdown?: string
   coverImage?: string

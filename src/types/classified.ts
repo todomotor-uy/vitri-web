@@ -39,12 +39,16 @@ export interface Dealership {
   city?: string | null
   address?: string | null
   department?: string | null
+  /** INE code of the city; only on the owner's own account (seller_location). */
+  localityCode?: string | null
   latitude?: number | null
   longitude?: number | null
   phone?: string | null
   whatsapp?: string | null
   website?: string | null
   hours?: string | null
+  /** Handle without "@". */
+  instagram?: string | null
   logoUrl?: string | null
   /** The storefront page's banner. */
   coverImage?: string | null
@@ -106,6 +110,12 @@ export interface Classified {
   model?: string
   fuelType?: string
   transmission?: string
+  /**
+   * Values for the site's listing attributes. The API omits the key entirely
+   * unless the site has the `listing_attributes` module on and the map is
+   * non-empty, so reading it when the module is off changes nothing.
+   */
+  attributes?: Record<string, unknown>
   createdAt: string
   updatedAt: string
 }

@@ -9,7 +9,11 @@ import {
   fuelTypeLabels,
   transmissionLabels,
 } from '@/types/classified'
-import { useCategories } from './SiteSettingsProvider'
+import { useCategories, useModule } from './SiteSettingsProvider'
+import { useLocations } from './useLocations'
+import { localitiesOf } from '@/lib/locations'
+import ListingAttributeFilters from './ListingAttributeFilters'
+import type { ListingAttributeDefinition } from '@/lib/listing-attributes'
 import { Button } from './ui/Button'
 import { Select } from './ui/Select'
 import { IS_TODOMOTOR } from '@/lib/tenant'
@@ -36,8 +40,19 @@ const TYPING_DEBOUNCE_MS = 500
  * than inventing a second layout. Under 1000px it collapses behind a button,
  * because stacked it would still fill a phone screen on its own.
  */
-export default function ClassifiedFilters({ facets }: { facets: ClassifiedFacets }) {
+export default function ClassifiedFilters({
+  facets,
+  attributeDefinitions,
+}: {
+  facets: ClassifiedFacets
+  /** Omitted when the site does not run listing attributes. */
+  attributeDefinitions?: ListingAttributeDefinition[]
+}) {
   const categories = useCategories()
+  // seller_location: the city is picked from the departamento's localidades
+  // (or typed, for sellers outside the list).
+  const sellerLocation = useModule('seller_location')
+  const locations = useLocations(sellerLocation)
   const router = useRouter()
   const searchParams = useSearchParams()
 
@@ -162,7 +177,11 @@ export default function ClassifiedFilters({ facets }: { facets: ClassifiedFacets
           <Select
             aria-label="Departamento"
             value={current('department')}
-            onChange={(e) => update({ department: e.target.value || null })}
+            onChange={(e) => {
+              // A localidad belongs to its departamento. The input follows
+              // the URL.
+              update({ department: e.target.value || null, ...(sellerLocation ? { city: null } : {}) })
+            }}
             placeholder="Todos"
             options={[...UY_DEPARTMENTS]}
           />
@@ -176,8 +195,18 @@ export default function ClassifiedFilters({ facets }: { facets: ClassifiedFacets
               aria-label="Ciudad"
               value={city}
               onChange={(e) => setCity(e.target.value)}
-              placeholder="Ej. Montevideo"
+              placeholder={sellerLocation && !current('department') ? 'Elegí un departamento' : 'Ej. Montevideo'}
+              {...(sellerLocation
+                ? { list: 'filter-localities', disabled: !current('department') && !city }
+                : {})}
             />
+            {sellerLocation && (
+              <datalist id="filter-localities">
+                {localitiesOf(locations.list, current('department')).map((l) => (
+                  <option key={l.code} value={l.name} />
+                ))}
+              </datalist>
+            )}
           </div>
         </div>
 
@@ -289,6 +318,13 @@ export default function ClassifiedFilters({ facets }: { facets: ClassifiedFacets
             <p className="text-xs text-muted mt-1">El precio se compara dentro de una moneda.</p>
           </div>
         </div>
+
+        <ListingAttributeFilters
+          definitions={attributeDefinitions}
+          searchParams={searchParams}
+          category={currentCategory || undefined}
+          onChange={update}
+        />
       </aside>
     </>
   )

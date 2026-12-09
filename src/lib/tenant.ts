@@ -45,6 +45,13 @@ export interface SiteFeatures {
    * listings leave the site.
    */
   soldWorks?: boolean
+  /**
+   * /comercios/solicitar shows its form to visitors without a session, asks
+   * them to sign in on submit and confirms on the same page.
+   */
+  openStorefrontApply: boolean
+  /** Storefronts may show an Instagram profile. */
+  instagram: boolean
 }
 
 /** OG card text: small eyebrow, headline and a line under it. */
@@ -114,6 +121,10 @@ export interface SiteCopy {
     /** What approval gives, for the admin reviewing requests. */
     adminPerks: string
     namePlaceholder: string
+    /** Under "Nombre" on the request form, when the default does not fit. */
+    nameHint?: string
+    /** First crumb of the request form; /clasificados when left out. */
+    applyCrumb?: NavLink
     addressPlaceholder: string
     /** "<word> de <name>", the fallback description of a storefront page. */
     listingsWord: string
@@ -121,6 +132,28 @@ export interface SiteCopy {
     emptyHint: string
     /** Placeholder of the description on the request form. */
     descriptionPlaceholder: string
+    /** Heading of the data block, on the request form and the panel. */
+    formSectionTitle: string
+    hoursPlaceholder: string
+    pendingReviewTitle: string
+    pendingReviewBody: string
+    /** The panel of someone without an account. */
+    noAccountTitle: string
+    noAccountBody: string
+    noAccountCta: string
+    panelTitle: string
+    viewStorefront: string
+    storefrontUrlLabel: string
+    coverHint: string
+    /** Placeholder of the storefront page editor. */
+    pagePlaceholder: string
+    /** Confirmation after applying; only with features.openStorefrontApply. */
+    receivedTitle?: string
+    /** "{slug}" is replaced with the new account's slug. */
+    receivedBody?: string
+    /** Only with features.instagram. */
+    instagramLabel?: string
+    instagramPlaceholder?: string
   }
 }
 
@@ -178,7 +211,8 @@ const TODOMOTOR: SiteConfig = {
     { href: '/comercios', label: 'Comercios' },
     { href: '/blog', label: 'Blog' },
   ],
-  features: { catalog: true, guide: true, compare: true, saved: true, dealerships: true, ads: true, events: false },
+  features: { catalog: true, guide: true, compare: true, saved: true, dealerships: true, ads: true, events: false,
+    openStorefrontApply: false, instagram: false },
   dealershipLabel: { plural: 'Comercios', singular: 'Comercio' },
   rssTitle: 'Noticias del Motor — TodoMotor Uruguay',
   copy: {
@@ -238,6 +272,18 @@ const TODOMOTOR: SiteConfig = {
       listingsWord: 'Vehículos en venta',
       emptyHint: 'Si tenés uno, registralo y publicá tu inventario con vidriera propia.',
       descriptionPlaceholder: 'Contá a qué se dedica tu comercio.',
+      formSectionTitle: 'Datos del negocio',
+      hoursPlaceholder: 'Lun a vie de 9 a 18, sáb de 9 a 13',
+      pendingReviewTitle: 'Tu solicitud está en revisión',
+      pendingReviewBody: 'Te avisamos en cuanto la revisemos.',
+      noAccountTitle: 'Todavía no tenés un comercio',
+      noAccountBody: 'Registrate y revisamos tu solicitud a mano.',
+      noAccountCta: 'Registrá tu comercio',
+      panelTitle: 'Mi comercio',
+      viewStorefront: 'Ver mi vidriera',
+      storefrontUrlLabel: 'Dirección de tu vidriera:',
+      coverHint: 'Una foto ancha: tu local, tu flota, tu equipo. Se ve en 3:1.',
+      pagePlaceholder: 'Contá quiénes son, qué ofrecen, cómo trabajan… Podés agregar títulos, fotos y videos.',
     },
   },
   theme: { accent: '#1F4FE0', background: '#F6F8FB' },
@@ -262,7 +308,8 @@ const NAUTI: SiteConfig = {
     { href: '/clasificados', label: 'Clasificados' },
     { href: '/comercios', label: 'Comercios' },
   ],
-  features: { catalog: false, guide: false, compare: false, saved: false, dealerships: true, ads: false, events: true },
+  features: { catalog: false, guide: false, compare: false, saved: false, dealerships: true, ads: false, events: true,
+    openStorefrontApply: false, instagram: false },
   dealershipLabel: { plural: 'Comercios', singular: 'Comercio' },
   rssTitle: 'Noticias náuticas — Cardinal Sur',
   copy: {
@@ -322,6 +369,18 @@ const NAUTI: SiteConfig = {
       listingsWord: 'Avisos',
       emptyHint: 'Si tenés uno, registralo y publicá tu inventario con vidriera propia.',
       descriptionPlaceholder: 'Contá a qué se dedica tu comercio.',
+      formSectionTitle: 'Datos del negocio',
+      hoursPlaceholder: 'Lun a vie de 9 a 18, sáb de 9 a 13',
+      pendingReviewTitle: 'Tu solicitud está en revisión',
+      pendingReviewBody: 'Te avisamos en cuanto la revisemos.',
+      noAccountTitle: 'Todavía no tenés un comercio',
+      noAccountBody: 'Registrate y revisamos tu solicitud a mano.',
+      noAccountCta: 'Registrá tu comercio',
+      panelTitle: 'Mi comercio',
+      viewStorefront: 'Ver mi vidriera',
+      storefrontUrlLabel: 'Dirección de tu vidriera:',
+      coverHint: 'Una foto ancha: tu local, tu flota, tu equipo. Se ve en 3:1.',
+      pagePlaceholder: 'Contá quiénes son, qué ofrecen, cómo trabajan… Podés agregar títulos, fotos y videos.',
     },
   },
   theme: { accent: '#0E7C86', background: '#F4F8F9', icon: '/brand/nauti-mark.svg' },
@@ -354,6 +413,7 @@ const CUADRA: SiteConfig = {
   features: {
     catalog: false, guide: false, compare: false, saved: false, dealerships: true, ads: false, events: true,
     soldWorks: true,
+    openStorefrontApply: true, instagram: true,
   },
   dealershipLabel: { plural: 'Artistas', singular: 'Artista', account: 'perfil de artista' },
   rssTitle: 'Novedades — Cuadra',
@@ -410,10 +470,30 @@ const CUADRA: SiteConfig = {
       perks: 'Tu trabajo pasa a tener un portfolio propio con tu nombre y podés subir más fotos por obra.',
       adminPerks: 'Aprobar le da portfolio propio y más fotos por obra.',
       namePlaceholder: 'Ej. Taller Mar de Fondo',
+      nameHint: 'Así firmás tu trabajo, y define la dirección de tu perfil.',
+      applyCrumb: { href: '/comercios', label: 'Artistas' },
       addressPlaceholder: 'Ej. Ciudad Vieja, taller con cita previa',
       listingsWord: 'Obras',
       emptyHint: 'Si hacés fotos, cuadros o artesanías, pedí tu perfil y mostrá todo tu trabajo en un solo lugar.',
       descriptionPlaceholder: 'Contá qué hacés, con qué técnicas y materiales, y dónde se puede ver tu trabajo.',
+      formSectionTitle: 'Datos del perfil',
+      hoursPlaceholder: 'Ej. Con cita previa, o ferias de fin de semana',
+      pendingReviewTitle: 'Tu solicitud está en revisión',
+      pendingReviewBody: 'La revisamos a mano. Cuando esté aprobada vas a poder publicar tus obras.',
+      noAccountTitle: 'Todavía no tenés un perfil de artista',
+      noAccountBody: 'Pedí tu perfil y lo revisamos a mano.',
+      noAccountCta: 'Registrá tu perfil de artista',
+      panelTitle: 'Mi perfil',
+      viewStorefront: 'Ver mi perfil',
+      storefrontUrlLabel: 'Dirección de tu perfil:',
+      coverHint: 'Una foto ancha: tu taller, tu trabajo, una muestra. Se ve en 3:1.',
+      pagePlaceholder:
+        'Contá qué hacés, con qué técnicas y materiales, y dónde se puede ver tu trabajo. Podés agregar títulos, fotos y videos.',
+      receivedTitle: 'Recibimos tu solicitud',
+      receivedBody:
+        'La revisamos a mano. Cuando el perfil esté aprobado vas a poder publicar tus obras. El perfil público queda en /comercios/{slug}.',
+      instagramLabel: 'Instagram',
+      instagramPlaceholder: '@tuusuario o https://instagram.com/tuusuario',
     },
   },
   theme: { accent: '#C24F35', background: '#FFF7F3', icon: '/brand/cuadra-mark.svg' },

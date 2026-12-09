@@ -10,6 +10,7 @@ import RequireAuth from '../../components/RequireAuth'
 import ClassifiedForm from '../../components/ClassifiedForm'
 import { useAuth } from '../../components/AuthProvider'
 import { useManagedBusinesses } from '../../components/useManagedBusinesses'
+import { isVerifiedSeller, JOIN_HREF } from '../../components/PublishLink'
 
 interface Props {
   facets: ClassifiedFacets
@@ -89,8 +90,8 @@ function ForBusiness({ verifiedSellersOnly, facets }: Props) {
 function Gate({ verifiedSellersOnly, children }: { verifiedSellersOnly: boolean; children: React.ReactNode }) {
   const { user } = useAuth()
   if (!verifiedSellersOnly || !user) return <>{children}</>
+  if (isVerifiedSeller(user)) return <>{children}</>
   const status = user.dealership?.status
-  if (status === 'approved' || user.role === 'admin' || user.superAdmin) return <>{children}</>
 
   if (status === 'pending') {
     return (
@@ -115,7 +116,7 @@ function Gate({ verifiedSellersOnly, children }: { verifiedSellersOnly: boolean;
       icon={<BadgeCheck size={22} aria-hidden="true" />}
       title={`En ${SITE_CONFIG.name} publican ${BIZ.many} verificados`}
       action={
-        <Link href="/comercios/solicitar" className="tm-btn">
+        <Link href={JOIN_HREF} className="tm-btn">
           Pedir mi {BIZ.account}
         </Link>
       }
