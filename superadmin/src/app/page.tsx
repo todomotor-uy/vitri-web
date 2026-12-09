@@ -1,5 +1,5 @@
-import Gate from '@/components/Gate'
+import OverviewView from '@/components/views/OverviewView'
 
 export default function Home() {
-  return <Gate />
+  return <OverviewView />
 }

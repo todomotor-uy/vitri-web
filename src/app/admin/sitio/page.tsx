@@ -325,7 +325,11 @@ export default function SiteSettingsPage() {
         hint="Un módulo apagado desaparece del menú y sus páginas dan 404. No se borra nada: si lo volvés a prender, está todo como estaba."
       >
         <div className="space-y-3">
-          {MODULES.filter((m) => loaded.availableModules.includes(m.id)).map((m) => (
+          {[
+            ...MODULES.filter((m) => loaded.availableModules.includes(m.id) && !loaded.orgModules.some((o) => o.key === m.id)),
+            // The ERP's modules describe themselves, so a new one needs nothing here.
+            ...loaded.orgModules.map((o) => ({ id: o.key, label: o.name, description: `${o.description} Necesita Comercios.` })),
+          ].map((m) => (
             <Checkbox key={m.id} checked={on(m.id)} onChange={(v) => toggleModule(m.id, v)}>
               <span className="font-semibold text-ink">{m.label}</span>
               <span className="block text-xs text-muted">{m.description}</span>

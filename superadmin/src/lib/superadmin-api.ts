@@ -142,3 +142,51 @@ export async function markFeedback(id: string, read: boolean): Promise<FeedbackI
   const res = await superFetch(`/feedback/${id}`, { method: 'PATCH', body: JSON.stringify({ read }) })
   return res.json()
 }
+
+// ---- Configuration ----
+
+export type ModulePolicy = 'auto' | 'optional' | 'restricted'
+
+export interface ConfigModule {
+  key: string
+  /** "business" ones are used by each organization; "portal" ones are parts of a site. */
+  kind: 'business' | 'portal'
+  name?: string
+  description?: string
+  /** Business modules: the rubros they are for; empty means all. */
+  rubros: string[]
+}
+
+export interface ConfigSite {
+  id: string
+  name: string
+  baseUrl: string
+  active: boolean
+  rubro: string
+  modules: string[]
+  orgModulePolicies: Record<string, ModulePolicy>
+  /** How many of its businesses have each business module on. */
+  orgsUsing: Record<string, number>
+}
+
+export interface PlatformConfig {
+  rubros: { key: string; name: string }[]
+  modules: ConfigModule[]
+  sites: ConfigSite[]
+}
+
+export async function fetchConfig(): Promise<PlatformConfig> {
+  const res = await superFetch('/config')
+  return (await res.json()).data
+}
+
+export async function saveModuleRubros(key: string, rubros: string[]): Promise<void> {
+  await superFetch(`/modules/${key}`, { method: 'PUT', body: JSON.stringify({ rubros }) })
+}
+
+export async function saveSiteModules(
+  id: string,
+  input: { modules: string[]; orgModulePolicies: Record<string, ModulePolicy> }
+): Promise<void> {
+  await superFetch(`/sites/${id}`, { method: 'PATCH', body: JSON.stringify(input) })
+}
