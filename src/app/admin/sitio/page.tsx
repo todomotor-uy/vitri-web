@@ -11,6 +11,7 @@ import { BIZ } from '@/lib/tenant'
 import { Button } from '../../components/ui/Button'
 import { Input } from '../../components/ui/Input'
 import { useAuth } from '../../components/AuthProvider'
+import MailCard from './MailCard'
 
 interface CategoryRow extends CategoryOption {
   /** A key already saved: listings may carry it, so it cannot be renamed. */
@@ -552,6 +553,9 @@ export default function SiteSettingsPage() {
       <Button onClick={handleSave} loading={saving} disabled={!dirty}>
         Guardá los cambios
       </Button>
+
+      {/* Below the page's own button: it is saved apart. */}
+      <MailCard />
     </div>
   )
 }

@@ -133,6 +133,8 @@ export interface Member {
   inviteExpiresAt?: string | null
   /** Only right after inviting or renewing: the link's secret, shown once. */
   inviteToken?: string
+  /** With the token: the link is also on its way by mail. */
+  emailed?: boolean
   expired?: boolean
   createdAt: string
 }

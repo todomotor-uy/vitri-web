@@ -156,6 +156,18 @@ Problemas que tuvimos:
 - **Forward Email gratis no sirve**: bloquea los dominios `.uy` ("Emails blocked via abuse prevention").
 - **Cambio de nameservers con correo andando**: el `.uy` publica los NS con TTL de 24 h, así que durante un día algunos servidores siguen preguntando al DNS anterior. Si el dominio estaba en Vercel DNS, copiar ahí también los MX de Cloudflare (con prioridad más alta) hasta que expire.
 
+### Correo que manda el portal (invitaciones y reservas)
+
+Solo para portales con módulos del ERP. Sale por SMTP de Migadu desde una casilla del
+dominio (ver `vitri-api/ERP.md`, "Correo").
+
+- En Migadu: agregar el dominio, cargar en el DNS los registros que pide y crear
+  `noreply@<dominio>`.
+- **Ojo con el reenvío de arriba:** un dominio admite un solo registro SPF (hay que unir los
+  `include` de Cloudflare y Migadu en el mismo) y los MX apuntan a un solo proveedor.
+  Comprobar que Migadu active el envío sin sus MX antes de tocar los de Cloudflare.
+- En `/admin/sitio` → Correo: casilla, contraseña y nombre del remitente.
+
 ## 10. Lanzamiento
 
 1. **Borrar el contenido de demo** (novedades, eventos, clasificados; los comercios se suspenden desde `/admin/comercios`) y revalidar la cache.

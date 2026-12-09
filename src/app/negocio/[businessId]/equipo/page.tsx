@@ -40,11 +40,11 @@ export default function TeamPage() {
   const { busy, error, done, run, setError } = useAction()
   // The link of the last invitation made or renewed: the API shows its
   // secret only once, so it lives here until the page is left.
-  const [link, setLink] = useState<{ who: string; url: string } | null>(null)
+  const [link, setLink] = useState<{ who: string; url: string; emailed: boolean } | null>(null)
   const [copied, setCopied] = useState(false)
   const showLink = (m: Member) => {
     if (!m.inviteToken) return
-    setLink({ who: m.inviteEmail || m.email || '', url: inviteLinkUrl(m.inviteToken) })
+    setLink({ who: m.inviteEmail || m.email || '', url: inviteLinkUrl(m.inviteToken), emailed: !!m.emailed })
     setCopied(false)
   }
 
@@ -68,7 +68,11 @@ export default function TeamPage() {
       {link && (
         <Card
           title="Link de invitación"
-          hint={`Mandáselo a ${link.who || 'la persona'} por donde quieras. Sirve una sola vez y vence; si se pierde, generá otro.`}
+          hint={`${
+            link.emailed
+              ? `Se lo estamos mandando por mail a ${link.who || 'la persona'}. También se lo podés pasar vos.`
+              : `Mandáselo a ${link.who || 'la persona'} por donde quieras.`
+          } Sirve una sola vez y vence; si se pierde, generá otro.`}
         >
           <div className="flex gap-2 items-center">
             <code className="flex-1 min-w-0 truncate text-xs bg-sunken rounded-[var(--radius-md)] px-3 py-2">{link.url}</code>

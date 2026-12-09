@@ -543,3 +543,31 @@ export async function updateSiteSettings(input: SiteSettingsInput): Promise<Admi
   await refreshPublicContent(getStoredToken(), 'site')
   return data
 }
+
+/** The mailbox the site's mail goes out from. The password is never read back. */
+export interface MailSettings {
+  /** Whether the API can send at all (it has its mail secret). */
+  available: boolean
+  configured: boolean
+  username: string
+  fromName: string
+  pending: number
+  failed: number
+  lastError?: string
+}
+
+export async function fetchMailSettings(): Promise<MailSettings> {
+  const response = await opsFetch('/site/mail')
+  return (await response.json()).data
+}
+
+/** Without a password, the stored one stays (same mailbox only). */
+export async function saveMailSettings(input: { username: string; password?: string; fromName: string }): Promise<MailSettings> {
+  const response = await opsFetch('/site/mail', { method: 'PUT', body: JSON.stringify(input) })
+  return (await response.json()).data
+}
+
+export async function deleteMailSettings(): Promise<MailSettings> {
+  const response = await opsFetch('/site/mail', { method: 'DELETE' })
+  return (await response.json()).data
+}
