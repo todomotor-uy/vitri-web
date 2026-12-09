@@ -186,7 +186,7 @@ export async function saveModuleRubros(key: string, rubros: string[]): Promise<v
 
 export async function saveSiteModules(
   id: string,
-  input: { modules: string[]; orgModulePolicies: Record<string, ModulePolicy> }
+  input: { modules: string[] }
 ): Promise<void> {
   await superFetch(`/sites/${id}`, { method: 'PATCH', body: JSON.stringify(input) })
 }

@@ -10,11 +10,10 @@ import { Select } from '../ui/Select'
 import { Empty, ErrorNote, PageHeader, Surface } from '../pieces'
 import { ApiError, translateApiError } from '@/lib/api'
 import { useFetch } from '@/lib/use-fetch'
-import { PORTAL_MODULES, POLICIES } from '@/lib/modules'
+import { PORTAL_MODULES } from '@/lib/modules'
 import {
   type ConfigModule,
   type ConfigSite,
-  type ModulePolicy,
   type PlatformConfig,
   fetchConfig,
   saveModuleRubros,
@@ -75,7 +74,6 @@ function useSave(onSaved: () => void) {
 
 function SiteEditor({ config, site, onSaved }: { config: PlatformConfig; site: ConfigSite; onSaved: () => void }) {
   const [modules, setModules] = useState(site.modules)
-  const [policies, setPolicies] = useState(site.orgModulePolicies)
   const { busy, error, run } = useSave(onSaved)
 
   const business = config.modules.filter((m) => m.kind === 'business')
@@ -89,18 +87,27 @@ function SiteEditor({ config, site, onSaved }: { config: PlatformConfig; site: C
     })
 
   const sorted = (list: string[]) => [...list].sort().join()
-  const dirty = sorted(modules) !== sorted(site.modules) || business.some((m) => policies[m.key] !== site.orgModulePolicies[m.key])
+  const dirty = sorted(modules) !== sorted(site.modules)
+  const features = business.filter((m) => applies(m, site))
+  // A portal has the ERP when it offers its businesses at least one feature.
+  const [erp, setErp] = useState(features.some((m) => site.modules.includes(m.key)))
+  const switchErp = (value: boolean) => {
+    setErp(value)
+    setModules((prev) =>
+      value
+        ? // The ERP's companies are the portal's businesses: it needs Comercios.
+          [...new Set([...prev, 'storefronts', ...features.map((m) => m.key)])]
+        : prev.filter((k) => !business.some((m) => m.key === k))
+    )
+  }
 
   const save = () => {
     const off = site.modules.filter((k) => !modules.includes(k))
     const warnings = [
       ...off.map((k) => `Se apaga «${PORTAL_MODULES[k]?.label ?? business.find((m) => m.key === k)?.name ?? k}».`),
-      ...business
-        .filter((m) => policies[m.key] === 'restricted' && site.orgModulePolicies[m.key] !== 'restricted' && (site.orgsUsing[m.key] ?? 0) > 0)
-        .map((m) => `«${m.name}» se apaga en las empresas que no estén habilitadas una por una.`),
     ]
     if (warnings.length > 0 && !window.confirm(`${site.name}\n\n${warnings.join('\n')}\n\nNo se borran datos. ¿Guardar?`)) return
-    run(() => saveSiteModules(site.id, { modules, orgModulePolicies: policies }))
+    run(() => saveSiteModules(site.id, { modules }))
   }
 
   return (
@@ -123,36 +130,42 @@ function SiteEditor({ config, site, onSaved }: { config: PlatformConfig; site: C
 
       <Surface className="p-4 space-y-4">
         <div>
-          <h3 className="font-semibold text-ink">Módulos para sus empresas</h3>
-          <p className="text-xs text-muted">Lo que usa cada negocio en su panel. Solo aparecen los de este rubro.</p>
+          <h3 className="font-semibold text-ink">Gestión de empresas (ERP)</h3>
+          <p className="text-xs text-muted">
+            Las funciones que este portal puede darles a sus empresas. Después, el admin del portal elige cuáles tiene cada una.
+          </p>
         </div>
-        {business.filter((m) => applies(m, site)).length === 0 && <p className="text-sm text-muted">Ninguno es para este rubro.</p>}
-        {business
-          .filter((m) => applies(m, site))
-          .map((m) => (
-            <div key={m.key} className="flex flex-wrap items-start justify-between gap-3">
-              <div className="flex-1 min-w-[220px]">
-                <Check checked={on(m.key)} disabled={!on('storefronts')} onChange={(v) => toggle(m.key, v)}>
+        {features.length === 0 ? (
+          <p className="text-sm text-muted">Ninguna función es para este rubro.</p>
+        ) : (
+          <>
+            <Check checked={erp} onChange={switchErp}>
+              <span className="text-sm font-semibold text-ink">ERP habilitado</span>
+              <span className="block text-xs text-muted">
+                {erp ? 'Sus empresas pueden tener las funciones marcadas abajo.' : 'Apagado: las empresas no tienen panel de gestión.'}
+              </span>
+            </Check>
+            <div className="space-y-3 border-l-2 border-line pl-4">
+              {features.map((m) => (
+                <Check
+                  key={m.key}
+                  checked={erp && on(m.key)}
+                  disabled={!erp}
+                  onChange={(v) => {
+                    toggle(m.key, v)
+                    if (!v && features.every((f) => f.key === m.key || !on(f.key))) setErp(false)
+                  }}
+                >
                   <span className="text-sm font-semibold text-ink">{m.name}</span>
                   <span className="block text-xs text-muted">
-                    {on('storefronts') ? m.description : 'Necesita el módulo Comercios.'}
-                    {(site.orgsUsing[m.key] ?? 0) > 0 && ` · En uso: ${site.orgsUsing[m.key]}`}
+                    {m.description}
+                    {(site.orgsUsing[m.key] ?? 0) > 0 && ` · Empresas que la usan: ${site.orgsUsing[m.key]}`}
                   </span>
                 </Check>
-              </div>
-              {on(m.key) && (
-                <div className="w-full sm:w-64">
-                  <Select
-                    size="sm"
-                    aria-label={`${m.name} por defecto`}
-                    value={policies[m.key]}
-                    onChange={(e) => setPolicies((p) => ({ ...p, [m.key]: e.target.value as ModulePolicy }))}
-                    options={POLICIES}
-                  />
-                </div>
-              )}
+              ))}
             </div>
-          ))}
+          </>
+        )}
       </Surface>
 
       <Surface className="p-4 space-y-4">
@@ -162,7 +175,14 @@ function SiteEditor({ config, site, onSaved }: { config: PlatformConfig; site: C
         </div>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
           {portal.map((m) => (
-            <Check key={m.key} checked={on(m.key)} onChange={(v) => toggle(m.key, v)}>
+            <Check
+              key={m.key}
+              checked={on(m.key)}
+              onChange={(v) => {
+                toggle(m.key, v)
+                if (m.key === 'storefronts' && !v) setErp(false)
+              }}
+            >
               <span className="text-sm font-semibold text-ink">{PORTAL_MODULES[m.key]?.label ?? m.key}</span>
               <span className="block text-xs text-muted">{PORTAL_MODULES[m.key]?.description}</span>
             </Check>
@@ -180,7 +200,7 @@ function SiteEditor({ config, site, onSaved }: { config: PlatformConfig; site: C
             disabled={busy}
             onClick={() => {
               setModules(site.modules)
-              setPolicies(site.orgModulePolicies)
+              setErp(features.some((m) => site.modules.includes(m.key)))
             }}
           >
             Descartar
@@ -230,7 +250,7 @@ function Sites({ config, onSaved }: { config: PlatformConfig; onSaved: () => voi
         ))}
       </ul>
       {/* Keyed on what is stored, so the draft starts over after saving. */}
-      <SiteEditor key={`${site.id}:${JSON.stringify([site.modules, site.orgModulePolicies])}`} config={config} site={site} onSaved={onSaved} />
+      <SiteEditor key={`${site.id}:${site.modules.join()}`} config={config} site={site} onSaved={onSaved} />
     </div>
   )
 }

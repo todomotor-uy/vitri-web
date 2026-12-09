@@ -10,9 +10,3 @@ export const PORTAL_MODULES: Record<string, { label: string; description: string
   notifications: { label: 'Notificaciones', description: 'Correos del sitio a sus usuarios.' },
   seller_location: { label: 'Ubicación de vendedores', description: 'Localidad obligatoria; la dirección no se publica.' },
 }
-
-export const POLICIES = [
-  { value: 'auto', label: 'Activado para todas las empresas' },
-  { value: 'optional', label: 'Cada dueño decide' },
-  { value: 'restricted', label: 'Solo las que habilite el portal' },
-]
