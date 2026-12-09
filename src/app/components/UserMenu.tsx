@@ -2,15 +2,18 @@
 
 import { useState, useRef, useEffect } from 'react'
 import Link from 'next/link'
-import { LayoutList, LogOut, ShieldCheck, Store, User as UserIcon } from 'lucide-react'
+import { Briefcase, CalendarCheck, LayoutList, LogOut, ShieldCheck, Store, User as UserIcon } from 'lucide-react'
 import { useAuth } from './AuthProvider'
 import { Avatar } from './ui/Avatar'
 import { isStaff } from '@/lib/permissions'
+import { useModule } from './SiteSettingsProvider'
 
 export default function UserMenu() {
     const { user, loading, login, logout } = useAuth()
     const [open, setOpen] = useState(false)
     const menuRef = useRef<HTMLDivElement>(null)
+    const bookings = useModule('bookings')
+    const storefronts = useModule('storefronts')
 
     // Close dropdown on outside click
     useEffect(() => {
@@ -81,6 +84,30 @@ export default function UserMenu() {
                             {user.dealership.status === 'approved'
                                 ? 'Mi comercio'
                                 : 'Mi solicitud'}
+                        </Link>
+                    )}
+
+                    {bookings && (
+                        <Link
+                            href="/reservas"
+                            onClick={() => setOpen(false)}
+                            className="w-full px-4 py-3 text-left text-sm text-body hover:bg-sunken transition-colors flex items-center gap-2"
+                        >
+                            <CalendarCheck size={15} aria-hidden="true" />
+                            Mis reservas
+                        </Link>
+                    )}
+
+                    {/* The business panel: owners, and the staff they invite,
+                        who have no storefront of their own. */}
+                    {storefronts && (bookings || user.dealership?.status === 'approved') && (
+                        <Link
+                            href="/negocio"
+                            onClick={() => setOpen(false)}
+                            className="w-full px-4 py-3 text-left text-sm text-body hover:bg-sunken transition-colors flex items-center gap-2"
+                        >
+                            <Briefcase size={15} aria-hidden="true" />
+                            Mis negocios
                         </Link>
                     )}
 

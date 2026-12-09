@@ -49,6 +49,8 @@ Después, todo lo demás se edita desde **`/admin/sitio`** del propio sitio (con
 - Nombre, hashtag de Instagram, módulos, rubros, duración de los avisos.
 - **Solo superadmins**: dirección pública (`baseUrl`, adonde la API manda la revalidación de cache e IndexNow) y cliente de Google (`googleClientId`).
 
+**Módulos de gestión (ERP).** `bookings` (reservas y agendas) se suma a `modules` y necesita `storefronts`. Sus ajustes por sitio (plantillas, reglas y vocabulario) van en `moduleSettings.bookings`, también editables en `/admin/sitio`; la zona horaria en `timezone`. Después cada comercio lo prende en su panel (**Módulos**). Ver `vitri-api/ERP.md` y `vitri-api/BOOKINGS_PLAN.md`.
+
 Los superadmins salen de `SUPERADMIN_EMAILS` en Railway. Los admins de cada sitio se asignan en `/admin/usuarios` después de su primer login.
 
 ## 4. Código del front
@@ -153,6 +155,18 @@ Problemas que tuvimos:
 
 - **Forward Email gratis no sirve**: bloquea los dominios `.uy` ("Emails blocked via abuse prevention").
 - **Cambio de nameservers con correo andando**: el `.uy` publica los NS con TTL de 24 h, así que durante un día algunos servidores siguen preguntando al DNS anterior. Si el dominio estaba en Vercel DNS, copiar ahí también los MX de Cloudflare (con prioridad más alta) hasta que expire.
+
+### Correo que manda el portal (invitaciones y reservas)
+
+Solo para portales con módulos del ERP. Sale por SMTP de Migadu desde una casilla del
+dominio (ver `vitri-api/ERP.md`, "Correo").
+
+- En Migadu: agregar el dominio, cargar en el DNS los registros que pide y crear
+  `noreply@<dominio>`.
+- **Ojo con el reenvío de arriba:** un dominio admite un solo registro SPF (hay que unir los
+  `include` de Cloudflare y Migadu en el mismo) y los MX apuntan a un solo proveedor.
+  Comprobar que Migadu active el envío sin sus MX antes de tocar los de Cloudflare.
+- En `/admin/sitio` → Correo: casilla, contraseña y nombre del remitente.
 
 ## 10. Lanzamiento
 

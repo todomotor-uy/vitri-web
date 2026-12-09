@@ -10,6 +10,7 @@ import { ButtonLink } from '../../../components/ui/Button'
 import RequireAuth from '../../../components/RequireAuth'
 import ClassifiedForm from '../../../components/ClassifiedForm'
 import { translateApiError } from '@/lib/api-error'
+import { fetchOrganization } from '@/lib/erp'
 
 function EditInner({ facets }: { facets: ClassifiedFacets }) {
   const params = useParams<{ id: string }>()
@@ -31,8 +32,17 @@ function EditInner({ facets }: { facets: ClassifiedFacets }) {
           return
         }
         if (user && c.userId !== user.id) {
-          router.replace(`/clasificados/${c.id}`)
-          return
+          // A product of a business: its owners and managers edit it too.
+          const manages =
+            !!c.businessId &&
+            (await fetchOrganization(c.businessId)
+              .then((b) => b.role === 'owner' || b.role === 'manager')
+              .catch(() => false))
+          if (cancelled) return
+          if (!manages) {
+            router.replace(`/clasificados/${c.id}`)
+            return
+          }
         }
         setClassified(c)
       } catch (err) {

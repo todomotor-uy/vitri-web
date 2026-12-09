@@ -17,6 +17,8 @@ import { hasModule } from '@/lib/site-settings'
 import MapView from '../../components/map/MapView'
 import { BIZ, IS_TODOMOTOR, SITE_CONFIG } from '@/lib/tenant'
 import ClassifiedCard from '../../components/ClassifiedCard'
+import BookingSection from './BookingSection'
+import { fetchBookingInfo } from '@/lib/erp'
 import InstagramRow from '../../components/InstagramRow'
 import { visibleInstagram } from '@/lib/instagram'
 
@@ -77,12 +79,22 @@ export default async function DealershipPage({ params }: PageProps) {
         .catch(() => [])
     : []
 
+  // The booking section, on a site that runs bookings and for a business that
+  // takes them. A failure only drops the section.
+  const settings = await getSiteSettings()
+  const bookingInfo =
+    hasModule(settings, 'bookings') && dealership.modules?.includes('bookings')
+      ? await fetchBookingInfo(slug, 60).catch(() => null)
+      : null
+  const structuredHours = !!bookingInfo?.locations.some((l) => l.hours.length > 0)
+
   const pin = pinOf(dealership)
   const instagram = visibleInstagram(dealership.instagram)
   const contactPoints = [
     dealership.address && { icon: MapPin, text: dealership.address },
     dealership.phone && { icon: Phone, text: dealership.phone },
-    dealership.hours && { icon: Clock, text: dealership.hours },
+    // The free-text hours give way to the structured ones when there are any.
+    !structuredHours && dealership.hours && { icon: Clock, text: dealership.hours },
     dealership.website && { icon: Globe, text: dealership.website },
   ].filter((c): c is { icon: typeof MapPin; text: string } => Boolean(c))
 
@@ -199,6 +211,8 @@ export default async function DealershipPage({ params }: PageProps) {
           </div>
         )}
       </header>
+
+      {bookingInfo && <BookingSection slug={slug} info={bookingInfo} />}
 
       {dealership.pageHtml && (
         <section className="bg-surface border border-line rounded-[var(--radius-lg)] p-6 sm:p-8 mb-6">

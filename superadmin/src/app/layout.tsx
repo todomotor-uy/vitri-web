@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import Gate from '@/components/Gate'
 import { hankenGrotesk, jetbrainsMono, spaceGrotesk } from './fonts'
 import './globals.css'
 
@@ -11,7 +12,9 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="es" className={`${spaceGrotesk.variable} ${hankenGrotesk.variable} ${jetbrainsMono.variable}`}>
-      <body>{children}</body>
+      <body>
+        <Gate>{children}</Gate>
+      </body>
     </html>
   )
 }

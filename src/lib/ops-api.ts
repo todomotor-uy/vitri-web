@@ -6,6 +6,7 @@ import type { SiteEvent } from '@/types/event'
 import { tenantHeader } from '@/lib/tenant'
 import { refreshPublicContent } from './content-cache'
 import type { CategoryOption, ModuleName } from './site-settings'
+import type { BookingSettings, BusinessTemplate, Policy, Vocabulary } from './erp'
 
 /**
  * The operator side of the API — `/api/ops/*`, behind the admin role on a real
@@ -490,6 +491,8 @@ export interface AdminSiteSettings {
   googleClientId: string
   modules: ModuleName[]
   availableModules: ModuleName[]
+  /** The ERP modules for this kind of site, with what its businesses get by default. */
+  orgModules: OrgModuleDefault[]
   categories: CategoryOption[]
   /** Listings per category key, deleted ones aside. A used key cannot be removed. */
   categoryUsage: Record<string, number>
@@ -498,6 +501,19 @@ export interface AdminSiteSettings {
   /** Only accounts with an approved storefront may publish. */
   verifiedSellersOnly: boolean
   paidListings: boolean
+  /** IANA zone the site's businesses default to ("America/Montevideo"). */
+  timezone: string
+  /** What the site sets for each ERP module, by module key; absent inherits the defaults. */
+  moduleSettings: { bookings?: BookingSettings } & Record<string, unknown>
+  /** What each configurable module's businesses start from on this site, defaults filled in. */
+  moduleDefaults: { bookings?: BookingSiteDefaults } & Record<string, unknown>
+}
+
+/** The bookings module's starting point on a site. */
+export interface BookingSiteDefaults {
+  vocabulary: Vocabulary
+  policy: Policy
+  availableTemplates: BusinessTemplate[]
 }
 
 export interface SiteSettingsInput {
@@ -512,6 +528,10 @@ export interface SiteSettingsInput {
   listingDays?: number
   storefrontListingsNeverExpire?: boolean
   verifiedSellersOnly?: boolean
+  timezone?: string
+  /** By module key; null clears a module's settings. */
+  moduleSettings?: { bookings?: BookingSettings | null } & Record<string, unknown>
+  orgModulePolicies?: Partial<Record<string, ModulePolicy>>
 }
 
 export async function fetchSiteSettings(): Promise<AdminSiteSettings> {
@@ -525,4 +545,63 @@ export async function updateSiteSettings(input: SiteSettingsInput): Promise<Admi
   const data = (await response.json()).data
   await refreshPublicContent(getStoredToken(), 'site')
   return data
+}
+
+/** The mailbox the site's mail goes out from. The password is never read back. */
+export interface MailSettings {
+  /** Whether the API can send at all (it has its mail secret). */
+  available: boolean
+  configured: boolean
+  username: string
+  fromName: string
+  pending: number
+  failed: number
+  lastError?: string
+}
+
+export async function fetchMailSettings(): Promise<MailSettings> {
+  const response = await opsFetch('/site/mail')
+  return (await response.json()).data
+}
+
+/** Without a password, the stored one stays (same mailbox only). */
+export async function saveMailSettings(input: { username: string; password?: string; fromName: string }): Promise<MailSettings> {
+  const response = await opsFetch('/site/mail', { method: 'PUT', body: JSON.stringify(input) })
+  return (await response.json()).data
+}
+
+export async function deleteMailSettings(): Promise<MailSettings> {
+  const response = await opsFetch('/site/mail', { method: 'DELETE' })
+  return (await response.json()).data
+}
+
+/** What a site's businesses get of an ERP module by default. */
+export type ModulePolicy = 'auto' | 'optional' | 'restricted'
+/** What the site's admin set for one business. */
+export type ModuleSetting = 'default' | 'on' | 'off'
+
+export interface OrgModuleDefault {
+  key: ModuleName
+  name: string
+  description: string
+  policy: ModulePolicy
+}
+
+export interface OrgModuleAccess {
+  key: string
+  name: string
+  description: string
+  policy: ModulePolicy
+  setting: ModuleSetting
+  enabled: boolean
+}
+
+export async function fetchOrgModules(orgId: string): Promise<OrgModuleAccess[]> {
+  const response = await opsFetch(`/orgs/${orgId}/modules`)
+  return (await response.json()).data
+}
+
+export async function setOrgModule(orgId: string, key: string, setting: ModuleSetting): Promise<OrgModuleAccess[]> {
+  const response = await opsFetch(`/orgs/${orgId}/modules/${key}`, { method: 'PUT', body: JSON.stringify({ setting }) })
+  return (await response.json()).data
 }

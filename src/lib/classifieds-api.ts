@@ -249,9 +249,12 @@ export async function fetchMyClassifieds(
     /** active | paused | sold | expired. `expired` is derived from the date. */
     status?: string
     q?: string
+    /** A business the caller manages: its products instead of the caller's own. */
+    business?: string
   } = {}
 ): Promise<PaginatedClassifieds> {
   const search = new URLSearchParams()
+  if (params.business) search.set('business', params.business)
   if (params.page) search.set('page', String(params.page))
   if (params.limit) search.set('limit', String(params.limit))
   if (params.status) search.set('status', params.status)
@@ -291,6 +294,8 @@ export interface CreateClassifiedPayload extends VehicleFieldsPayload {
   priceOnRequest?: boolean
   contactInfo?: string
   showContactInfo?: boolean
+  /** Publish as a product of this business (owner or manager there). */
+  businessId?: string
   /** Present only when the site's listing-attribute fields produced values. */
   attributes?: Record<string, string | number | boolean | string[] | null>
 }

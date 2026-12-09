@@ -23,6 +23,7 @@ const ALL_SECTIONS: { href: string; label: string; permission: Permission; modul
   { href: '/admin/comentarios', label: 'Comentarios', permission: PERM.moderation },
   { href: '/admin/clasificados', label: 'Clasificados', permission: PERM.moderation, module: 'classifieds' },
   { href: '/admin/comercios', label: BIZ.Many, permission: PERM.dealerships, module: 'storefronts' },
+  { href: '/admin/reservas', label: 'Reservas', permission: PERM.bookings, module: 'bookings' },
   { href: '/admin/sitio', label: 'Sitio', permission: PERM.site },
 ]
 

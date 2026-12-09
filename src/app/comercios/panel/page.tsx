@@ -9,6 +9,7 @@ import { INSTAGRAM_ERROR, looksLikeInstagram } from '@/lib/instagram'
 import { BIZ, SITE_CONFIG } from '@/lib/tenant'
 import RequireAuth from '../../components/RequireAuth'
 import { useAuth } from '../../components/AuthProvider'
+import { useModule } from '../../components/SiteSettingsProvider'
 import { Button, ButtonLink } from '../../components/ui/Button'
 import { Input, Textarea } from '../../components/ui/Input'
 import { Select } from '../../components/ui/Select'
@@ -16,13 +17,13 @@ import MapPicker from '../../components/map/MapPicker'
 import { RichEditor } from '../../components/editor/RichEditor'
 import ImageUploadField from '../../components/editor/ImageUploadField'
 import { UY_DEPARTMENTS, UY_DEPARTMENT_CENTERS, pinOf, type LatLng } from '@/lib/location'
-import { useModule } from '../../components/SiteSettingsProvider'
 import LocationFields from '../../components/LocationFields'
 import { useLocations } from '../../components/useLocations'
 import { sellerPlaceError, sellerPlacePayload, storedPlace } from '@/lib/locations'
 
 function PanelInner() {
   const { user } = useAuth()
+  const bookings = useModule('bookings')
   const dealership = user?.dealership
   const showInstagram = SITE_CONFIG.features.instagram
   const sellerLocation = useModule('seller_location')
@@ -125,6 +126,12 @@ function PanelInner() {
             <ExternalLink size={13} aria-hidden="true" />
           </Link>
         )}
+        <Link
+          href={`/negocio/${dealership.id}`}
+          className="inline-flex items-center gap-1.5 text-sm text-accent mt-2 ml-4"
+        >
+          {bookings ? 'Agenda, equipo y horarios' : 'Equipo y locales'}
+        </Link>
       </div>
 
       {dealership.status !== 'approved' && (

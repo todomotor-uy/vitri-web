@@ -2,7 +2,7 @@
 
 import { LogOut, ShieldAlert } from 'lucide-react'
 import AuthProvider, { GoogleButton, useAuth } from './AuthProvider'
-import Panel from './Panel'
+import Shell from './Shell'
 import { Button } from './ui/Button'
 
 function Card({ children }: { children: React.ReactNode }) {
@@ -15,7 +15,7 @@ function Card({ children }: { children: React.ReactNode }) {
   )
 }
 
-function Screen() {
+function Screen({ children }: { children: React.ReactNode }) {
   const { status, user, error, logout } = useAuth()
 
   if (status === 'loading') {
@@ -57,29 +57,16 @@ function Screen() {
   }
 
   return (
-    <>
-      <header className="border-b border-line bg-surface">
-        <div className="max-w-6xl mx-auto px-4 h-14 flex items-center justify-between gap-3">
-          <p className="font-display font-bold text-ink">
-            Vitri <span className="text-muted font-medium">· superadmin</span>
-          </p>
-          <div className="flex items-center gap-2 min-w-0">
-            <span className="text-sm text-muted truncate hidden sm:inline">{user.email}</span>
-            <Button variant="ghost" size="sm" onClick={logout} iconLeft={<LogOut size={14} aria-hidden="true" />}>
-              Salir
-            </Button>
-          </div>
-        </div>
-      </header>
-      <Panel />
-    </>
+    <Shell email={user.email} onLogout={logout}>
+      {children}
+    </Shell>
   )
 }
 
-export default function Gate() {
+export default function Gate({ children }: { children: React.ReactNode }) {
   return (
     <AuthProvider>
-      <Screen />
+      <Screen>{children}</Screen>
     </AuthProvider>
   )
 }

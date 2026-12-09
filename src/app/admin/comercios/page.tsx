@@ -9,6 +9,9 @@ import {
 } from '@/lib/dealerships-api'
 import { translateApiError } from '@/lib/api-error'
 import { SITE_CONFIG } from '@/lib/tenant'
+import { can, PERM } from '@/lib/permissions'
+import { useAuth } from '../../components/AuthProvider'
+import BusinessModules from './BusinessModules'
 import { Button } from '../../components/ui/Button'
 import { Input } from '../../components/ui/Input'
 import { FilterChip } from '../../components/ui/FilterChip'
@@ -21,6 +24,8 @@ const TABS = [
 ]
 
 function ReviewInner() {
+  const { user } = useAuth()
+  const manageModules = can(user, PERM.site)
   const [status, setStatus] = useState('pending')
   const [items, setItems] = useState<DealershipForReview[]>([])
   const [loading, setLoading] = useState(true)
@@ -178,6 +183,8 @@ function ReviewInner() {
                   </Button>
                 )}
               </div>
+
+              {manageModules && <BusinessModules id={d.id} name={d.name} />}
             </div>
           ))}
         </div>
