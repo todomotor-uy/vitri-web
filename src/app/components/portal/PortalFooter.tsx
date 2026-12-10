@@ -1,6 +1,6 @@
 import Link from 'next/link'
 import FeedbackButton from '../FeedbackButton'
-import { BIZ, SITE_CONFIG } from '@/lib/tenant'
+import { BIZ, IS_CUADRA, SITE_CONFIG } from '@/lib/tenant'
 
 /** The site's own name for a section, as its menu says it. */
 const navLabel = (href: string, fallback: string) => SITE_CONFIG.nav.find((l) => l.href === href)?.label ?? fallback
@@ -46,6 +46,7 @@ export default async function PortalFooter() {
           <div className="k-footer__col">
             <h5>Legal</h5>
             <Link href="/privacidad">Privacidad</Link>
+            {IS_CUADRA && <Link href="/terminos">Términos y condiciones</Link>}
           </div>
         </div>
       </div>

@@ -170,6 +170,12 @@ export default async function PrivacidadPage() {
           Para cambiar tu decisión sobre las cookies de análisis, borrá la cookie <code>tm_consent</code> desde
           la configuración de tu navegador y volvé a entrar: el aviso aparece de nuevo.
         </p>
+        {IS_CUADRA && (
+          <p>
+            Las reglas para usar el sitio y publicar están en los{' '}
+            <Link href="/terminos">términos y condiciones</Link>.
+          </p>
+        )}
       </div>
     </div>
   )
