@@ -147,6 +147,8 @@ export interface SiteCopy {
     coverHint: string
     /** Placeholder of the storefront page editor. */
     pagePlaceholder: string
+    /** Placeholder of the search box over a storefront's listings. */
+    inventorySearchPlaceholder: string
     /** Confirmation after applying; only with features.openStorefrontApply. */
     receivedTitle?: string
     /** "{slug}" is replaced with the new account's slug. */
@@ -284,6 +286,7 @@ const TODOMOTOR: SiteConfig = {
       storefrontUrlLabel: 'Dirección de tu vidriera:',
       coverHint: 'Una foto ancha: tu local, tu flota, tu equipo. Se ve en 3:1.',
       pagePlaceholder: 'Contá quiénes son, qué ofrecen, cómo trabajan… Podés agregar títulos, fotos y videos.',
+      inventorySearchPlaceholder: 'Buscá dentro de este comercio…',
     },
   },
   theme: { accent: '#1F4FE0', background: '#F6F8FB' },
@@ -381,6 +384,7 @@ const NAUTI: SiteConfig = {
       storefrontUrlLabel: 'Dirección de tu vidriera:',
       coverHint: 'Una foto ancha: tu local, tu flota, tu equipo. Se ve en 3:1.',
       pagePlaceholder: 'Contá quiénes son, qué ofrecen, cómo trabajan… Podés agregar títulos, fotos y videos.',
+      inventorySearchPlaceholder: 'Buscá dentro de este comercio…',
     },
   },
   theme: { accent: '#0E7C86', background: '#F4F8F9', icon: '/brand/nauti-mark.svg' },
@@ -494,6 +498,7 @@ const CUADRA: SiteConfig = {
         'La revisamos a mano. Cuando el perfil esté aprobado vas a poder publicar tus obras. El perfil público queda en /comercios/{slug}.',
       instagramLabel: 'Instagram',
       instagramPlaceholder: '@tuusuario o https://instagram.com/tuusuario',
+      inventorySearchPlaceholder: 'Buscá entre las obras de este perfil…',
     },
   },
   theme: { accent: '#C24F35', background: '#FFF7F3', icon: '/brand/cuadra-mark.svg' },

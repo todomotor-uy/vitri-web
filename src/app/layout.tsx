@@ -11,12 +11,14 @@ import SiteAnalytics from "./components/SiteAnalytics";
 import ErrorReporter from "./components/ErrorReporter";
 import SiteSettingsProvider from "./components/SiteSettingsProvider";
 import { getSiteSettings } from "@/lib/site-settings.server";
+import { SITE_ICONS } from "@/lib/brand-icons";
 
 const OG_DESCRIPTION = SITE_CONFIG.copy.ogDescription;
 
 export const metadata: Metadata = {
   // Each portal's own mark; TodoMotor keeps the file-based app/icon.svg.
-  ...(SITE_CONFIG.theme.icon ? { icons: { icon: SITE_CONFIG.theme.icon } } : {}),
+  // Cuadra also sets shortcut and apple to its mark (see brand-icons.ts).
+  ...(SITE_ICONS ? { icons: SITE_ICONS } : {}),
   metadataBase: new URL(SITE_URL),
   title: {
     default: SITE_CONFIG.title,

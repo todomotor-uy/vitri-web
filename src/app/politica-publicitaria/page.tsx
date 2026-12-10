@@ -1,5 +1,7 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
+import { notFound } from 'next/navigation'
+import { IS_CUADRA } from '@/lib/tenant'
 
 export const metadata: Metadata = {
   title: 'Política publicitaria',
@@ -19,6 +21,9 @@ export const dynamic = 'force-static'
  * back. Putting "we do not sell the Top 3" in writing is what makes it true.
  */
 export default function PoliticaPublicitariaPage() {
+  // The text is TodoMotor's; Cuadra has no advertising policy of its own yet.
+  // Nauti keeps serving it as before.
+  if (IS_CUADRA) notFound()
   return (
     <div className="art">
       <h1 className="art__title">Política publicitaria</h1>

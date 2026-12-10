@@ -1,6 +1,28 @@
 import type { NextConfig } from "next";
 
+/**
+ * Cuadra only: the root app/favicon.ico and app/icon.svg are TodoMotor's, and
+ * Next serves them (and links /favicon.ico) on every site. beforeFiles so the
+ * rewrite wins over those metadata routes. Other sites get no rewrites at all.
+ */
+const cuadraIconRewrites: Pick<NextConfig, 'rewrites'> =
+  process.env.NEXT_PUBLIC_TENANT?.trim() === 'cuadra-uy'
+    ? {
+        async rewrites() {
+          return {
+            beforeFiles: [
+              { source: '/favicon.ico', destination: '/brand/cuadra-mark.svg' },
+              { source: '/icon.svg', destination: '/brand/cuadra-mark.svg' },
+            ],
+            afterFiles: [],
+            fallback: [],
+          }
+        },
+      }
+    : {}
+
 const nextConfig: NextConfig = {
+  ...cuadraIconRewrites,
   // Note: the vehicle slug redirects live in src/middleware.ts, not here.
   // The old slugs contain `+`, `(`, `)` and `:`, which path-to-regexp treats as
   // quantifiers and capture groups — `redirects()` cannot express them.

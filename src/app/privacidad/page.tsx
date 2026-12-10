@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import { SITE_CONFIG } from '@/lib/tenant'
+import { IS_CUADRA, SITE_CONFIG } from '@/lib/tenant'
+import { getSiteSettings } from '@/lib/site-settings.server'
 
 const SITE_HOST = new URL(SITE_CONFIG.defaultUrl).host
 
@@ -14,7 +15,11 @@ export const metadata: Metadata = {
 // Static: nothing here depends on the API or on the visitor.
 export const dynamic = 'force-static'
 
-export default function PrivacidadPage() {
+export default async function PrivacidadPage() {
+  // Cuadra only: whether approved profiles' works stop expiring (the API's
+  // storefrontPublishNeverExpires), so the retention sentence cannot promise
+  // more than the site does. Other sites do not read it.
+  const lasting = IS_CUADRA && (await getSiteSettings()).storefrontPublishNeverExpires === true
   return (
     <div className="art">
       <h1 className="art__title">Política de privacidad</h1>
@@ -37,15 +42,30 @@ export default function PrivacidadPage() {
           forma agregada: qué páginas se ven, desde qué tipo de dispositivo y desde qué país. No sabemos quién
           sos.
         </p>
+        {IS_CUADRA ? (
+          <p>
+            <strong>Si iniciás sesión con Google</strong> (para pedir un perfil de artista, publicar una obra o
+            administrar tu perfil), recibimos de Google tu nombre, tu correo electrónico y tu foto de perfil.
+            Los usamos para identificar tu cuenta y para mostrar tus obras. Nada más.
+          </p>
+        ) : (
         <p>
           <strong>Si iniciás sesión con Google</strong> (para guardar vehículos, publicar un clasificado o
           administrar un comercio), recibimos de Google tu nombre, tu correo electrónico y tu foto de
           perfil. Los usamos para identificar tu cuenta y para mostrar tus avisos. Nada más.
         </p>
+        )}
+        {IS_CUADRA ? (
+          <p>
+            <strong>Si publicás una obra</strong>, los datos de contacto que cargues son visibles para quien la
+            vea, salvo que elijas ocultarlos.
+          </p>
+        ) : (
         <p>
           <strong>Si publicás un clasificado</strong>, los datos de contacto que cargues son visibles para
           quien vea el aviso, salvo que elijas ocultarlos.
         </p>
+        )}
 
         <h2>Cookies y medición</h2>
         <p>Usamos tres herramientas, y no todas necesitan tu consentimiento:</p>
@@ -86,6 +106,20 @@ export default function PrivacidadPage() {
         </p>
 
         <h2>Publicidad</h2>
+        {IS_CUADRA ? (
+          <>
+            <p>
+              Si {SITE_CONFIG.shortName} muestra publicidad, es <strong>contextual</strong>: el aviso que ves depende
+              de la sección en la que estás en ese momento. <strong>No armamos un perfil tuyo, no te seguimos
+              entre sitios y no vendemos tus datos a nadie.</strong>
+            </p>
+            <p>
+              Si en algún momento una campaña usa etiquetas de un anunciante externo, esas etiquetas solo se
+              cargan si aceptaste las cookies.
+            </p>
+          </>
+        ) : (
+          <>
         <p>
           Los espacios publicitarios de {SITE_CONFIG.shortName} son <strong>contextuales</strong>: el aviso que ves depende
           de la sección en la que estás, de la marca de la página o de las respuestas que diste en la guía de
@@ -97,6 +131,8 @@ export default function PrivacidadPage() {
           cargan si aceptaste las cookies, y lo aclaramos en la{' '}
           <Link href="/politica-publicitaria">política publicitaria</Link>.
         </p>
+          </>
+        )}
 
         <h2>Con quién compartimos datos</h2>
         <p>
@@ -106,11 +142,21 @@ export default function PrivacidadPage() {
         </p>
 
         <h2>Cuánto tiempo los guardamos</h2>
+        {IS_CUADRA ? (
+          <p>
+            Los datos de tu cuenta, mientras la cuenta exista.{' '}
+            {lasting
+              ? 'Las obras de un perfil aprobado y las publicaciones de Servicios no vencen; las demás vencen según la vigencia de publicaciones del sitio y se archivan.'
+              : 'Las publicaciones de Servicios no vencen; las demás vencen a los 30 días y se archivan.'}{' '}
+            Las métricas agregadas de tráfico no permiten identificarte y se conservan de forma indefinida.
+          </p>
+        ) : (
         <p>
           Los datos de tu cuenta, mientras la cuenta exista. Los clasificados vencen a los 30 días y se
           archivan. Las métricas agregadas de tráfico no permiten identificarte y se conservan de forma
           indefinida.
         </p>
+        )}
 
         <h2>Tus derechos</h2>
         <p>

@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from 'react'
 import { Search } from 'lucide-react'
 import { PaginatedClassifieds } from '@/types/classified'
 import { fetchClassifieds } from '@/lib/classifieds-api'
+import { SITE_CONFIG } from '@/lib/tenant'
 import { translateApiError } from '@/lib/api-error'
 import ClassifiedList from '../../components/ClassifiedList'
 import { Button } from '../../components/ui/Button'
@@ -109,7 +110,7 @@ export default function DealershipInventory({ slug, initial, fallback }: Props) 
           <Input
             type="search"
             aria-label="Buscar en el inventario"
-            placeholder="Buscá dentro de este comercio…"
+            placeholder={SITE_CONFIG.copy.storefronts.inventorySearchPlaceholder}
             value={q}
             onChange={(e) => setQ(e.target.value)}
             iconLeft={<Search size={15} aria-hidden="true" />}
