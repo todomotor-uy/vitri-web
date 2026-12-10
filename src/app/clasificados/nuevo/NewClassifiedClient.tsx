@@ -11,6 +11,8 @@ import ClassifiedForm from '../../components/ClassifiedForm'
 import { useAuth } from '../../components/AuthProvider'
 import { useManagedBusinesses } from '../../components/useManagedBusinesses'
 import { isVerifiedSeller, JOIN_HREF } from '../../components/PublishLink'
+import { useSiteSettings } from '../../components/SiteSettingsProvider'
+import PublishNote from './PublishNote'
 
 interface Props {
   facets: ClassifiedFacets
@@ -49,6 +51,7 @@ function ForBusiness({ verifiedSellersOnly, facets }: Props) {
   const businessId = useSearchParams().get('negocio') || undefined
   const managed = useManagedBusinesses()
   const business = businessId ? managed?.find((b) => b.id === businessId) : undefined
+  const neverExpires = useSiteSettings().storefrontPublishNeverExpires === true
 
   if (businessId) {
     if (!managed) return <p className="text-sm text-muted">Cargando…</p>
@@ -63,16 +66,7 @@ function ForBusiness({ verifiedSellersOnly, facets }: Props) {
 
   const form = (
     <>
-      {business ? (
-        <p className="text-sm text-muted -mt-3">
-          Lo publicás como producto de <strong className="text-ink">{business.name}</strong>: aparece en su página y
-          cualquier encargado lo puede editar. Queda activo 30 días y se puede renovar.
-        </p>
-      ) : (
-        <p className="text-sm text-muted -mt-3">
-          Publicar es gratis. Queda activo 30 días y lo podés renovar cuando esté por vencer.
-        </p>
-      )}
+      <PublishNote businessName={business?.name} neverExpires={neverExpires} />
       <ClassifiedForm mode="create" facets={facets} businessId={business?.id} />
     </>
   )

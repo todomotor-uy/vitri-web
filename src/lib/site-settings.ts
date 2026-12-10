@@ -59,6 +59,12 @@ export interface SiteSettings {
   categories: CategoryOption[]
   /** Only accounts with an approved storefront may publish (Cuadra). */
   verifiedSellersOnly: boolean
+  /**
+   * The API's storefrontPublishNeverExpires: an approved storefront's listings
+   * do not expire. Absent (false) unless the API reports true, including when
+   * it is unreachable, so a deploy-order mistake cannot promise it.
+   */
+  storefrontPublishNeverExpires?: boolean
 }
 
 const AUTOMOTIVE_CATEGORIES: CategoryOption[] = [
@@ -125,7 +131,12 @@ const isModule = (v: unknown): v is ModuleName => MODULES.some((m) => m.id === v
 
 /** Reads the tenant JSON from GET /api/meta/tenant, falling back field by field. */
 export function settingsFromTenant(tenant: unknown): SiteSettings {
-  const t = (tenant ?? {}) as { modules?: unknown; categories?: unknown; verifiedSellersOnly?: unknown }
+  const t = (tenant ?? {}) as {
+    modules?: unknown
+    categories?: unknown
+    verifiedSellersOnly?: unknown
+    storefrontPublishNeverExpires?: unknown
+  }
   const modules = Array.isArray(t.modules) ? t.modules.filter(isModule) : null
   const categories = Array.isArray(t.categories)
     ? (t.categories as CategoryOption[]).filter((c) => c && typeof c.key === 'string' && typeof c.label === 'string')
@@ -135,6 +146,8 @@ export function settingsFromTenant(tenant: unknown): SiteSettings {
     categories: categories.length > 0 ? categories : FALLBACK_SETTINGS.categories,
     verifiedSellersOnly:
       typeof t.verifiedSellersOnly === 'boolean' ? t.verifiedSellersOnly : FALLBACK_SETTINGS.verifiedSellersOnly,
+    // Only set when true, so the settings of every other site stay as they were.
+    ...(t.storefrontPublishNeverExpires === true ? { storefrontPublishNeverExpires: true } : {}),
   }
 }
 
