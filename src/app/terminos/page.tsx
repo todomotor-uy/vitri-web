@@ -124,7 +124,7 @@ export default async function TerminosPage() {
         <h2>Vigencia de las publicaciones</h2>
         <p>
           {lasting
-            ? 'Las publicaciones no vencen. Siguen visibles hasta que el vendedor las elimine o hasta que Cuadra las dé de baja según estos términos.'
+            ? 'Las obras y servicios publicados desde perfiles verificados no vencen: siguen visibles hasta que el vendedor los elimine o Cuadra los dé de baja según estos términos.'
             : 'Las publicaciones de Servicios no vencen; las demás vencen a los 30 días y se archivan.'}
         </p>
 

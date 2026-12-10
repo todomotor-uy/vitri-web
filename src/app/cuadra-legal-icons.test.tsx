@@ -86,11 +86,18 @@ describe('/privacidad', () => {
   })
 
   it('only promises non-expiring works on Cuadra when the flag is on', async () => {
+    const OFF = 'Las publicaciones de Servicios no vencen; las demás vencen a los 30 días y se archivan.'
+    const ON =
+      'Las obras y servicios publicados desde perfiles verificados no vencen: siguen visibles hasta que el vendedor los elimine o Cuadra los dé de baja.'
     const off = await page('cuadra-uy', false)
-    expect(off).not.toContain('perfil aprobado')
-    expect(off).toContain('las demás vencen a los 30 días y se archivan')
+    expect(off).toContain(OFF)
+    expect(off).not.toContain('perfiles verificados no vencen')
     const on = await page('cuadra-uy', true)
-    expect(on).toContain('Las obras de un perfil aprobado y las publicaciones de Servicios no vencen')
+    expect(on).toContain(ON)
+    expect(on).not.toContain(OFF)
+    expect(on).not.toContain('perfil aprobado')
+    // The surrounding sentences stay as they were.
+    expect(on).toContain(`Los datos de tu cuenta, mientras la cuenta exista. ${ON} Las métricas agregadas de tráfico`)
   })
 })
 
@@ -127,10 +134,10 @@ describe('icons', () => {
       return
     }
     expect(rules).toMatchObject({
-      beforeFiles: [
+      beforeFiles: expect.arrayContaining([
         { source: '/favicon.ico', destination: '/brand/cuadra-mark.svg' },
         { source: '/icon.svg', destination: '/brand/cuadra-mark.svg' },
-      ],
+      ]),
     })
   })
 })

@@ -30,7 +30,8 @@ vi.mock('@/lib/dealerships-api', () => ({ getAllDealerships: async () => [] }))
 vi.mock('@/lib/events', () => ({ fetchEvents: async () => [] }))
 
 const OTHERS: TenantId[] = ['todomotor-uy', 'nauti-uy']
-const LASTING = 'Las publicaciones no vencen. Siguen visibles hasta que el vendedor las elimine'
+const LASTING =
+  'Las obras y servicios publicados desde perfiles verificados no vencen: siguen visibles hasta que el vendedor los elimine o Cuadra los dé de baja según estos términos.'
 const DEFAULT = 'Las publicaciones de Servicios no vencen; las demás vencen a los 30 días y se archivan.'
 
 async function as(tenant: TenantId) {
@@ -77,7 +78,7 @@ describe('/terminos', () => {
     const off = (await page(false)).html
     expect(off).toContain('<h2>Vigencia de las publicaciones</h2>')
     expect(off).toContain(DEFAULT)
-    expect(off).not.toContain('Las publicaciones no vencen')
+    expect(off).not.toContain('perfiles verificados no vencen')
     const on = (await page(true)).html
     expect(on).toContain('<h2>Vigencia de las publicaciones</h2>')
     expect(on).toContain(LASTING)
@@ -156,15 +157,8 @@ describe('next.config /terminos rewrite', () => {
     })
   })
 
-  it('leaves /terminos alone on Cuadra and keeps only the icon rewrites', async () => {
+  it('leaves /terminos alone on Cuadra (its rewrites are in next-config-rewrites.test.ts)', async () => {
     const rules = await (await config('cuadra-uy')).rewrites!()
-    expect(rules).toEqual({
-      beforeFiles: [
-        { source: '/favicon.ico', destination: '/brand/cuadra-mark.svg' },
-        { source: '/icon.svg', destination: '/brand/cuadra-mark.svg' },
-      ],
-      afterFiles: [],
-      fallback: [],
-    })
+    expect(JSON.stringify(rules)).not.toContain('/terminos')
   })
 })
