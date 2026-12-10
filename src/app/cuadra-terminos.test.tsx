@@ -140,3 +140,31 @@ describe('portal sitemap', () => {
     }
   })
 })
+
+describe('next.config /terminos rewrite', () => {
+  const config = async (tenant: TenantId) => {
+    await as(tenant)
+    return (await import('../../next.config')).default
+  }
+
+  it.each(OTHERS)('sends /terminos to a path with no route on %s, before the filesystem', async (tenant) => {
+    const rules = await (await config(tenant)).rewrites!()
+    expect(rules).toEqual({
+      beforeFiles: [{ source: '/terminos', destination: '/__no-such-page__/terminos' }],
+      afterFiles: [],
+      fallback: [],
+    })
+  })
+
+  it('leaves /terminos alone on Cuadra and keeps only the icon rewrites', async () => {
+    const rules = await (await config('cuadra-uy')).rewrites!()
+    expect(rules).toEqual({
+      beforeFiles: [
+        { source: '/favicon.ico', destination: '/brand/cuadra-mark.svg' },
+        { source: '/icon.svg', destination: '/brand/cuadra-mark.svg' },
+      ],
+      afterFiles: [],
+      fallback: [],
+    })
+  })
+})

@@ -21,8 +21,30 @@ const cuadraIconRewrites: Pick<NextConfig, 'rewrites'> =
       }
     : {}
 
+/**
+ * Not Cuadra: /terminos is Cuadra's page. Throwing notFound() from a route that
+ * exists answers 404 with Next's bare error shell instead of the site's
+ * not-found page, so other sites rewrite it before the filesystem to a path no
+ * route matches, and the global not-found renders exactly as for any unknown
+ * URL. /terminos/ redirects to /terminos first (no trailingSlash), so it is
+ * covered too. The page keeps its own notFound() as a safety net.
+ */
+const terminosNotFoundRewrites: Pick<NextConfig, 'rewrites'> =
+  process.env.NEXT_PUBLIC_TENANT?.trim() === 'cuadra-uy'
+    ? {}
+    : {
+        async rewrites() {
+          return {
+            beforeFiles: [{ source: '/terminos', destination: '/__no-such-page__/terminos' }],
+            afterFiles: [],
+            fallback: [],
+          }
+        },
+      }
+
 const nextConfig: NextConfig = {
   ...cuadraIconRewrites,
+  ...terminosNotFoundRewrites,
   // Note: the vehicle slug redirects live in src/middleware.ts, not here.
   // The old slugs contain `+`, `(`, `)` and `:`, which path-to-regexp treats as
   // quantifiers and capture groups — `redirects()` cannot express them.
