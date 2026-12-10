@@ -120,11 +120,12 @@ describe('icons', () => {
   it.each(TENANTS)('next.config rewrites /favicon.ico and /icon.svg only on Cuadra (%s)', async (tenant) => {
     await as(tenant)
     const { default: config } = await import('../../next.config')
+    const rules = await config.rewrites!()
     if (tenant !== 'cuadra-uy') {
-      expect(config.rewrites).toBeUndefined()
+      expect(JSON.stringify(rules)).not.toContain('favicon')
+      expect(JSON.stringify(rules)).not.toContain('icon.svg')
       return
     }
-    const rules = await config.rewrites!()
     expect(rules).toMatchObject({
       beforeFiles: [
         { source: '/favicon.ico', destination: '/brand/cuadra-mark.svg' },

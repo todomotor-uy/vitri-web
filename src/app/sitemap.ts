@@ -5,7 +5,7 @@ import { getAllIndexableClassifieds } from '@/lib/classifieds-api'
 import { getAllDealerships } from '@/lib/dealerships-api'
 import { CATEGORIES } from '@/types/vehicle'
 import { absoluteUrl, SITE_URL } from '@/lib/site'
-import { IS_TODOMOTOR } from '@/lib/tenant'
+import { IS_CUADRA, IS_TODOMOTOR } from '@/lib/tenant'
 import { fetchEvents } from '@/lib/events'
 import type { SiteEvent } from '@/types/event'
 import { CATALOG_PER_PAGE, catalogHref, groupByBrand } from '@/lib/catalog'
@@ -198,5 +198,9 @@ async function portalSitemap(): Promise<MetadataRoute.Sitemap> {
       priority: 0.5,
     })),
     { url: absoluteUrl('/privacidad'), lastModified: now, changeFrequency: 'yearly', priority: 0.3 },
+    // The terms exist on Cuadra only; elsewhere /terminos is a 404.
+    ...(IS_CUADRA
+      ? [{ url: absoluteUrl('/terminos'), lastModified: now, changeFrequency: 'yearly' as const, priority: 0.3 }]
+      : []),
   ]
 }
