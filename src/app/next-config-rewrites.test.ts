@@ -1,0 +1,39 @@
+import { afterEach, describe, expect, it, vi } from 'vitest'
+import type { TenantId } from '@/lib/tenant'
+
+async function rewritesFor(tenant: TenantId) {
+  vi.stubEnv('NEXT_PUBLIC_TENANT', tenant)
+  vi.resetModules()
+  const { default: config } = await import('../../next.config')
+  expect(config.rewrites).toBeTypeOf('function')
+  return config.rewrites!()
+}
+
+afterEach(() => {
+  vi.unstubAllEnvs()
+})
+
+describe('next.config rewrites', () => {
+  it('keeps the icon rewrites on Cuadra and sends /politica-publicitaria to the branded 404', async () => {
+    expect(await rewritesFor('cuadra-uy')).toEqual({
+      beforeFiles: [
+        { source: '/favicon.ico', destination: '/brand/cuadra-mark.svg' },
+        { source: '/icon.svg', destination: '/brand/cuadra-mark.svg' },
+        { source: '/politica-publicitaria', destination: '/__no-such-page__/politica-publicitaria' },
+      ],
+      afterFiles: [],
+      fallback: [],
+    })
+  })
+
+  it.each(['todomotor-uy', 'nauti-uy'] as TenantId[])(
+    'only rewrites /terminos on %s (no icon or politica rewrite)',
+    async (tenant) => {
+      expect(await rewritesFor(tenant)).toEqual({
+        beforeFiles: [{ source: '/terminos', destination: '/__no-such-page__/terminos' }],
+        afterFiles: [],
+        fallback: [],
+      })
+    },
+  )
+})

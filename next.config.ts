@@ -1,50 +1,42 @@
 import type { NextConfig } from "next";
 
+const IS_CUADRA_BUILD = process.env.NEXT_PUBLIC_TENANT?.trim() === 'cuadra-uy'
+
 /**
  * Cuadra only: the root app/favicon.ico and app/icon.svg are TodoMotor's, and
  * Next serves them (and links /favicon.ico) on every site. beforeFiles so the
- * rewrite wins over those metadata routes. Other sites get no rewrites at all.
+ * rewrite wins over those metadata routes.
  */
-const cuadraIconRewrites: Pick<NextConfig, 'rewrites'> =
-  process.env.NEXT_PUBLIC_TENANT?.trim() === 'cuadra-uy'
-    ? {
-        async rewrites() {
-          return {
-            beforeFiles: [
-              { source: '/favicon.ico', destination: '/brand/cuadra-mark.svg' },
-              { source: '/icon.svg', destination: '/brand/cuadra-mark.svg' },
-            ],
-            afterFiles: [],
-            fallback: [],
-          }
-        },
-      }
-    : {}
+const cuadraIconRewrites = [
+  { source: '/favicon.ico', destination: '/brand/cuadra-mark.svg' },
+  { source: '/icon.svg', destination: '/brand/cuadra-mark.svg' },
+]
 
 /**
- * Not Cuadra: /terminos is Cuadra's page. Throwing notFound() from a route that
- * exists answers 404 with Next's bare error shell instead of the site's
- * not-found page, so other sites rewrite it before the filesystem to a path no
+ * A page that throws notFound() from a route that exists answers 404 with
+ * Next's bare error shell instead of the site's not-found page. So a page that
+ * does not apply to this build is rewritten before the filesystem to a path no
  * route matches, and the global not-found renders exactly as for any unknown
- * URL. /terminos/ redirects to /terminos first (no trailingSlash), so it is
- * covered too. The page keeps its own notFound() as a safety net.
+ * URL. A trailing slash redirects to the bare path first (no trailingSlash), so
+ * it is covered too. The pages keep their own notFound() as a safety net.
+ *
+ * - Not Cuadra: /terminos is Cuadra's page.
+ * - Cuadra: /politica-publicitaria is TodoMotor's text; Cuadra has none yet.
  */
-const terminosNotFoundRewrites: Pick<NextConfig, 'rewrites'> =
-  process.env.NEXT_PUBLIC_TENANT?.trim() === 'cuadra-uy'
-    ? {}
-    : {
-        async rewrites() {
-          return {
-            beforeFiles: [{ source: '/terminos', destination: '/__no-such-page__/terminos' }],
-            afterFiles: [],
-            fallback: [],
-          }
-        },
-      }
+const notFoundRewrites = IS_CUADRA_BUILD
+  ? [{ source: '/politica-publicitaria', destination: '/__no-such-page__/politica-publicitaria' }]
+  : [{ source: '/terminos', destination: '/__no-such-page__/terminos' }]
+
+/**
+ * One rewrites() for every build: the per-tenant lists are concatenated here,
+ * since spreading two objects that each define rewrites() keeps only the last.
+ */
+const beforeFilesRewrites = [...(IS_CUADRA_BUILD ? cuadraIconRewrites : []), ...notFoundRewrites]
 
 const nextConfig: NextConfig = {
-  ...cuadraIconRewrites,
-  ...terminosNotFoundRewrites,
+  async rewrites() {
+    return { beforeFiles: beforeFilesRewrites, afterFiles: [], fallback: [] }
+  },
   // Note: the vehicle slug redirects live in src/middleware.ts, not here.
   // The old slugs contain `+`, `(`, `)` and `:`, which path-to-regexp treats as
   // quantifiers and capture groups — `redirects()` cannot express them.

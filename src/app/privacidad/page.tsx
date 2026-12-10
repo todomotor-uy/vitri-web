@@ -146,7 +146,7 @@ export default async function PrivacidadPage() {
           <p>
             Los datos de tu cuenta, mientras la cuenta exista.{' '}
             {lasting
-              ? 'Las obras de un perfil aprobado y las publicaciones de Servicios no vencen; las demás vencen según la vigencia de publicaciones del sitio y se archivan.'
+              ? 'Las obras y servicios publicados desde perfiles verificados no vencen: siguen visibles hasta que el vendedor los elimine o Cuadra los dé de baja.'
               : 'Las publicaciones de Servicios no vencen; las demás vencen a los 30 días y se archivan.'}{' '}
             Las métricas agregadas de tráfico no permiten identificarte y se conservan de forma indefinida.
           </p>
