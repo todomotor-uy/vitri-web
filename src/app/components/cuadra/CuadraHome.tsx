@@ -7,7 +7,7 @@ import {
 import { fetchClassifieds } from '@/lib/classifieds-api'
 import { fetchDealerships } from '@/lib/dealerships-api'
 import { getLatestBlogPosts } from '@/lib/blog'
-import { currentAndUpcoming, fetchEvents, todayKey } from '@/lib/events'
+import { fetchEvents, selectHomeEvents, todayKey } from '@/lib/events'
 import { formatDate } from '@/lib/format'
 import { placeLabel } from '@/lib/location'
 import { BIZ, SITE_CONFIG } from '@/lib/tenant'
@@ -56,9 +56,10 @@ export default async function CuadraHome() {
     on('storefronts')
       ? fetchDealerships({ limit: 6, revalidate: 300 }).then((r) => r.data).catch((): Dealership[] => [])
       : Promise.resolve([] as Dealership[]),
+    // A wide page, so upcoming events survive many fairs being in progress.
     on('events')
-      ? fetchEvents({ limit: 12, current: true })
-          .then((evs) => currentAndUpcoming(evs, todayKey(), 3))
+      ? fetchEvents({ limit: 40, current: true })
+          .then((evs) => selectHomeEvents(evs, todayKey()))
           .catch((): SiteEvent[] => [])
       : Promise.resolve([] as SiteEvent[]),
     on('news') ? getLatestBlogPosts(3).catch((): BlogPost[] => []) : Promise.resolve([] as BlogPost[]),

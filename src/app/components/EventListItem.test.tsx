@@ -22,13 +22,18 @@ describe('EventListItem range', () => {
       expect(renderToStaticMarkup(<EventListItem event={e} range={false} />)).toBe(html)
     }
   })
-  it('range=true on a single-day event is identical to range=false', () => {
-    expect(renderToStaticMarkup(<EventListItem event={base} range />)).toBe(renderToStaticMarkup(<EventListItem event={base} />))
+  it('range=true on a single-day event only adds the same-width class', () => {
+    const plain = renderToStaticMarkup(<EventListItem event={base} />)
+    const wide = renderToStaticMarkup(<EventListItem event={base} range />)
+    expect(plain).not.toContain('ev-item__date--wide')
+    expect(wide).toContain('class="ev-item__date ev-item__date--wide"')
+    expect(wide.replace(' ev-item__date--wide', '')).toBe(plain)
   })
   it('range=true shows the range on a multi-day event and keeps the full dates in the meta line', () => {
     const html = renderToStaticMarkup(<EventListItem event={multi} range />)
     expect(html).toContain('<span class="ev-item__day">12–15</span><span class="ev-item__mon">dic</span>')
-    expect(html).toContain('ev-item__date--range')
+    expect(html).toContain('class="ev-item__date ev-item__date--range"')
+    expect(html).not.toContain('ev-item__date--wide')
     expect(html).not.toContain('ev-item__date--stacked')
     expect(metaAfter(html)).toContain('12 dic. – mar, 15 dic.')
   })
