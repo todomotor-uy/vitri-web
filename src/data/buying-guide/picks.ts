@@ -10,7 +10,7 @@
 
 import type { CuratedNode } from '@/lib/buying-guide/types'
 
-export const PICKS_UPDATED_AT = '2026-12-07'
+export const PICKS_UPDATED_AT = '2026-12-14'
 
 export const CURATED_PICKS: CuratedNode[] = [
   // ───────────────────────────── FAMILIA ─────────────────────────────
@@ -141,7 +141,7 @@ export const CURATED_PICKS: CuratedNode[] = [
     use: 'trabajo', band: '30-45k',
     picks: [
       { slug: 'uy-nissan-frontier-2025-se-4x4-2-3-tdi-m-t', why: ['Diésel 2.3 biturbo de 190 hp y 450 Nm', 'Tracción 4x4 y 6 airbags', 'Climatizador, cámara y control crucero'] },
-      { slug: 'uy-toyota-hilux-2025-2-7-vvt-i-sr-4x2', why: ['Top 10 en ventas de utilitarios 2026 (ACAU): reventa y repuestos', '7 airbags y asistente de carril', '2.7 nafta de 164 hp'], note: 'Entrada a Hilux; las diésel arrancan en 52.490.' },
+      { slug: 'uy-toyota-hilux-2027-27-sr-4x2-mt', why: ['Nueva generación Hilux: 7 airbags, punto ciego y tráfico cruzado', 'Climatizador bizona, acceso sin llave y CarPlay inalámbrico', '2.7 nafta de 167 hp', 'Top 10 en ventas de utilitarios 2026 (ACAU): reventa y repuestos'], note: 'Entrada a la Hilux 2027 (AN230); las diésel arrancan en 54.990.' },
       { slug: 'uy-chery-himla-2025-23-4x4-mt', why: ['Diésel 2.3 de 360 Nm con 4x4 por 35.990', '7 airbags y caja de 1.500 L', 'Cámara 360 y climatizador'] },
       { slug: 'uy-riddara-rd6-eco-4wd-2025-rd6-eco-4wd', why: ['Eléctrico: 375 hp y 485 Nm con tracción 4x4', '390 km de autonomía y frenado autónomo de emergencia', 'Caja de carga de 1.200 L, cámara y acceso sin llave', 'Entre los 10 utilitarios más vendidos 2026 en Uruguay (ACAU)'] },
       { slug: 'uy-mitsubishi-l200-2025-glx-24-mpi-mt-2wd', why: ['7 airbags, AEB y detector de punto ciego', 'Caja de 1.500 L y 2.4 de 155 hp', 'Robustez L200 con red Mitsubishi'] },
@@ -150,7 +150,7 @@ export const CURATED_PICKS: CuratedNode[] = [
   {
     use: 'trabajo', band: '45-70k',
     picks: [
-      { slug: 'uy-toyota-hilux-2025-28-srv-4x4-mt', why: ['Diésel 2.8 de 201 hp y 500 Nm', 'Tracción 4x4 y 6 airbags', 'Reventa imbatible en el mercado uruguayo'] },
+      { slug: 'uy-toyota-hilux-2027-28-sr-4x4-at', why: ['Nueva generación: diésel 2.8 de 204 hp y 500 Nm con caja automática', 'Tracción 4x4, 7 airbags, punto ciego y tráfico cruzado', 'Climatizador bizona y acceso sin llave', 'Top 10 en ventas de utilitarios 2026 (ACAU): reventa y repuestos'] },
       { slug: 'uy-volkswagen-amarok-2025-highline-2-0-tdi-4x4-a-t', why: ['Diésel 2.0 de 180 hp y 405 Nm con caja automática', 'Tracción 4x4 y 6 airbags por 45.490', 'Climatizador y control crucero adaptativo'] },
       { slug: 'uy-chevrolet-s10-2025-wt-28-ctdi-4x4-at8', why: ['Diésel 2.8 de 204 hp y 510 Nm de torque', 'Tracción 4x4 con caja automática de 8 marchas', '6 airbags y caja de 1.050 L'] },
       { slug: 'uy-multimotors-ranger-xls-sit-2025-2-0-4x4-m-t', why: ['Nueva Ranger: 2.0 diésel de 170 hp y 405 Nm', 'Tracción 4x4 y 6 airbags', 'Caja de 1.700 L y red Ford'] },
@@ -160,7 +160,7 @@ export const CURATED_PICKS: CuratedNode[] = [
   {
     use: 'trabajo', band: 'mas-70k',
     picks: [
-      { slug: 'uy-toyota-hilux-2025-28-srx-4x4-at-tss', why: ['Tope de gama: 2.8 diésel de 201 hp y 500 Nm', '7 airbags y Toyota Safety Sense completo', 'Head-up display, cuero y audio premium'] },
+      { slug: 'uy-toyota-hilux-2027-28-srv-plus-4x4-at', why: ['Nueva generación: 2.8 diésel de 204 hp y 500 Nm, 4x4 automática', '7 airbags, AEB, carril, crucero adaptativo y punto ciego', 'Cámara 360, tapizado en cuero y climatizador bizona'] },
       { slug: 'uy-multimotors-ranger-xls-v6-2025-3-0-4wd-at10', why: ['V6 3.0 diésel de 250 hp y 567 Nm', 'Caja automática de 10 marchas y 4x4', '6 airbags y caja de 1.700 L'] },
       { slug: 'uy-volkswagen-amarok-2025-30-v6-tdi-highline-4x4-at', why: ['V6 3.0 TDI de 258 hp y 580 Nm', 'AEB, crucero adaptativo, cámara 360 y head-up', 'Tracción 4x4 y 6 airbags'] },
       { slug: 'uy-ram-1500-2026-black-express-36-v6-etorque-a-t-4x4', why: ['Full-size de 5,92 m: 3.6 V6 eTorque de 305 hp', '556 Nm con tracción 4x4', '6 airbags, AEB, carril y crucero adaptativo'] },
