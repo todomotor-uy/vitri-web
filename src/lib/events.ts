@@ -16,6 +16,11 @@ interface FetchEventsParams {
   /** Events linked to this blog post. */
   post?: string
   limit?: number
+  /**
+   * Ask the API for events in progress or upcoming by the Montevideo calendar
+   * day (`current=1`). Only applies without from/to.
+   */
+  current?: boolean
 }
 
 export async function fetchEvents(params: FetchEventsParams = {}): Promise<SiteEvent[]> {
@@ -26,6 +31,7 @@ export async function fetchEvents(params: FetchEventsParams = {}): Promise<SiteE
   }
   if (params.tags && params.tags.length > 0) search.set('tags', params.tags.join(','))
   if (params.post) search.set('post', params.post)
+  if (params.current && !(params.from && params.to)) search.set('current', '1')
   if (params.limit) search.set('limit', String(params.limit))
 
   const res = await fetch(`${API_URL}/api/events${search.toString() ? `?${search}` : ''}`, {
@@ -144,6 +150,61 @@ export function eventWhen(e: SiteEvent): string {
   return sameDay
     ? `${startDay}, ${startTime} – ${endTime}`
     : `${startDay} ${startTime} – ${dayFmt.format(new Date(`${endDayKey}T00:00:00Z`))} ${endTime}`
+}
+
+const rangeMonthFmt = new Intl.DateTimeFormat('es-UY', { month: 'short', timeZone: 'UTC' })
+
+export interface EventRange {
+  /** Compact text: "12–15 dic", "28 dic – 2 ene", "28 dic 2026 – 2 ene 2027". */
+  text: string
+  /** The date badge, two lines: "12–15" over "dic", or "28 dic" over "2 ene". */
+  top: string
+  bottom: string
+  /** First and last day span two months, so the badge needs the stacked layout. */
+  stacked: boolean
+}
+
+/**
+ * The range of a multi-day event in Montevideo (all-day: the UTC date), or
+ * null when it is a single day, so callers render it exactly as before. A
+ * scheduled event runs from its first session's day to its last session's.
+ */
+export function formatEventRange(e: SiteEvent): EventRange | null {
+  let start: string
+  let end: string
+  if (hasSchedule(e)) {
+    const days = e.sessions!.map((s) => dayKey(s.startsAt, false)).sort()
+    start = days[0]
+    end = days[days.length - 1]
+  } else {
+    start = dayKey(e.startsAt, e.allDay)
+    end = e.endsAt ? dayKey(e.endsAt, e.allDay) : start
+  }
+  if (end <= start) return null
+  const mon = (day: string) => rangeMonthFmt.format(new Date(`${day}T00:00:00Z`)).replace('.', '').toLowerCase()
+  const num = (day: string) => Number(day.slice(8, 10))
+  if (monthOf(start) === monthOf(end)) {
+    const top = `${num(start)}–${num(end)}`
+    return { text: `${top} ${mon(start)}`, top, bottom: mon(start), stacked: false }
+  }
+  const a = `${num(start)} ${mon(start)}`
+  const b = `${num(end)} ${mon(end)}`
+  const text =
+    start.slice(0, 4) === end.slice(0, 4) ? `${a} – ${b}` : `${a} ${start.slice(0, 4)} – ${b} ${end.slice(0, 4)}`
+  return { text, top: a, bottom: b, stacked: true }
+}
+
+/**
+ * Events in progress or upcoming on `today` (YYYY-MM-DD, Montevideo): the
+ * last day (end, or start without one; all-day uses the UTC date) is today or
+ * later. Soonest start first, at most `limit`. The same rule as the API's
+ * `current=1`, applied here so it holds against an API that ignores it.
+ */
+export function currentAndUpcoming(events: SiteEvent[], today: string, limit = 3): SiteEvent[] {
+  return events
+    .filter((e) => dayKey(e.endsAt ?? e.startsAt, e.allDay) >= today)
+    .sort((a, b) => new Date(a.startsAt).getTime() - new Date(b.startsAt).getTime())
+    .slice(0, limit)
 }
 
 /** A Google Calendar "add event" link for the event. */

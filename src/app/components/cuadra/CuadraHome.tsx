@@ -7,7 +7,7 @@ import {
 import { fetchClassifieds } from '@/lib/classifieds-api'
 import { fetchDealerships } from '@/lib/dealerships-api'
 import { getLatestBlogPosts } from '@/lib/blog'
-import { fetchEvents } from '@/lib/events'
+import { currentAndUpcoming, fetchEvents, todayKey } from '@/lib/events'
 import { formatDate } from '@/lib/format'
 import { placeLabel } from '@/lib/location'
 import { BIZ, SITE_CONFIG } from '@/lib/tenant'
@@ -38,8 +38,9 @@ const CATEGORY_ICONS: Record<string, LucideIcon> = {
 
 /**
  * Cuadra's home: the work first. Photographers, painters and artisans come to
- * show what they make, so the newest pieces sit right under the hero, then the
- * people behind them, the fairs and shows, and the news.
+ * show what they make, so the news comes right after the categories, then the
+ * newest pieces, the people behind them, and the fairs and shows (events in
+ * progress or upcoming, with their date range).
  *
  * Every section has an empty state that invites the first artist to publish,
  * because a new site starts with nothing in it. A failed fetch degrades to
@@ -55,7 +56,11 @@ export default async function CuadraHome() {
     on('storefronts')
       ? fetchDealerships({ limit: 6, revalidate: 300 }).then((r) => r.data).catch((): Dealership[] => [])
       : Promise.resolve([] as Dealership[]),
-    on('events') ? fetchEvents({ limit: 3 }).catch((): SiteEvent[] => []) : Promise.resolve([] as SiteEvent[]),
+    on('events')
+      ? fetchEvents({ limit: 12, current: true })
+          .then((evs) => currentAndUpcoming(evs, todayKey(), 3))
+          .catch((): SiteEvent[] => [])
+      : Promise.resolve([] as SiteEvent[]),
     on('news') ? getLatestBlogPosts(3).catch((): BlogPost[] => []) : Promise.resolve([] as BlogPost[]),
   ])
 
@@ -113,6 +118,36 @@ export default async function CuadraHome() {
                 </Link>
               )
             })}
+          </div>
+        </section>
+      )}
+
+      {on('news') && posts.length > 0 && (
+        <section className="h-sect">
+          <div className="h-sect__head">
+            <div>
+              <h2>{SITE_CONFIG.copy.blog.title}</h2>
+              <p>Entrevistas, guías y lo que pasa en el mundo del arte y el oficio</p>
+            </div>
+            <Link href="/blog" className="h-link">
+              Ver todas <ArrowRight size={16} aria-hidden="true" />
+            </Link>
+          </div>
+          <div className="h-posts">
+            {posts.map((post) => (
+              <Link href={`/blog/${post.slug}`} key={post.id} className="h-post">
+                <div className="h-post__top">
+                  {post.coverImage
+                    ? <Image src={post.coverImage} alt="" fill sizes="(max-width: 1000px) 100vw, 33vw" style={{ objectFit: 'cover' }} />
+                    : <Newspaper size={30} aria-hidden="true" />}
+                </div>
+                <div className="h-post__b">
+                  <span className="h-post__tag">{post.tags?.[0] || SITE_CONFIG.copy.blog.title}</span>
+                  <h3 className="h-post__t">{post.title}</h3>
+                  <span className="h-post__d">{formatDate(post.publishedAt)}</span>
+                </div>
+              </Link>
+            ))}
           </div>
         </section>
       )}
@@ -224,7 +259,7 @@ export default async function CuadraHome() {
           {upcoming.length > 0 ? (
             <div className="ev-list">
               {upcoming.map((e) => (
-                <EventListItem key={e.id} event={e} />
+                <EventListItem key={e.id} event={e} range />
               ))}
             </div>
           ) : (
@@ -233,36 +268,6 @@ export default async function CuadraHome() {
               Pronto vas a encontrar acá ferias, muestras y talleres abiertos.
             </div>
           )}
-        </section>
-      )}
-
-      {on('news') && posts.length > 0 && (
-        <section className="h-sect">
-          <div className="h-sect__head">
-            <div>
-              <h2>{SITE_CONFIG.copy.blog.title}</h2>
-              <p>Entrevistas, guías y lo que pasa en el mundo del arte y el oficio</p>
-            </div>
-            <Link href="/blog" className="h-link">
-              Ver todas <ArrowRight size={16} aria-hidden="true" />
-            </Link>
-          </div>
-          <div className="h-posts">
-            {posts.map((post) => (
-              <Link href={`/blog/${post.slug}`} key={post.id} className="h-post">
-                <div className="h-post__top">
-                  {post.coverImage
-                    ? <Image src={post.coverImage} alt="" fill sizes="(max-width: 1000px) 100vw, 33vw" style={{ objectFit: 'cover' }} />
-                    : <Newspaper size={30} aria-hidden="true" />}
-                </div>
-                <div className="h-post__b">
-                  <span className="h-post__tag">{post.tags?.[0] || SITE_CONFIG.copy.blog.title}</span>
-                  <h3 className="h-post__t">{post.title}</h3>
-                  <span className="h-post__d">{formatDate(post.publishedAt)}</span>
-                </div>
-              </Link>
-            ))}
-          </div>
         </section>
       )}
     </div>
