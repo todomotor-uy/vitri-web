@@ -90,6 +90,8 @@ describe('selectHomeEvents', () => {
   it('sorts by start and never exceeds the limit', () => {
     const list = [...soons(5), ...lives(5)].reverse()
     expect(ids(list, { limit: 5 })).toEqual(['p1', 'p2', 'u1', 'u2', 'u3'])
+    // Backfilled in-progress events still sort ahead of the upcoming one.
+    expect(ids([...lives(4), soon(1)], { limit: 5 })).toEqual(['p1', 'p2', 'p3', 'p4', 'u1'])
     expect(ids(list, { limit: 1 })).toEqual(['p1'])
     expect(ids(list, { limit: 4, maxInProgress: 0 })).toEqual(['u1', 'u2', 'u3', 'u4'])
   })
