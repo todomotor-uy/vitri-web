@@ -195,16 +195,28 @@ export function formatEventRange(e: SiteEvent): EventRange | null {
 }
 
 /**
- * Events in progress or upcoming on `today` (YYYY-MM-DD, Montevideo): the
- * last day (end, or start without one; all-day uses the UTC date) is today or
- * later. Soonest start first, at most `limit`. The same rule as the API's
- * `current=1`, applied here so it holds against an API that ignores it.
+ * The events a home shows on `today` (YYYY-MM-DD, Montevideo), at most `limit`.
+ * In progress: start day <= today <= last day (end, or start without one;
+ * all-day uses the UTC date). Upcoming: starts after today. Ended events are
+ * dropped. At most `maxInProgress` in progress (earliest start, then ending
+ * soonest), then upcoming; slots upcoming cannot fill go back to in progress.
+ * The result is sorted by start.
  */
-export function currentAndUpcoming(events: SiteEvent[], today: string, limit = 3): SiteEvent[] {
-  return events
-    .filter((e) => dayKey(e.endsAt ?? e.startsAt, e.allDay) >= today)
-    .sort((a, b) => new Date(a.startsAt).getTime() - new Date(b.startsAt).getTime())
-    .slice(0, limit)
+export function selectHomeEvents(
+  events: SiteEvent[],
+  today: string,
+  { limit = 3, maxInProgress = 2 }: { limit?: number; maxInProgress?: number } = {}
+): SiteEvent[] {
+  const time = (iso: string) => new Date(iso).getTime()
+  const byStart = (a: SiteEvent, b: SiteEvent) =>
+    time(a.startsAt) - time(b.startsAt) || time(a.endsAt ?? a.startsAt) - time(b.endsAt ?? b.startsAt)
+  const current = events.filter((e) => dayKey(e.endsAt ?? e.startsAt, e.allDay) >= today).sort(byStart)
+  const inProgress = current.filter((e) => dayKey(e.startsAt, e.allDay) <= today)
+  const upcoming = current.filter((e) => dayKey(e.startsAt, e.allDay) > today)
+  const first = inProgress.slice(0, Math.min(maxInProgress, limit))
+  const next = upcoming.slice(0, limit - first.length)
+  const backfill = inProgress.slice(first.length, limit - next.length)
+  return [...first, ...next, ...backfill].sort(byStart)
 }
 
 /** A Google Calendar "add event" link for the event. */

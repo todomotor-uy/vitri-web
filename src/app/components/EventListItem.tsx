@@ -8,7 +8,8 @@ const monthShort = new Intl.DateTimeFormat('es-UY', { month: 'short', timeZone: 
 /**
  * One event as a row: a date badge, what, when, where. With `range`, an event
  * that spans several days shows its range in the badge (the meta line already
- * carries the full dates); anything else renders as ever.
+ * carries the full dates), and a single-day badge is widened to match, so the
+ * titles of a mixed list line up.
  */
 export default function EventListItem({ event, range = false }: { event: SiteEvent; range?: boolean }) {
   const multi = range ? formatEventRange(event) : null
@@ -22,7 +23,7 @@ export default function EventListItem({ event, range = false }: { event: SiteEve
           <span className="ev-item__mon">{multi.bottom}</span>
         </div>
       ) : (
-        <div className="ev-item__date" aria-hidden="true">
+        <div className={range ? 'ev-item__date ev-item__date--wide' : 'ev-item__date'} aria-hidden="true">
           <span className="ev-item__day">{date.getUTCDate()}</span>
           <span className="ev-item__mon">{monthShort.format(date).replace('.', '')}</span>
         </div>

@@ -177,6 +177,8 @@
 .ev-item__mon { font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--accent); margin-top: 2px; }
 /* Cuadra's multi-day badge: wider, smaller numerals. */
 .ev-item__date--range { width: 72px; }
+/* Single-day badge in a list that also has ranges: same width. */
+.ev-item__date--wide { width: 72px; }
 .ev-item__date--range .ev-item__day { font-size: 17px; white-space: nowrap; }
 .ev-item__date--stacked .ev-item__day, .ev-item__date--stacked .ev-item__mon { font-size: 13px; font-family: var(--font-display); font-weight: 700; color: var(--accent-ink); text-transform: none; letter-spacing: 0; line-height: 1.15; margin: 0; white-space: nowrap; }
 .ev-item__body { min-width: 0; }

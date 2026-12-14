@@ -28,6 +28,7 @@ vi.mock('@/app/components/PublishLink', () => ({ default: () => null }))
 afterEach(() => {
   cleanup()
   vi.unstubAllEnvs()
+  vi.useRealTimers()
 })
 
 describe('CuadraHome', () => {
@@ -44,12 +45,34 @@ describe('CuadraHome', () => {
     ])
     const { default: CuadraHome } = await import('./CuadraHome')
     const html = renderToStaticMarkup(await CuadraHome())
-    expect(mocks.fetchEvents).toHaveBeenCalledWith({ limit: 12, current: true })
+    expect(mocks.fetchEvents).toHaveBeenCalledWith({ limit: 40, current: true })
     expect(html.indexOf('Una nota')).toBeGreaterThan(0)
     expect(html.indexOf('Una nota')).toBeLessThan(html.indexOf('Recién publicadas'))
     expect(html.indexOf('cu-cats')).toBeLessThan(html.indexOf('Una nota'))
     expect(html).toContain('Nueva')
     expect(html).not.toContain('Vieja')
     expect(html).toContain('ev-item__date--range')
+  })
+
+  it('shows at most two events in progress, then the next upcoming one', async () => {
+    vi.stubEnv('NEXT_PUBLIC_TENANT', 'cuadra-uy')
+    vi.useFakeTimers({ toFake: ['Date'] })
+    vi.setSystemTime(new Date('2026-12-15T15:00:00Z'))
+    vi.resetModules()
+    const event = (title: string, startDay: string, endDay: string) => ({
+      id: title, slug: title, title, startsAt: `${startDay}T00:00:00Z`, endsAt: `${endDay}T00:00:00Z`,
+      allDay: true, tags: [], status: 'published',
+    })
+    mocks.fetchEvents.mockResolvedValue([
+      event('Curso uno', '2026-12-01', '2026-12-20'),
+      event('Curso dos', '2026-12-05', '2026-12-20'),
+      event('Curso tres', '2026-12-10', '2026-12-20'),
+      event('Proxima uno', '2026-12-18', '2026-12-18'),
+      event('Proxima dos', '2026-12-22', '2026-12-23'),
+    ])
+    const { default: CuadraHome } = await import('./CuadraHome')
+    const html = renderToStaticMarkup(await CuadraHome())
+    const titles = [...html.matchAll(/ev-item__title">([^<]*)</g)].map((m) => m[1])
+    expect(titles).toEqual(['Curso uno', 'Curso dos', 'Proxima uno'])
   })
 })

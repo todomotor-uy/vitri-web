@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import type { SiteEvent } from '@/types/event'
-import { currentAndUpcoming, formatEventRange } from './events'
+import { formatEventRange, selectHomeEvents } from './events'
 
 const ev = (o: Partial<SiteEvent>): SiteEvent => ({
   id: 'e', slug: 'e', title: 'E', startsAt: '2026-12-12T00:00:00Z', allDay: true, tags: [], status: 'published', ...o,
@@ -40,25 +40,57 @@ describe('formatEventRange', () => {
   })
 })
 
-describe('currentAndUpcoming', () => {
+describe('selectHomeEvents', () => {
   const today = '2026-12-15'
+  const at = (day: string) => `${day}T00:00:00Z`
+  // In progress since 1 Dec + n, ending after today.
+  const live = (n: number) => ev({ id: `p${n}`, startsAt: at(`2026-12-0${n}`), endsAt: at('2026-12-20') })
+  const soon = (n: number) => ev({ id: `u${n}`, startsAt: at(`2026-12-2${n}`) })
+  const lives = (count: number) => Array.from({ length: count }, (_, i) => live(i + 1))
+  const soons = (count: number) => Array.from({ length: count }, (_, i) => soon(i + 1))
+  const ids = (list: SiteEvent[], opts?: Parameters<typeof selectHomeEvents>[2]) =>
+    selectHomeEvents(list, today, opts).map((e) => e.id)
+
+  it.each([
+    [0, 5, ['u1', 'u2', 'u3']],
+    [1, 5, ['p1', 'u1', 'u2']],
+    [2, 5, ['p1', 'p2', 'u1']],
+    [3, 5, ['p1', 'p2', 'u1']],
+    [3, 0, ['p1', 'p2', 'p3']],
+    [5, 0, ['p1', 'p2', 'p3']],
+    [5, 1, ['p1', 'p2', 'u1']],
+    [1, 1, ['p1', 'u1']],
+    [1, 0, ['p1']],
+  ])('%i in progress and %i upcoming', (p, u, expected) => {
+    expect(ids([...soons(u), ...lives(p)].reverse())).toEqual(expected)
+  })
+  it('returns nothing for empty input', () => {
+    expect(ids([])).toEqual([])
+  })
+  it('counts an event starting today as in progress', () => {
+    const starting = ev({ id: 's', startsAt: at(today) })
+    expect(ids([...lives(2), starting, soon(1)])).toEqual(['p1', 'p2', 'u1'])
+    expect(ids([starting, ...soons(3)])).toEqual(['s', 'u1', 'u2'])
+  })
+  it('breaks a tie on start by ending soonest', () => {
+    const long = ev({ id: 'long', startsAt: at('2026-12-10'), endsAt: at('2026-12-30') })
+    const short = ev({ id: 'short', startsAt: at('2026-12-10'), endsAt: at('2026-12-16') })
+    expect(ids([long, short, soon(1)], { maxInProgress: 1, limit: 2 })).toEqual(['short', 'u1'])
+  })
   it('keeps all-day events ending today, drops ones that ended yesterday', () => {
-    const keep = ev({ id: 'k', startsAt: '2026-12-13T00:00:00Z', endsAt: '2026-12-15T00:00:00Z' })
-    const drop = ev({ id: 'd', startsAt: '2026-12-13T00:00:00Z', endsAt: '2026-12-14T00:00:00Z' })
-    expect(currentAndUpcoming([drop, keep], today).map((e) => e.id)).toEqual(['k'])
+    const keep = ev({ id: 'k', startsAt: at('2026-12-13'), endsAt: at('2026-12-15') })
+    const drop = ev({ id: 'd', startsAt: at('2026-12-13'), endsAt: at('2026-12-14') })
+    expect(ids([drop, keep])).toEqual(['k'])
   })
   it('hides a timed event that ended yesterday at 23:30 Montevideo', () => {
     const ended = ev({ id: 'x', allDay: false, startsAt: '2026-12-14T20:00:00-03:00', endsAt: '2026-12-14T23:30:00-03:00' })
     const early = ev({ id: 'y', allDay: false, startsAt: '2026-12-15T00:30:00-03:00', endsAt: null })
-    expect(currentAndUpcoming([ended, early], today).map((e) => e.id)).toEqual(['y'])
+    expect(ids([ended, early])).toEqual(['y'])
   })
-  it('sorts by start ascending and takes the limit', () => {
-    const list = [
-      ev({ id: 'c', startsAt: '2027-01-03T00:00:00Z' }),
-      ev({ id: 'a', startsAt: '2026-12-15T00:00:00Z' }),
-      ev({ id: 'b', startsAt: '2026-12-20T00:00:00Z' }),
-      ev({ id: 'd', startsAt: '2027-02-01T00:00:00Z' }),
-    ]
-    expect(currentAndUpcoming(list, today, 3).map((e) => e.id)).toEqual(['a', 'b', 'c'])
+  it('sorts by start and never exceeds the limit', () => {
+    const list = [...soons(5), ...lives(5)].reverse()
+    expect(ids(list, { limit: 5 })).toEqual(['p1', 'p2', 'u1', 'u2', 'u3'])
+    expect(ids(list, { limit: 1 })).toEqual(['p1'])
+    expect(ids(list, { limit: 4, maxInProgress: 0 })).toEqual(['u1', 'u2', 'u3', 'u4'])
   })
 })
