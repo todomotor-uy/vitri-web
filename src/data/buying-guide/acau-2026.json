@@ -1,13 +1,13 @@
 {
  "source": "ACAU — Compilado 2026 (operaciones realizadas por empresas representantes de marca)",
- "url": "https://www.acau.com.uy/panel/estadisticas/18_29_43ar1.xlsx",
+ "url": "https://www.acau.com.uy/panel/estadisticas/17_35_37ar1.xlsx",
  "year": 2026,
- "monthsCovered": 10,
- "updatedAt": "2026-11-23",
+ "monthsCovered": 11,
+ "updatedAt": "2026-12-14",
  "segments": {
-  "cars": 21295,
-  "suvs": 25889,
-  "pickups": 14942
+  "cars": 23517,
+  "suvs": 28968,
+  "pickups": 16591
  },
  "models": [
   {
@@ -16,19 +16,9 @@
    "brandKey": "byd",
    "model": "Seagull",
    "modelKey": "seagull",
-   "units": 2504,
+   "units": 2692,
    "rank": 1,
    "versions": 3
-  },
-  {
-   "seg": "cars",
-   "brand": "Hyundai",
-   "brandKey": "hyundai",
-   "model": "HB 20 Hatch",
-   "modelKey": "hb 20 hatch",
-   "units": 1634,
-   "rank": 2,
-   "versions": 5
   },
   {
    "seg": "cars",
@@ -36,9 +26,19 @@
    "brandKey": "geely",
    "model": "EX 2 Max",
    "modelKey": "ex 2 max",
-   "units": 1490,
-   "rank": 3,
+   "units": 1743,
+   "rank": 2,
    "versions": 1
+  },
+  {
+   "seg": "cars",
+   "brand": "Hyundai",
+   "brandKey": "hyundai",
+   "model": "HB 20 Hatch",
+   "modelKey": "hb 20 hatch",
+   "units": 1737,
+   "rank": 3,
+   "versions": 5
   },
   {
    "seg": "cars",
@@ -46,19 +46,9 @@
    "brandKey": "renault",
    "model": "Kwid",
    "modelKey": "kwid",
-   "units": 1379,
+   "units": 1508,
    "rank": 4,
    "versions": 7
-  },
-  {
-   "seg": "cars",
-   "brand": "Dongfeng",
-   "brandKey": "dongfeng",
-   "model": "Nammi 330",
-   "modelKey": "nammi 330",
-   "units": 1322,
-   "rank": 5,
-   "versions": 1
   },
   {
    "seg": "cars",
@@ -66,28 +56,18 @@
    "brandKey": "suzuki",
    "model": "Dzire",
    "modelKey": "dzire",
-   "units": 1248,
-   "rank": 6,
+   "units": 1448,
+   "rank": 5,
    "versions": 2
   },
   {
    "seg": "cars",
-   "brand": "Chevrolet",
-   "brandKey": "chevrolet",
-   "model": "Onix HB",
-   "modelKey": "onix hb",
-   "units": 1032,
-   "rank": 7,
-   "versions": 5
-  },
-  {
-   "seg": "cars",
-   "brand": "JMC",
-   "brandKey": "jmc",
-   "model": "Jmev",
-   "modelKey": "jmev",
-   "units": 950,
-   "rank": 8,
+   "brand": "Dongfeng",
+   "brandKey": "dongfeng",
+   "model": "Nammi 330",
+   "modelKey": "nammi 330",
+   "units": 1370,
+   "rank": 6,
    "versions": 1
   },
   {
@@ -96,9 +76,29 @@
    "brandKey": "byd",
    "model": "E 2",
    "modelKey": "e 2",
-   "units": 931,
-   "rank": 9,
+   "units": 1186,
+   "rank": 7,
    "versions": 3
+  },
+  {
+   "seg": "cars",
+   "brand": "Chevrolet",
+   "brandKey": "chevrolet",
+   "model": "Onix HB",
+   "modelKey": "onix hb",
+   "units": 1129,
+   "rank": 8,
+   "versions": 5
+  },
+  {
+   "seg": "cars",
+   "brand": "JMC",
+   "brandKey": "jmc",
+   "model": "Jmev",
+   "modelKey": "jmev",
+   "units": 1083,
+   "rank": 9,
+   "versions": 1
   },
   {
    "seg": "cars",
@@ -106,7 +106,7 @@
    "brandKey": "gacmotor",
    "model": "Aion UT Max",
    "modelKey": "aion ut max",
-   "units": 886,
+   "units": 992,
    "rank": 10,
    "versions": 1
   },
@@ -116,7 +116,7 @@
    "brandKey": "geely",
    "model": "EX 2 Pro",
    "modelKey": "ex 2 pro",
-   "units": 674,
+   "units": 808,
    "rank": 11,
    "versions": 1
   },
@@ -126,7 +126,7 @@
    "brandKey": "suzuki",
    "model": "Swift",
    "modelKey": "swift",
-   "units": 586,
+   "units": 628,
    "rank": 12,
    "versions": 4
   },
@@ -136,7 +136,7 @@
    "brandKey": "volkswagen",
    "model": "Polo Track",
    "modelKey": "polo track",
-   "units": 579,
+   "units": 618,
    "rank": 13,
    "versions": 2
   },
@@ -146,7 +146,7 @@
    "brandKey": "fiat",
    "model": "Mobi",
    "modelKey": "mobi",
-   "units": 555,
+   "units": 576,
    "rank": 14,
    "versions": 2
   },
@@ -156,7 +156,7 @@
    "brandKey": "dongfeng",
    "model": "Nammi 430",
    "modelKey": "nammi 430",
-   "units": 533,
+   "units": 557,
    "rank": 15,
    "versions": 1
   },
@@ -166,9 +166,9 @@
    "brandKey": "suzuki",
    "model": "Celerio",
    "modelKey": "celerio",
-   "units": 460,
+   "units": 505,
    "rank": 16,
-   "versions": 2
+   "versions": 4
   },
   {
    "seg": "cars",
@@ -176,8 +176,18 @@
    "brandKey": "jac",
    "model": "ES 3 Ytterby",
    "modelKey": "es 3 ytterby",
-   "units": 381,
+   "units": 427,
    "rank": 17,
+   "versions": 1
+  },
+  {
+   "seg": "cars",
+   "brand": "GAC",
+   "brandKey": "gacmotor",
+   "model": "Aion UT",
+   "modelKey": "aion ut",
+   "units": 339,
+   "rank": 18,
    "versions": 1
   },
   {
@@ -186,19 +196,9 @@
    "brandKey": "chevrolet",
    "model": "Onix Plus",
    "modelKey": "onix plus",
-   "units": 302,
-   "rank": 18,
-   "versions": 3
-  },
-  {
-   "seg": "cars",
-   "brand": "GAC",
-   "brandKey": "gacmotor",
-   "model": "Aion UT",
-   "modelKey": "aion ut",
-   "units": 291,
+   "units": 324,
    "rank": 19,
-   "versions": 1
+   "versions": 3
   },
   {
    "seg": "cars",
@@ -206,7 +206,7 @@
    "brandKey": "hyundai",
    "model": "HB 20 Sedan",
    "modelKey": "hb 20 sedan",
-   "units": 248,
+   "units": 268,
    "rank": 20,
    "versions": 5
   },
@@ -216,29 +216,9 @@
    "brandKey": "gwm",
    "model": "Ora 03",
    "modelKey": "ora 03",
-   "units": 248,
+   "units": 254,
    "rank": 21,
    "versions": 3
-  },
-  {
-   "seg": "cars",
-   "brand": "Renault",
-   "brandKey": "renault",
-   "model": "Kwid Bitono",
-   "modelKey": "kwid bitono",
-   "units": 242,
-   "rank": 22,
-   "versions": 1
-  },
-  {
-   "seg": "cars",
-   "brand": "JMC",
-   "brandKey": "jmc",
-   "model": "Jmev 2",
-   "modelKey": "jmev 2",
-   "units": 232,
-   "rank": 23,
-   "versions": 1
   },
   {
    "seg": "cars",
@@ -246,9 +226,29 @@
    "brandKey": "peugeot",
    "model": "208",
    "modelKey": "208",
-   "units": 216,
-   "rank": 24,
+   "units": 249,
+   "rank": 22,
    "versions": 2
+  },
+  {
+   "seg": "cars",
+   "brand": "JMC",
+   "brandKey": "jmc",
+   "model": "Jmev 2",
+   "modelKey": "jmev 2",
+   "units": 247,
+   "rank": 23,
+   "versions": 1
+  },
+  {
+   "seg": "cars",
+   "brand": "Renault",
+   "brandKey": "renault",
+   "model": "Kwid Bitono",
+   "modelKey": "kwid bitono",
+   "units": 244,
+   "rank": 24,
+   "versions": 1
   },
   {
    "seg": "cars",
@@ -256,7 +256,7 @@
    "brandKey": "nissan",
    "model": "Versa",
    "modelKey": "versa",
-   "units": 208,
+   "units": 211,
    "rank": 25,
    "versions": 9
   },
@@ -276,7 +276,7 @@
    "brandKey": "fiat",
    "model": "Argo",
    "modelKey": "argo",
-   "units": 196,
+   "units": 200,
    "rank": 27,
    "versions": 4
   },
@@ -284,21 +284,21 @@
    "seg": "cars",
    "brand": "MG",
    "brandKey": "mg",
-   "model": "MG 3",
-   "modelKey": "mg 3",
-   "units": 165,
+   "model": "MG 4",
+   "modelKey": "mg 4",
+   "units": 190,
    "rank": 28,
-   "versions": 1
+   "versions": 6
   },
   {
    "seg": "cars",
    "brand": "MG",
    "brandKey": "mg",
-   "model": "MG 4",
-   "modelKey": "mg 4",
-   "units": 162,
+   "model": "MG 3",
+   "modelKey": "mg 3",
+   "units": 169,
    "rank": 29,
-   "versions": 6
+   "versions": 1
   },
   {
    "seg": "cars",
@@ -306,7 +306,7 @@
    "brandKey": "changan",
    "model": "Lumin",
    "modelKey": "lumin",
-   "units": 138,
+   "units": 148,
    "rank": 30,
    "versions": 1
   },
@@ -316,7 +316,7 @@
    "brandKey": "citroen",
    "model": "C 3",
    "modelKey": "c 3",
-   "units": 131,
+   "units": 141,
    "rank": 31,
    "versions": 4
   },
@@ -326,8 +326,28 @@
    "brandKey": "volkswagen",
    "model": "Polo",
    "modelKey": "polo",
-   "units": 97,
+   "units": 117,
    "rank": 32,
+   "versions": 2
+  },
+  {
+   "seg": "cars",
+   "brand": "Suzuki",
+   "brandKey": "suzuki",
+   "model": "Alto 1 0",
+   "modelKey": "alto 1 0",
+   "units": 85,
+   "rank": 33,
+   "versions": 1
+  },
+  {
+   "seg": "cars",
+   "brand": "Toyota",
+   "brandKey": "toyota",
+   "model": "Yaris HB",
+   "modelKey": "yaris hb",
+   "units": 74,
+   "rank": 34,
    "versions": 2
   },
   {
@@ -336,8 +356,8 @@
    "brandKey": "nissan",
    "model": "Sentra",
    "modelKey": "sentra",
-   "units": 67,
-   "rank": 33,
+   "units": 68,
+   "rank": 35,
    "versions": 5
   },
   {
@@ -347,18 +367,8 @@
    "model": "D 1",
    "modelKey": "d 1",
    "units": 65,
-   "rank": 34,
+   "rank": 36,
    "versions": 1
-  },
-  {
-   "seg": "cars",
-   "brand": "Toyota",
-   "brandKey": "toyota",
-   "model": "Yaris HB",
-   "modelKey": "yaris hb",
-   "units": 65,
-   "rank": 35,
-   "versions": 2
   },
   {
    "seg": "cars",
@@ -367,16 +377,6 @@
    "model": "Aion ES",
    "modelKey": "aion es",
    "units": 65,
-   "rank": 36,
-   "versions": 1
-  },
-  {
-   "seg": "cars",
-   "brand": "Suzuki",
-   "brandKey": "suzuki",
-   "model": "Alto 1 0",
-   "modelKey": "alto 1 0",
-   "units": 57,
    "rank": 37,
    "versions": 1
   },
@@ -386,9 +386,29 @@
    "brandKey": "kia",
    "model": "Soluto",
    "modelKey": "soluto",
-   "units": 43,
+   "units": 57,
    "rank": 38,
    "versions": 2
+  },
+  {
+   "seg": "cars",
+   "brand": "Arcfox",
+   "brandKey": "arcfox",
+   "model": "T 1 LV 3",
+   "modelKey": "t 1 lv 3",
+   "units": 51,
+   "rank": 39,
+   "versions": 1
+  },
+  {
+   "seg": "cars",
+   "brand": "Peugeot",
+   "brandKey": "peugeot",
+   "model": "301",
+   "modelKey": "301",
+   "units": 46,
+   "rank": 40,
+   "versions": 1
   },
   {
    "seg": "cars",
@@ -397,7 +417,7 @@
    "model": "Hongguang",
    "modelKey": "hongguang",
    "units": 42,
-   "rank": 39,
+   "rank": 41,
    "versions": 2
   },
   {
@@ -407,8 +427,18 @@
    "model": "Bingo",
    "modelKey": "bingo",
    "units": 42,
-   "rank": 40,
+   "rank": 42,
    "versions": 1
+  },
+  {
+   "seg": "cars",
+   "brand": "Toyota",
+   "brandKey": "toyota",
+   "model": "Corolla",
+   "modelKey": "corolla",
+   "units": 40,
+   "rank": 43,
+   "versions": 3
   },
   {
    "seg": "cars",
@@ -417,7 +447,7 @@
    "model": "Alto 1 0 GA 6 AB",
    "modelKey": "alto 1 0 ga 6 ab",
    "units": 39,
-   "rank": 41,
+   "rank": 44,
    "versions": 1
   },
   {
@@ -426,49 +456,9 @@
    "brandKey": "changan",
    "model": "Eado Plus",
    "modelKey": "eado plus",
-   "units": 36,
-   "rank": 42,
-   "versions": 2
-  },
-  {
-   "seg": "cars",
-   "brand": "Toyota",
-   "brandKey": "toyota",
-   "model": "Corolla",
-   "modelKey": "corolla",
-   "units": 35,
-   "rank": 43,
-   "versions": 3
-  },
-  {
-   "seg": "cars",
-   "brand": "Peugeot",
-   "brandKey": "peugeot",
-   "model": "301",
-   "modelKey": "301",
-   "units": 32,
-   "rank": 44,
-   "versions": 1
-  },
-  {
-   "seg": "cars",
-   "brand": "Wuling",
-   "brandKey": "wuling",
-   "model": "Binguo",
-   "modelKey": "binguo",
-   "units": 32,
+   "units": 38,
    "rank": 45,
-   "versions": 1
-  },
-  {
-   "seg": "cars",
-   "brand": "Arcfox",
-   "brandKey": "arcfox",
-   "model": "T 1 LV 3",
-   "modelKey": "t 1 lv 3",
-   "units": 31,
-   "rank": 46,
-   "versions": 1
+   "versions": 2
   },
   {
    "seg": "cars",
@@ -476,8 +466,8 @@
    "brandKey": "baic",
    "model": "EU 5",
    "modelKey": "eu 5",
-   "units": 30,
-   "rank": 47,
+   "units": 38,
+   "rank": 46,
    "versions": 1
   },
   {
@@ -486,9 +476,19 @@
    "brandKey": "volkswagen",
    "model": "Virtus",
    "modelKey": "virtus",
-   "units": 28,
-   "rank": 48,
+   "units": 34,
+   "rank": 47,
    "versions": 4
+  },
+  {
+   "seg": "cars",
+   "brand": "Wuling",
+   "brandKey": "wuling",
+   "model": "Binguo",
+   "modelKey": "binguo",
+   "units": 32,
+   "rank": 48,
+   "versions": 1
   },
   {
    "seg": "cars",
@@ -496,7 +496,7 @@
    "brandKey": "citroen",
    "model": "Ami Tonic",
    "modelKey": "ami tonic",
-   "units": 27,
+   "units": 30,
    "rank": 49,
    "versions": 1
   },
@@ -506,7 +506,7 @@
    "brandKey": "peugeot",
    "model": "308",
    "modelKey": "308",
-   "units": 24,
+   "units": 25,
    "rank": 50,
    "versions": 1
   },
@@ -516,7 +516,7 @@
    "brandKey": "volkswagen",
    "model": "Vento",
    "modelKey": "vento",
-   "units": 22,
+   "units": 24,
    "rank": 51,
    "versions": 2
   },
@@ -526,7 +526,7 @@
    "brandKey": "kia",
    "model": "K 3",
    "modelKey": "k 3",
-   "units": 20,
+   "units": 22,
    "rank": 52,
    "versions": 3
   },
@@ -536,8 +536,18 @@
    "brandKey": "citroen",
    "model": "Berlingo Plus L 2",
    "modelKey": "berlingo plus l 2",
-   "units": 18,
+   "units": 20,
    "rank": 53,
+   "versions": 1
+  },
+  {
+   "seg": "cars",
+   "brand": "BMW",
+   "brandKey": "bmw",
+   "model": "118 I Hatch",
+   "modelKey": "118 i hatch",
+   "units": 16,
+   "rank": 54,
    "versions": 1
   },
   {
@@ -547,17 +557,17 @@
    "model": "208 Allure",
    "modelKey": "208 allure",
    "units": 16,
-   "rank": 54,
+   "rank": 55,
    "versions": 2
   },
   {
    "seg": "cars",
-   "brand": "BMW",
-   "brandKey": "bmw",
-   "model": "118 I Hatch",
-   "modelKey": "118 i hatch",
-   "units": 16,
-   "rank": 55,
+   "brand": "Arcfox",
+   "brandKey": "arcfox",
+   "model": "T 1 LV 2",
+   "modelKey": "t 1 lv 2",
+   "units": 15,
+   "rank": 56,
    "versions": 1
   },
   {
@@ -567,7 +577,7 @@
    "model": "Cooper",
    "modelKey": "cooper",
    "units": 14,
-   "rank": 56,
+   "rank": 57,
    "versions": 3
   },
   {
@@ -576,28 +586,8 @@
    "brandKey": "bestune",
    "model": "Xiaoma",
    "modelKey": "xiaoma",
-   "units": 13,
-   "rank": 57,
-   "versions": 1
-  },
-  {
-   "seg": "cars",
-   "brand": "Arcfox",
-   "brandKey": "arcfox",
-   "model": "T 1 LV 2",
-   "modelKey": "t 1 lv 2",
-   "units": 13,
+   "units": 14,
    "rank": 58,
-   "versions": 1
-  },
-  {
-   "seg": "cars",
-   "brand": "JAC",
-   "brandKey": "jac",
-   "model": "ES 1",
-   "modelKey": "es 1",
-   "units": 10,
-   "rank": 59,
    "versions": 1
   },
   {
@@ -607,17 +597,17 @@
    "model": "330 E Sedan MX",
    "modelKey": "330 e sedan mx",
    "units": 10,
-   "rank": 60,
+   "rank": 59,
    "versions": 1
   },
   {
    "seg": "cars",
-   "brand": "Kia",
-   "brandKey": "kia",
-   "model": "K 3 Gtline",
-   "modelKey": "k 3 gtline",
-   "units": 7,
-   "rank": 61,
+   "brand": "JAC",
+   "brandKey": "jac",
+   "model": "ES 1",
+   "modelKey": "es 1",
+   "units": 10,
+   "rank": 60,
    "versions": 1
   },
   {
@@ -627,8 +617,18 @@
    "model": "GR Yaris",
    "modelKey": "gr yaris",
    "units": 7,
-   "rank": 62,
+   "rank": 61,
    "versions": 2
+  },
+  {
+   "seg": "cars",
+   "brand": "Kia",
+   "brandKey": "kia",
+   "model": "K 3 Gtline",
+   "modelKey": "k 3 gtline",
+   "units": 7,
+   "rank": 62,
+   "versions": 1
   },
   {
    "seg": "cars",
@@ -642,10 +642,10 @@
   },
   {
    "seg": "cars",
-   "brand": "Mercedes-Benz",
-   "brandKey": "mercedesbenz",
-   "model": "Cle Cabrio 300",
-   "modelKey": "cle cabrio 300",
+   "brand": "BMW",
+   "brandKey": "bmw",
+   "model": "M 240 I Coupe MX",
+   "modelKey": "m 240 i coupe mx",
    "units": 6,
    "rank": 64,
    "versions": 1
@@ -662,11 +662,11 @@
   },
   {
    "seg": "cars",
-   "brand": "BYD",
-   "brandKey": "byd",
-   "model": "Seal",
-   "modelKey": "seal",
-   "units": 5,
+   "brand": "Mercedes-Benz",
+   "brandKey": "mercedesbenz",
+   "model": "Cle Cabrio 300",
+   "modelKey": "cle cabrio 300",
+   "units": 6,
    "rank": 66,
    "versions": 1
   },
@@ -676,28 +676,18 @@
    "brandKey": "mercedesbenz",
    "model": "C 200",
    "modelKey": "c 200",
-   "units": 5,
+   "units": 6,
    "rank": 67,
    "versions": 1
   },
   {
    "seg": "cars",
-   "brand": "Audi",
-   "brandKey": "audi",
-   "model": "A 3 SB",
-   "modelKey": "a 3 sb",
-   "units": 5,
+   "brand": "XEV",
+   "brandKey": "xev",
+   "model": "Yoyo",
+   "modelKey": "yoyo",
+   "units": 6,
    "rank": 68,
-   "versions": 3
-  },
-  {
-   "seg": "cars",
-   "brand": "BMW",
-   "brandKey": "bmw",
-   "model": "M 240 I Coupe MX",
-   "modelKey": "m 240 i coupe mx",
-   "units": 5,
-   "rank": 69,
    "versions": 1
   },
   {
@@ -707,7 +697,7 @@
    "model": "420 I Convertible",
    "modelKey": "420 i convertible",
    "units": 5,
-   "rank": 70,
+   "rank": 69,
    "versions": 1
   },
   {
@@ -717,7 +707,37 @@
    "model": "530 E",
    "modelKey": "530 e",
    "units": 5,
+   "rank": 70,
+   "versions": 1
+  },
+  {
+   "seg": "cars",
+   "brand": "BYD",
+   "brandKey": "byd",
+   "model": "Seal",
+   "modelKey": "seal",
+   "units": 5,
    "rank": 71,
+   "versions": 1
+  },
+  {
+   "seg": "cars",
+   "brand": "Audi",
+   "brandKey": "audi",
+   "model": "A 3 SB",
+   "modelKey": "a 3 sb",
+   "units": 5,
+   "rank": 72,
+   "versions": 3
+  },
+  {
+   "seg": "cars",
+   "brand": "BMW",
+   "brandKey": "bmw",
+   "model": "M 2",
+   "modelKey": "m 2",
+   "units": 4,
+   "rank": 73,
    "versions": 1
   },
   {
@@ -727,7 +747,7 @@
    "model": "M 3 Competition",
    "modelKey": "m 3 competition",
    "units": 4,
-   "rank": 72,
+   "rank": 74,
    "versions": 1
   },
   {
@@ -737,7 +757,7 @@
    "model": "Cooper C",
    "modelKey": "cooper c",
    "units": 4,
-   "rank": 73,
+   "rank": 75,
    "versions": 1
   },
   {
@@ -747,7 +767,7 @@
    "model": "Geometry C",
    "modelKey": "geometry c",
    "units": 4,
-   "rank": 74,
+   "rank": 76,
    "versions": 1
   },
   {
@@ -757,18 +777,8 @@
    "model": "Wrx",
    "modelKey": "wrx",
    "units": 4,
-   "rank": 75,
+   "rank": 77,
    "versions": 3
-  },
-  {
-   "seg": "cars",
-   "brand": "SEAT",
-   "brandKey": "seat",
-   "model": "Ibiza Reference",
-   "modelKey": "ibiza reference",
-   "units": 3,
-   "rank": 76,
-   "versions": 1
   },
   {
    "seg": "cars",
@@ -776,49 +786,19 @@
    "brandKey": "mercedesbenz",
    "model": "Cle 300",
    "modelKey": "cle 300",
-   "units": 3,
-   "rank": 77,
-   "versions": 1
-  },
-  {
-   "seg": "cars",
-   "brand": "XEV",
-   "brandKey": "xev",
-   "model": "Yoyo",
-   "modelKey": "yoyo",
-   "units": 3,
+   "units": 4,
    "rank": 78,
-   "versions": 1
-  },
-  {
-   "seg": "cars",
-   "brand": "Ford",
-   "brandKey": "ford",
-   "model": "Mustang",
-   "modelKey": "mustang",
-   "units": 3,
-   "rank": 79,
-   "versions": 1
-  },
-  {
-   "seg": "cars",
-   "brand": "Audi",
-   "brandKey": "audi",
-   "model": "RS Etron",
-   "modelKey": "rs etron",
-   "units": 3,
-   "rank": 80,
    "versions": 1
   },
   {
    "seg": "cars",
    "brand": "BMW",
    "brandKey": "bmw",
-   "model": "M 2",
-   "modelKey": "m 2",
+   "model": "M 440 I",
+   "modelKey": "m 440 i",
    "units": 3,
-   "rank": 81,
-   "versions": 1
+   "rank": 79,
+   "versions": 2
   },
   {
    "seg": "cars",
@@ -827,7 +807,17 @@
    "model": "M 340 I",
    "modelKey": "m 340 i",
    "units": 3,
-   "rank": 82,
+   "rank": 80,
+   "versions": 1
+  },
+  {
+   "seg": "cars",
+   "brand": "BMW",
+   "brandKey": "bmw",
+   "model": "M 2 Coupe MX",
+   "modelKey": "m 2 coupe mx",
+   "units": 3,
+   "rank": 81,
    "versions": 1
   },
   {
@@ -837,7 +827,7 @@
    "model": "330 E Sedan",
    "modelKey": "330 e sedan",
    "units": 3,
-   "rank": 83,
+   "rank": 82,
    "versions": 1
   },
   {
@@ -847,8 +837,18 @@
    "model": "M 4 Competition",
    "modelKey": "m 4 competition",
    "units": 3,
-   "rank": 84,
+   "rank": 83,
    "versions": 1
+  },
+  {
+   "seg": "cars",
+   "brand": "BMW",
+   "brandKey": "bmw",
+   "model": "M 3",
+   "modelKey": "m 3",
+   "units": 3,
+   "rank": 84,
+   "versions": 2
   },
   {
    "seg": "cars",
@@ -862,92 +862,32 @@
   },
   {
    "seg": "cars",
-   "brand": "MG",
-   "brandKey": "mg",
-   "model": "Cyberster",
-   "modelKey": "cyberster",
-   "units": 2,
+   "brand": "Ford",
+   "brandKey": "ford",
+   "model": "Mustang",
+   "modelKey": "mustang",
+   "units": 3,
    "rank": 86,
    "versions": 1
   },
   {
    "seg": "cars",
-   "brand": "Mercedes-Benz",
-   "brandKey": "mercedesbenz",
-   "model": "Amg A 35",
-   "modelKey": "amg a 35",
-   "units": 2,
+   "brand": "SEAT",
+   "brandKey": "seat",
+   "model": "Ibiza Reference",
+   "modelKey": "ibiza reference",
+   "units": 3,
    "rank": 87,
    "versions": 1
   },
   {
    "seg": "cars",
-   "brand": "Mercedes-Benz",
-   "brandKey": "mercedesbenz",
-   "model": "E 220 D",
-   "modelKey": "e 220 d",
-   "units": 2,
+   "brand": "Audi",
+   "brandKey": "audi",
+   "model": "RS Etron",
+   "modelKey": "rs etron",
+   "units": 3,
    "rank": 88,
-   "versions": 1
-  },
-  {
-   "seg": "cars",
-   "brand": "Mercedes-Benz",
-   "brandKey": "mercedesbenz",
-   "model": "Cle 200",
-   "modelKey": "cle 200",
-   "units": 2,
-   "rank": 89,
-   "versions": 1
-  },
-  {
-   "seg": "cars",
-   "brand": "Audi",
-   "brandKey": "audi",
-   "model": "A 3 SB Advanced Plus",
-   "modelKey": "a 3 sb advanced plus",
-   "units": 2,
-   "rank": 90,
-   "versions": 1
-  },
-  {
-   "seg": "cars",
-   "brand": "Audi",
-   "brandKey": "audi",
-   "model": "S 3 Sportback",
-   "modelKey": "s 3 sportback",
-   "units": 2,
-   "rank": 91,
-   "versions": 1
-  },
-  {
-   "seg": "cars",
-   "brand": "Audi",
-   "brandKey": "audi",
-   "model": "RS 3 Sedan",
-   "modelKey": "rs 3 sedan",
-   "units": 2,
-   "rank": 92,
-   "versions": 1
-  },
-  {
-   "seg": "cars",
-   "brand": "Avantier",
-   "brandKey": "avantier",
-   "model": "Commuter",
-   "modelKey": "commuter",
-   "units": 2,
-   "rank": 93,
-   "versions": 1
-  },
-  {
-   "seg": "cars",
-   "brand": "BMW",
-   "brandKey": "bmw",
-   "model": "M 440 I",
-   "modelKey": "m 440 i",
-   "units": 2,
-   "rank": 94,
    "versions": 1
   },
   {
@@ -957,17 +897,7 @@
    "model": "M 4 Competition Coupe",
    "modelKey": "m 4 competition coupe",
    "units": 2,
-   "rank": 95,
-   "versions": 1
-  },
-  {
-   "seg": "cars",
-   "brand": "BMW",
-   "brandKey": "bmw",
-   "model": "M 3",
-   "modelKey": "m 3",
-   "units": 2,
-   "rank": 96,
+   "rank": 89,
    "versions": 1
   },
   {
@@ -977,7 +907,7 @@
    "model": "Jcw Convertible",
    "modelKey": "jcw convertible",
    "units": 2,
-   "rank": 97,
+   "rank": 90,
    "versions": 1
   },
   {
@@ -987,7 +917,157 @@
    "model": "Cooper E",
    "modelKey": "cooper e",
    "units": 2,
+   "rank": 91,
+   "versions": 1
+  },
+  {
+   "seg": "cars",
+   "brand": "Mercedes-Benz",
+   "brandKey": "mercedesbenz",
+   "model": "Amg A 35",
+   "modelKey": "amg a 35",
+   "units": 2,
+   "rank": 92,
+   "versions": 1
+  },
+  {
+   "seg": "cars",
+   "brand": "Mercedes-Benz",
+   "brandKey": "mercedesbenz",
+   "model": "E 350 E",
+   "modelKey": "e 350 e",
+   "units": 2,
+   "rank": 93,
+   "versions": 2
+  },
+  {
+   "seg": "cars",
+   "brand": "Mercedes-Benz",
+   "brandKey": "mercedesbenz",
+   "model": "E 220 D",
+   "modelKey": "e 220 d",
+   "units": 2,
+   "rank": 94,
+   "versions": 1
+  },
+  {
+   "seg": "cars",
+   "brand": "Mercedes-Benz",
+   "brandKey": "mercedesbenz",
+   "model": "Cle 200",
+   "modelKey": "cle 200",
+   "units": 2,
+   "rank": 95,
+   "versions": 1
+  },
+  {
+   "seg": "cars",
+   "brand": "MG",
+   "brandKey": "mg",
+   "model": "Cyberster",
+   "modelKey": "cyberster",
+   "units": 2,
+   "rank": 96,
+   "versions": 1
+  },
+  {
+   "seg": "cars",
+   "brand": "Avantier",
+   "brandKey": "avantier",
+   "model": "Commuter",
+   "modelKey": "commuter",
+   "units": 2,
+   "rank": 97,
+   "versions": 1
+  },
+  {
+   "seg": "cars",
+   "brand": "Audi",
+   "brandKey": "audi",
+   "model": "A 3 SB Advanced Plus",
+   "modelKey": "a 3 sb advanced plus",
+   "units": 2,
    "rank": 98,
+   "versions": 1
+  },
+  {
+   "seg": "cars",
+   "brand": "Audi",
+   "brandKey": "audi",
+   "model": "S 3 Sportback",
+   "modelKey": "s 3 sportback",
+   "units": 2,
+   "rank": 99,
+   "versions": 1
+  },
+  {
+   "seg": "cars",
+   "brand": "Audi",
+   "brandKey": "audi",
+   "model": "RS 3 Sedan",
+   "modelKey": "rs 3 sedan",
+   "units": 2,
+   "rank": 100,
+   "versions": 1
+  },
+  {
+   "seg": "cars",
+   "brand": "BMW",
+   "brandKey": "bmw",
+   "model": "430 I Coupe",
+   "modelKey": "430 i coupe",
+   "units": 1,
+   "rank": 101,
+   "versions": 1
+  },
+  {
+   "seg": "cars",
+   "brand": "BMW",
+   "brandKey": "bmw",
+   "model": "520 I Sedan",
+   "modelKey": "520 i sedan",
+   "units": 1,
+   "rank": 102,
+   "versions": 1
+  },
+  {
+   "seg": "cars",
+   "brand": "BMW",
+   "brandKey": "bmw",
+   "model": "I 7",
+   "modelKey": "i 7",
+   "units": 1,
+   "rank": 103,
+   "versions": 1
+  },
+  {
+   "seg": "cars",
+   "brand": "MINI",
+   "brandKey": "mini",
+   "model": "Jcw Hatch",
+   "modelKey": "jcw hatch",
+   "units": 1,
+   "rank": 104,
+   "versions": 1
+  },
+  {
+   "seg": "cars",
+   "brand": "MINI",
+   "brandKey": "mini",
+   "model": "Cooper C 5 Doors",
+   "modelKey": "cooper c 5 doors",
+   "units": 1,
+   "rank": 105,
+   "versions": 1
+  },
+  {
+   "seg": "cars",
+   "brand": "MINI",
+   "brandKey": "mini",
+   "model": "Jcw E",
+   "modelKey": "jcw e",
+   "units": 1,
+   "rank": 106,
    "versions": 1
   },
   {
@@ -997,7 +1077,7 @@
    "model": "Han",
    "modelKey": "han",
    "units": 1,
-   "rank": 99,
+   "rank": 107,
    "versions": 1
   },
   {
@@ -1007,105 +1087,25 @@
    "model": "Jmev Gse Limo",
    "modelKey": "jmev gse limo",
    "units": 1,
-   "rank": 100,
-   "versions": 1
-  },
-  {
-   "seg": "cars",
-   "brand": "Chery",
-   "brandKey": "chery",
-   "model": "EQ 1",
-   "modelKey": "eq 1",
-   "units": 1,
-   "rank": 101,
-   "versions": 1
-  },
-  {
-   "seg": "cars",
-   "brand": "SEAT",
-   "brandKey": "seat",
-   "model": "Leon 5 D",
-   "modelKey": "leon 5 d",
-   "units": 1,
-   "rank": 102,
-   "versions": 1
-  },
-  {
-   "seg": "cars",
-   "brand": "SEAT",
-   "brandKey": "seat",
-   "model": "Leon 5 D FR",
-   "modelKey": "leon 5 d fr",
-   "units": 1,
-   "rank": 103,
-   "versions": 1
-  },
-  {
-   "seg": "cars",
-   "brand": "Mercedes-Benz",
-   "brandKey": "mercedesbenz",
-   "model": "S 450",
-   "modelKey": "s 450",
-   "units": 1,
-   "rank": 104,
-   "versions": 1
-  },
-  {
-   "seg": "cars",
-   "brand": "Mercedes-Benz",
-   "brandKey": "mercedesbenz",
-   "model": "E 350 E",
-   "modelKey": "e 350 e",
-   "units": 1,
-   "rank": 105,
-   "versions": 1
-  },
-  {
-   "seg": "cars",
-   "brand": "Mercedes-Benz",
-   "brandKey": "mercedesbenz",
-   "model": "E 450",
-   "modelKey": "e 450",
-   "units": 1,
-   "rank": 106,
-   "versions": 1
-  },
-  {
-   "seg": "cars",
-   "brand": "Mercedes-Benz",
-   "brandKey": "mercedesbenz",
-   "model": "C 180",
-   "modelKey": "c 180",
-   "units": 1,
-   "rank": 107,
-   "versions": 1
-  },
-  {
-   "seg": "cars",
-   "brand": "Mercedes-Benz",
-   "brandKey": "mercedesbenz",
-   "model": "Amg",
-   "modelKey": "amg",
-   "units": 1,
    "rank": 108,
    "versions": 1
   },
   {
    "seg": "cars",
-   "brand": "Mercedes-Benz",
-   "brandKey": "mercedesbenz",
-   "model": "A 200",
-   "modelKey": "a 200",
+   "brand": "Peugeot",
+   "brandKey": "peugeot",
+   "model": "Rifter N 1 16 H",
+   "modelKey": "rifter n 1 16 h",
    "units": 1,
    "rank": 109,
    "versions": 1
   },
   {
    "seg": "cars",
-   "brand": "Mercedes-Benz",
-   "brandKey": "mercedesbenz",
-   "model": "E 300",
-   "modelKey": "e 300",
+   "brand": "Honda",
+   "brandKey": "honda",
+   "model": "FL 574 RE Civic",
+   "modelKey": "fl 574 re civic",
    "units": 1,
    "rank": 110,
    "versions": 1
@@ -1122,22 +1122,82 @@
   },
   {
    "seg": "cars",
-   "brand": "Honda",
-   "brandKey": "honda",
-   "model": "FL 574 RE Civic",
-   "modelKey": "fl 574 re civic",
+   "brand": "Mercedes-Benz",
+   "brandKey": "mercedesbenz",
+   "model": "S 450",
+   "modelKey": "s 450",
    "units": 1,
    "rank": 112,
    "versions": 1
   },
   {
    "seg": "cars",
-   "brand": "Peugeot",
-   "brandKey": "peugeot",
-   "model": "Rifter N 1 16 H",
-   "modelKey": "rifter n 1 16 h",
+   "brand": "Mercedes-Benz",
+   "brandKey": "mercedesbenz",
+   "model": "E 300 Cabrio",
+   "modelKey": "e 300 cabrio",
    "units": 1,
    "rank": 113,
+   "versions": 1
+  },
+  {
+   "seg": "cars",
+   "brand": "Mercedes-Benz",
+   "brandKey": "mercedesbenz",
+   "model": "E 450",
+   "modelKey": "e 450",
+   "units": 1,
+   "rank": 114,
+   "versions": 1
+  },
+  {
+   "seg": "cars",
+   "brand": "Mercedes-Benz",
+   "brandKey": "mercedesbenz",
+   "model": "C 180",
+   "modelKey": "c 180",
+   "units": 1,
+   "rank": 115,
+   "versions": 1
+  },
+  {
+   "seg": "cars",
+   "brand": "Mercedes-Benz",
+   "brandKey": "mercedesbenz",
+   "model": "Amg",
+   "modelKey": "amg",
+   "units": 1,
+   "rank": 116,
+   "versions": 1
+  },
+  {
+   "seg": "cars",
+   "brand": "Mercedes-Benz",
+   "brandKey": "mercedesbenz",
+   "model": "A 200",
+   "modelKey": "a 200",
+   "units": 1,
+   "rank": 117,
+   "versions": 1
+  },
+  {
+   "seg": "cars",
+   "brand": "Mercedes-Benz",
+   "brandKey": "mercedesbenz",
+   "model": "E 300",
+   "modelKey": "e 300",
+   "units": 1,
+   "rank": 118,
+   "versions": 1
+  },
+  {
+   "seg": "cars",
+   "brand": "Chery",
+   "brandKey": "chery",
+   "model": "EQ 1",
+   "modelKey": "eq 1",
+   "units": 1,
+   "rank": 119,
    "versions": 1
   },
   {
@@ -1147,7 +1207,27 @@
    "model": "C 4",
    "modelKey": "c 4",
    "units": 1,
-   "rank": 114,
+   "rank": 120,
+   "versions": 1
+  },
+  {
+   "seg": "cars",
+   "brand": "SEAT",
+   "brandKey": "seat",
+   "model": "Leon 5 D",
+   "modelKey": "leon 5 d",
+   "units": 1,
+   "rank": 121,
+   "versions": 1
+  },
+  {
+   "seg": "cars",
+   "brand": "SEAT",
+   "brandKey": "seat",
+   "model": "Leon 5 D FR",
+   "modelKey": "leon 5 d fr",
+   "units": 1,
+   "rank": 122,
    "versions": 1
   },
   {
@@ -1157,67 +1237,7 @@
    "model": "S 5 Sedan",
    "modelKey": "s 5 sedan",
    "units": 1,
-   "rank": 115,
-   "versions": 1
-  },
-  {
-   "seg": "cars",
-   "brand": "BMW",
-   "brandKey": "bmw",
-   "model": "430 I Coupe",
-   "modelKey": "430 i coupe",
-   "units": 1,
-   "rank": 116,
-   "versions": 1
-  },
-  {
-   "seg": "cars",
-   "brand": "BMW",
-   "brandKey": "bmw",
-   "model": "M 2 Coupe MX",
-   "modelKey": "m 2 coupe mx",
-   "units": 1,
-   "rank": 117,
-   "versions": 1
-  },
-  {
-   "seg": "cars",
-   "brand": "BMW",
-   "brandKey": "bmw",
-   "model": "520 I Sedan",
-   "modelKey": "520 i sedan",
-   "units": 1,
-   "rank": 118,
-   "versions": 1
-  },
-  {
-   "seg": "cars",
-   "brand": "MINI",
-   "brandKey": "mini",
-   "model": "Jcw Hatch",
-   "modelKey": "jcw hatch",
-   "units": 1,
-   "rank": 119,
-   "versions": 1
-  },
-  {
-   "seg": "cars",
-   "brand": "MINI",
-   "brandKey": "mini",
-   "model": "Cooper C 5 Doors",
-   "modelKey": "cooper c 5 doors",
-   "units": 1,
-   "rank": 120,
-   "versions": 1
-  },
-  {
-   "seg": "cars",
-   "brand": "MINI",
-   "brandKey": "mini",
-   "model": "Jcw E",
-   "modelKey": "jcw e",
-   "units": 1,
-   "rank": 121,
+   "rank": 123,
    "versions": 1
   },
   {
@@ -1226,19 +1246,9 @@
    "brandKey": "fiat",
    "model": "Strada",
    "modelKey": "strada",
-   "units": 4357,
+   "units": 4827,
    "rank": 1,
    "versions": 4
-  },
-  {
-   "seg": "pickups",
-   "brand": "Renault",
-   "brandKey": "renault",
-   "model": "Oroch",
-   "modelKey": "oroch",
-   "units": 972,
-   "rank": 2,
-   "versions": 6
   },
   {
    "seg": "pickups",
@@ -1246,7 +1256,17 @@
    "brandKey": "chevrolet",
    "model": "Montana",
    "modelKey": "montana",
-   "units": 929,
+   "units": 1120,
+   "rank": 2,
+   "versions": 6
+  },
+  {
+   "seg": "pickups",
+   "brand": "Renault",
+   "brandKey": "renault",
+   "model": "Oroch",
+   "modelKey": "oroch",
+   "units": 1075,
    "rank": 3,
    "versions": 6
   },
@@ -1256,7 +1276,7 @@
    "brandKey": "volkswagen",
    "model": "Saveiro",
    "modelKey": "saveiro",
-   "units": 857,
+   "units": 964,
    "rank": 4,
    "versions": 4
   },
@@ -1266,7 +1286,7 @@
    "brandKey": "riddara",
    "model": "RD 6",
    "modelKey": "rd 6",
-   "units": 759,
+   "units": 835,
    "rank": 5,
    "versions": 5
   },
@@ -1276,7 +1296,7 @@
    "brandKey": "toyota",
    "model": "Hilux",
    "modelKey": "hilux",
-   "units": 590,
+   "units": 641,
    "rank": 6,
    "versions": 16
   },
@@ -1286,7 +1306,7 @@
    "brandKey": "renault",
    "model": "Oroch Cargo",
    "modelKey": "oroch cargo",
-   "units": 551,
+   "units": 597,
    "rank": 7,
    "versions": 2
   },
@@ -1296,7 +1316,7 @@
    "brandKey": "fiat",
    "model": "Toro",
    "modelKey": "toro",
-   "units": 459,
+   "units": 477,
    "rank": 8,
    "versions": 3
   },
@@ -1306,9 +1326,19 @@
    "brandKey": "fiat",
    "model": "Fiorino",
    "modelKey": "fiorino",
-   "units": 315,
+   "units": 335,
    "rank": 9,
    "versions": 1
+  },
+  {
+   "seg": "pickups",
+   "brand": "Nissan",
+   "brandKey": "nissan",
+   "model": "Frontier",
+   "modelKey": "frontier",
+   "units": 322,
+   "rank": 10,
+   "versions": 22
   },
   {
    "seg": "pickups",
@@ -1316,8 +1346,8 @@
    "brandKey": "chevrolet",
    "model": "S 10",
    "modelKey": "s 10",
-   "units": 276,
-   "rank": 10,
+   "units": 318,
+   "rank": 11,
    "versions": 8
   },
   {
@@ -1326,19 +1356,9 @@
    "brandKey": "mitsubishi",
    "model": "L 200",
    "modelKey": "l 200",
-   "units": 256,
-   "rank": 11,
-   "versions": 6
-  },
-  {
-   "seg": "pickups",
-   "brand": "Nissan",
-   "brandKey": "nissan",
-   "model": "Frontier",
-   "modelKey": "frontier",
-   "units": 256,
+   "units": 264,
    "rank": 12,
-   "versions": 22
+   "versions": 7
   },
   {
    "seg": "pickups",
@@ -1346,7 +1366,7 @@
    "brandKey": "victory",
    "model": "Sch 1025",
    "modelKey": "sch 1025",
-   "units": 221,
+   "units": 243,
    "rank": 13,
    "versions": 1
   },
@@ -1356,19 +1376,9 @@
    "brandKey": "victory",
    "model": "Sch 1025 D",
    "modelKey": "sch 1025 d",
-   "units": 212,
+   "units": 238,
    "rank": 14,
    "versions": 1
-  },
-  {
-   "seg": "pickups",
-   "brand": "Renault",
-   "brandKey": "renault",
-   "model": "Kangoo Express Confort 2 A",
-   "modelKey": "kangoo express confort 2 a",
-   "units": 206,
-   "rank": 15,
-   "versions": 2
   },
   {
    "seg": "pickups",
@@ -1376,9 +1386,19 @@
    "brandKey": "foton",
    "model": "Tunland V 7",
    "modelKey": "tunland v 7",
-   "units": 201,
-   "rank": 16,
+   "units": 217,
+   "rank": 15,
    "versions": 3
+  },
+  {
+   "seg": "pickups",
+   "brand": "Renault",
+   "brandKey": "renault",
+   "model": "Kangoo Express Confort 2 A",
+   "modelKey": "kangoo express confort 2 a",
+   "units": 214,
+   "rank": 16,
+   "versions": 2
   },
   {
    "seg": "pickups",
@@ -1386,7 +1406,7 @@
    "brandKey": "jac",
    "model": "T 8 Pro",
    "modelKey": "t 8 pro",
-   "units": 185,
+   "units": 186,
    "rank": 17,
    "versions": 3
   },
@@ -1396,7 +1416,7 @@
    "brandKey": "ford",
    "model": "Ranger D C",
    "modelKey": "ranger d c",
-   "units": 155,
+   "units": 170,
    "rank": 18,
    "versions": 4
   },
@@ -1406,19 +1426,9 @@
    "brandKey": "karry",
    "model": "Q 22",
    "modelKey": "q 22",
-   "units": 151,
+   "units": 158,
    "rank": 19,
    "versions": 3
-  },
-  {
-   "seg": "pickups",
-   "brand": "Ford",
-   "brandKey": "ford",
-   "model": "Ranger",
-   "modelKey": "ranger",
-   "units": 133,
-   "rank": 20,
-   "versions": 2
   },
   {
    "seg": "pickups",
@@ -1426,8 +1436,28 @@
    "brandKey": "dongfeng",
    "model": "Mini City",
    "modelKey": "mini city",
-   "units": 130,
+   "units": 155,
+   "rank": 20,
+   "versions": 2
+  },
+  {
+   "seg": "pickups",
+   "brand": "Karry",
+   "brandKey": "karry",
+   "model": "KQ 53",
+   "modelKey": "kq 53",
+   "units": 147,
    "rank": 21,
+   "versions": 1
+  },
+  {
+   "seg": "pickups",
+   "brand": "Ford",
+   "brandKey": "ford",
+   "model": "Ranger",
+   "modelKey": "ranger",
+   "units": 140,
+   "rank": 22,
    "versions": 2
   },
   {
@@ -1436,8 +1466,8 @@
    "brandKey": "dfsk",
    "model": "K 01",
    "modelKey": "k 01",
-   "units": 122,
-   "rank": 22,
+   "units": 133,
+   "rank": 23,
    "versions": 3
   },
   {
@@ -1446,28 +1476,8 @@
    "brandKey": "ram",
    "model": "Rampage Rebel",
    "modelKey": "rampage rebel",
-   "units": 120,
-   "rank": 23,
-   "versions": 1
-  },
-  {
-   "seg": "pickups",
-   "brand": "Changan",
-   "brandKey": "changan",
-   "model": "Hunter",
-   "modelKey": "hunter",
-   "units": 111,
+   "units": 127,
    "rank": 24,
-   "versions": 3
-  },
-  {
-   "seg": "pickups",
-   "brand": "Karry",
-   "brandKey": "karry",
-   "model": "Q 22 L",
-   "modelKey": "q 22 l",
-   "units": 111,
-   "rank": 25,
    "versions": 1
   },
   {
@@ -1476,29 +1486,29 @@
    "brandKey": "dfsk",
    "model": "K 02",
    "modelKey": "k 02",
-   "units": 108,
-   "rank": 26,
+   "units": 127,
+   "rank": 25,
    "versions": 1
+  },
+  {
+   "seg": "pickups",
+   "brand": "Changan",
+   "brandKey": "changan",
+   "model": "Hunter",
+   "modelKey": "hunter",
+   "units": 126,
+   "rank": 26,
+   "versions": 3
   },
   {
    "seg": "pickups",
    "brand": "Karry",
    "brandKey": "karry",
-   "model": "KQ 53",
-   "modelKey": "kq 53",
-   "units": 84,
+   "model": "Q 22 L",
+   "modelKey": "q 22 l",
+   "units": 114,
    "rank": 27,
    "versions": 1
-  },
-  {
-   "seg": "pickups",
-   "brand": "Ford",
-   "brandKey": "ford",
-   "model": "Maverick",
-   "modelKey": "maverick",
-   "units": 82,
-   "rank": 28,
-   "versions": 3
   },
   {
    "seg": "pickups",
@@ -1506,18 +1516,18 @@
    "brandKey": "foton",
    "model": "TM 1",
    "modelKey": "tm 1",
-   "units": 80,
-   "rank": 29,
+   "units": 93,
+   "rank": 28,
    "versions": 2
   },
   {
    "seg": "pickups",
-   "brand": "Chery",
-   "brandKey": "chery",
-   "model": "Himla",
-   "modelKey": "himla",
-   "units": 77,
-   "rank": 30,
+   "brand": "Ford",
+   "brandKey": "ford",
+   "model": "Maverick",
+   "modelKey": "maverick",
+   "units": 91,
+   "rank": 29,
    "versions": 3
   },
   {
@@ -1526,9 +1536,19 @@
    "brandKey": "foton",
    "model": "Tunland V 9",
    "modelKey": "tunland v 9",
-   "units": 74,
-   "rank": 31,
+   "units": 86,
+   "rank": 30,
    "versions": 2
+  },
+  {
+   "seg": "pickups",
+   "brand": "Chery",
+   "brandKey": "chery",
+   "model": "Himla",
+   "modelKey": "himla",
+   "units": 80,
+   "rank": 31,
+   "versions": 3
   },
   {
    "seg": "pickups",
@@ -1536,7 +1556,7 @@
    "brandKey": "peugeot",
    "model": "Partner K 9 Fgl",
    "modelKey": "partner k 9 fgl",
-   "units": 72,
+   "units": 76,
    "rank": 32,
    "versions": 1
   },
@@ -1546,7 +1566,7 @@
    "brandKey": "honda",
    "model": "Ridgeline",
    "modelKey": "ridgeline",
-   "units": 65,
+   "units": 67,
    "rank": 33,
    "versions": 1
   },
@@ -1556,7 +1576,7 @@
    "brandKey": "citroen",
    "model": "Berlingo",
    "modelKey": "berlingo",
-   "units": 60,
+   "units": 65,
    "rank": 34,
    "versions": 3
   },
@@ -1566,9 +1586,19 @@
    "brandKey": "chevrolet",
    "model": "Silverado",
    "modelKey": "silverado",
-   "units": 57,
+   "units": 60,
    "rank": 35,
    "versions": 2
+  },
+  {
+   "seg": "pickups",
+   "brand": "Chevrolet",
+   "brandKey": "chevrolet",
+   "model": "N 400 Max",
+   "modelKey": "n 400 max",
+   "units": 59,
+   "rank": 36,
+   "versions": 1
   },
   {
    "seg": "pickups",
@@ -1576,8 +1606,28 @@
    "brandKey": "renault",
    "model": "Master L 3 H 2",
    "modelKey": "master l 3 h 2",
-   "units": 52,
-   "rank": 36,
+   "units": 55,
+   "rank": 37,
+   "versions": 1
+  },
+  {
+   "seg": "pickups",
+   "brand": "Hudson",
+   "brandKey": "hudson",
+   "model": "Ebuddy",
+   "modelKey": "ebuddy",
+   "units": 55,
+   "rank": 38,
+   "versions": 2
+  },
+  {
+   "seg": "pickups",
+   "brand": "RAM",
+   "brandKey": "ram",
+   "model": "Dakota",
+   "modelKey": "dakota",
+   "units": 53,
+   "rank": 39,
    "versions": 1
   },
   {
@@ -1587,7 +1637,37 @@
    "model": "Tunland G 7 D",
    "modelKey": "tunland g 7 d",
    "units": 52,
-   "rank": 37,
+   "rank": 40,
+   "versions": 1
+  },
+  {
+   "seg": "pickups",
+   "brand": "Peugeot",
+   "brandKey": "peugeot",
+   "model": "E Partner K 9 Fgc",
+   "modelKey": "e partner k 9 fgc",
+   "units": 51,
+   "rank": 41,
+   "versions": 1
+  },
+  {
+   "seg": "pickups",
+   "brand": "Renault",
+   "brandKey": "renault",
+   "model": "Master L 1 H 1",
+   "modelKey": "master l 1 h 1",
+   "units": 50,
+   "rank": 42,
+   "versions": 1
+  },
+  {
+   "seg": "pickups",
+   "brand": "Renault",
+   "brandKey": "renault",
+   "model": "Master L 2 H 2 Pro",
+   "modelKey": "master l 2 h 2 pro",
+   "units": 50,
+   "rank": 43,
    "versions": 1
   },
   {
@@ -1597,68 +1677,18 @@
    "model": "Landtrek",
    "modelKey": "landtrek",
    "units": 50,
-   "rank": 38,
+   "rank": 44,
    "versions": 3
   },
   {
    "seg": "pickups",
-   "brand": "Chevrolet",
-   "brandKey": "chevrolet",
-   "model": "N 400 Max",
-   "modelKey": "n 400 max",
-   "units": 50,
-   "rank": 39,
-   "versions": 1
-  },
-  {
-   "seg": "pickups",
-   "brand": "Renault",
-   "brandKey": "renault",
-   "model": "Master L 2 H 2 Pro",
-   "modelKey": "master l 2 h 2 pro",
-   "units": 48,
-   "rank": 40,
-   "versions": 1
-  },
-  {
-   "seg": "pickups",
-   "brand": "RAM",
-   "brandKey": "ram",
-   "model": "Dakota",
-   "modelKey": "dakota",
-   "units": 47,
-   "rank": 41,
-   "versions": 1
-  },
-  {
-   "seg": "pickups",
-   "brand": "Peugeot",
-   "brandKey": "peugeot",
-   "model": "E Partner K 9 Fgc",
-   "modelKey": "e partner k 9 fgc",
-   "units": 47,
-   "rank": 42,
-   "versions": 1
-  },
-  {
-   "seg": "pickups",
-   "brand": "Renault",
-   "brandKey": "renault",
-   "model": "Master L 1 H 1",
-   "modelKey": "master l 1 h 1",
-   "units": 45,
-   "rank": 43,
-   "versions": 1
-  },
-  {
-   "seg": "pickups",
-   "brand": "Farizon",
-   "brandKey": "farizon",
-   "model": "V 6 E Ssta",
-   "modelKey": "v 6 e ssta",
-   "units": 44,
-   "rank": 44,
-   "versions": 1
+   "brand": "GWM",
+   "brandKey": "gwm",
+   "model": "Wingle 5",
+   "modelKey": "wingle 5",
+   "units": 49,
+   "rank": 45,
+   "versions": 3
   },
   {
    "seg": "pickups",
@@ -1666,29 +1696,9 @@
    "brandKey": "karry",
    "model": "KQ 52",
    "modelKey": "kq 52",
-   "units": 42,
-   "rank": 45,
-   "versions": 1
-  },
-  {
-   "seg": "pickups",
-   "brand": "Peugeot",
-   "brandKey": "peugeot",
-   "model": "Expert",
-   "modelKey": "expert",
-   "units": 42,
+   "units": 49,
    "rank": 46,
-   "versions": 2
-  },
-  {
-   "seg": "pickups",
-   "brand": "JMC",
-   "brandKey": "jmc",
-   "model": "Grand Avenue",
-   "modelKey": "grand avenue",
-   "units": 40,
-   "rank": 47,
-   "versions": 2
+   "versions": 1
   },
   {
    "seg": "pickups",
@@ -1696,9 +1706,19 @@
    "brandKey": "dongfeng",
    "model": "Rich 6",
    "modelKey": "rich 6",
-   "units": 40,
+   "units": 46,
+   "rank": 47,
+   "versions": 3
+  },
+  {
+   "seg": "pickups",
+   "brand": "Farizon",
+   "brandKey": "farizon",
+   "model": "V 6 E Ssta",
+   "modelKey": "v 6 e ssta",
+   "units": 46,
    "rank": 48,
-   "versions": 2
+   "versions": 1
   },
   {
    "seg": "pickups",
@@ -1706,17 +1726,17 @@
    "brandKey": "riddara",
    "model": "Horizon",
    "modelKey": "horizon",
-   "units": 40,
+   "units": 45,
    "rank": 49,
    "versions": 2
   },
   {
    "seg": "pickups",
-   "brand": "Hudson",
-   "brandKey": "hudson",
-   "model": "Ebuddy",
-   "modelKey": "ebuddy",
-   "units": 40,
+   "brand": "Peugeot",
+   "brandKey": "peugeot",
+   "model": "Expert",
+   "modelKey": "expert",
+   "units": 44,
    "rank": 50,
    "versions": 2
   },
@@ -1726,19 +1746,19 @@
    "brandKey": "volkswagen",
    "model": "Amarok V 6",
    "modelKey": "amarok v 6",
-   "units": 39,
+   "units": 42,
    "rank": 51,
    "versions": 2
   },
   {
    "seg": "pickups",
-   "brand": "Victory",
-   "brandKey": "victory",
-   "model": "Sch 5022 Xxyd",
-   "modelKey": "sch 5022 xxyd",
-   "units": 35,
+   "brand": "JMC",
+   "brandKey": "jmc",
+   "model": "Grand Avenue",
+   "modelKey": "grand avenue",
+   "units": 40,
    "rank": 52,
-   "versions": 1
+   "versions": 2
   },
   {
    "seg": "pickups",
@@ -1746,7 +1766,7 @@
    "brandKey": "mercedesbenz",
    "model": "314 Cdi F",
    "modelKey": "314 cdi f",
-   "units": 32,
+   "units": 39,
    "rank": 53,
    "versions": 1
   },
@@ -1756,19 +1776,19 @@
    "brandKey": "maxus",
    "model": "Edeliver 5 L 1 H 1",
    "modelKey": "edeliver 5 l 1 h 1",
-   "units": 32,
+   "units": 35,
    "rank": 54,
    "versions": 1
   },
   {
    "seg": "pickups",
-   "brand": "GWM",
-   "brandKey": "gwm",
-   "model": "Wingle 5",
-   "modelKey": "wingle 5",
-   "units": 31,
+   "brand": "Victory",
+   "brandKey": "victory",
+   "model": "Sch 5022 Xxyd",
+   "modelKey": "sch 5022 xxyd",
+   "units": 35,
    "rank": 55,
-   "versions": 3
+   "versions": 1
   },
   {
    "seg": "pickups",
@@ -1776,8 +1796,38 @@
    "brandKey": "mercedesbenz",
    "model": "414 Cdi F City",
    "modelKey": "414 cdi f city",
-   "units": 29,
+   "units": 32,
    "rank": 56,
+   "versions": 1
+  },
+  {
+   "seg": "pickups",
+   "brand": "Rely",
+   "brandKey": "rely",
+   "model": "R 8",
+   "modelKey": "r 8",
+   "units": 26,
+   "rank": 57,
+   "versions": 4
+  },
+  {
+   "seg": "pickups",
+   "brand": "Maxus",
+   "brandKey": "maxus",
+   "model": "Eterron 9",
+   "modelKey": "eterron 9",
+   "units": 25,
+   "rank": 58,
+   "versions": 1
+  },
+  {
+   "seg": "pickups",
+   "brand": "Peugeot",
+   "brandKey": "peugeot",
+   "model": "Landtrek Action",
+   "modelKey": "landtrek action",
+   "units": 25,
+   "rank": 59,
    "versions": 1
   },
   {
@@ -1787,18 +1837,8 @@
    "model": "Q 2",
    "modelKey": "q 2",
    "units": 25,
-   "rank": 57,
+   "rank": 60,
    "versions": 2
-  },
-  {
-   "seg": "pickups",
-   "brand": "Peugeot",
-   "brandKey": "peugeot",
-   "model": "Landtrek Action",
-   "modelKey": "landtrek action",
-   "units": 25,
-   "rank": 58,
-   "versions": 1
   },
   {
    "seg": "pickups",
@@ -1806,18 +1846,8 @@
    "brandKey": "jac",
    "model": "Hfc 5047 Xxyk 1 Mdv",
    "modelKey": "hfc 5047 xxyk 1 mdv",
-   "units": 24,
-   "rank": 59,
-   "versions": 1
-  },
-  {
-   "seg": "pickups",
-   "brand": "Maxus",
-   "brandKey": "maxus",
-   "model": "Eterron 9",
-   "modelKey": "eterron 9",
-   "units": 24,
-   "rank": 60,
+   "units": 25,
+   "rank": 61,
    "versions": 1
   },
   {
@@ -1827,7 +1857,7 @@
    "model": "Eexpert",
    "modelKey": "eexpert",
    "units": 23,
-   "rank": 61,
+   "rank": 62,
    "versions": 1
   },
   {
@@ -1837,18 +1867,38 @@
    "model": "KQ 51",
    "modelKey": "kq 51",
    "units": 22,
-   "rank": 62,
+   "rank": 63,
    "versions": 1
   },
   {
    "seg": "pickups",
-   "brand": "Rely",
-   "brandKey": "rely",
-   "model": "R 8",
-   "modelKey": "r 8",
+   "brand": "Ford",
+   "brandKey": "ford",
+   "model": "F 150",
+   "modelKey": "f 150",
+   "units": 22,
+   "rank": 64,
+   "versions": 2
+  },
+  {
+   "seg": "pickups",
+   "brand": "JAC",
+   "brandKey": "jac",
+   "model": "Hfc 1037 Dkf",
+   "modelKey": "hfc 1037 dkf",
+   "units": 21,
+   "rank": 65,
+   "versions": 1
+  },
+  {
+   "seg": "pickups",
+   "brand": "Maxus",
+   "brandKey": "maxus",
+   "model": "Edeliver 3 Swb",
+   "modelKey": "edeliver 3 swb",
    "units": 20,
-   "rank": 63,
-   "versions": 4
+   "rank": 66,
+   "versions": 1
   },
   {
    "seg": "pickups",
@@ -1857,7 +1907,7 @@
    "model": "C 35 EU V",
    "modelKey": "c 35 eu v",
    "units": 20,
-   "rank": 64,
+   "rank": 67,
    "versions": 1
   },
   {
@@ -1867,37 +1917,17 @@
    "model": "Tunland G 7",
    "modelKey": "tunland g 7",
    "units": 20,
-   "rank": 65,
+   "rank": 68,
    "versions": 3
-  },
-  {
-   "seg": "pickups",
-   "brand": "Ford",
-   "brandKey": "ford",
-   "model": "F 150",
-   "modelKey": "f 150",
-   "units": 19,
-   "rank": 66,
-   "versions": 2
   },
   {
    "seg": "pickups",
    "brand": "Maxus",
    "brandKey": "maxus",
-   "model": "Edeliver 3 Swb",
-   "modelKey": "edeliver 3 swb",
-   "units": 18,
-   "rank": 67,
-   "versions": 1
-  },
-  {
-   "seg": "pickups",
-   "brand": "JAC",
-   "brandKey": "jac",
-   "model": "Hfc 1037 Dkf",
-   "modelKey": "hfc 1037 dkf",
+   "model": "Edeliver 5 L 2 H 2",
+   "modelKey": "edeliver 5 l 2 h 2",
    "units": 17,
-   "rank": 68,
+   "rank": 69,
    "versions": 1
   },
   {
@@ -1907,27 +1937,7 @@
    "model": "C 31",
    "modelKey": "c 31",
    "units": 17,
-   "rank": 69,
-   "versions": 1
-  },
-  {
-   "seg": "pickups",
-   "brand": "Victory",
-   "brandKey": "victory",
-   "model": "Sch 6430",
-   "modelKey": "sch 6430",
-   "units": 15,
    "rank": 70,
-   "versions": 1
-  },
-  {
-   "seg": "pickups",
-   "brand": "Maxus",
-   "brandKey": "maxus",
-   "model": "Edeliver 5 L 2 H 2",
-   "modelKey": "edeliver 5 l 2 h 2",
-   "units": 15,
-   "rank": 71,
    "versions": 1
   },
   {
@@ -1936,8 +1946,8 @@
    "brandKey": "citroen",
    "model": "Jumpy L 3 Hdi 150",
    "modelKey": "jumpy l 3 hdi 150",
-   "units": 15,
-   "rank": 72,
+   "units": 16,
+   "rank": 71,
    "versions": 1
   },
   {
@@ -1946,6 +1956,16 @@
    "brandKey": "foton",
    "model": "Wonder",
    "modelKey": "wonder",
+   "units": 16,
+   "rank": 72,
+   "versions": 1
+  },
+  {
+   "seg": "pickups",
+   "brand": "Victory",
+   "brandKey": "victory",
+   "model": "Sch 6430",
+   "modelKey": "sch 6430",
    "units": 15,
    "rank": 73,
    "versions": 1
@@ -1962,22 +1982,12 @@
   },
   {
    "seg": "pickups",
-   "brand": "JAC",
-   "brandKey": "jac",
-   "model": "Hfc 5049 Xxyev 12 HD",
-   "modelKey": "hfc 5049 xxyev 12 hd",
-   "units": 13,
-   "rank": 75,
-   "versions": 1
-  },
-  {
-   "seg": "pickups",
    "brand": "Volkswagen",
    "brandKey": "volkswagen",
    "model": "Amarok",
    "modelKey": "amarok",
-   "units": 13,
-   "rank": 76,
+   "units": 14,
+   "rank": 75,
    "versions": 2
   },
   {
@@ -1987,8 +1997,18 @@
    "model": "Poer",
    "modelKey": "poer",
    "units": 13,
-   "rank": 77,
+   "rank": 76,
    "versions": 3
+  },
+  {
+   "seg": "pickups",
+   "brand": "JAC",
+   "brandKey": "jac",
+   "model": "Hfc 5049 Xxyev 12 HD",
+   "modelKey": "hfc 5049 xxyev 12 hd",
+   "units": 13,
+   "rank": 77,
+   "versions": 1
   },
   {
    "seg": "pickups",
@@ -2012,23 +2032,33 @@
   },
   {
    "seg": "pickups",
+   "brand": "RAM",
+   "brandKey": "ram",
+   "model": "Rampage",
+   "modelKey": "rampage",
+   "units": 11,
+   "rank": 80,
+   "versions": 2
+  },
+  {
+   "seg": "pickups",
    "brand": "JAC",
    "brandKey": "jac",
    "model": "Hfc 5049 Xxyk 1 Hdv",
    "modelKey": "hfc 5049 xxyk 1 hdv",
    "units": 11,
-   "rank": 80,
+   "rank": 81,
    "versions": 1
   },
   {
    "seg": "pickups",
-   "brand": "RAM",
-   "brandKey": "ram",
-   "model": "Rampage",
-   "modelKey": "rampage",
+   "brand": "Victory",
+   "brandKey": "victory",
+   "model": "Sch 5032 Xxybev 4",
+   "modelKey": "sch 5032 xxybev 4",
    "units": 10,
-   "rank": 81,
-   "versions": 2
+   "rank": 82,
+   "versions": 1
   },
   {
    "seg": "pickups",
@@ -2037,7 +2067,7 @@
    "model": "Ewonder Box",
    "modelKey": "ewonder box",
    "units": 10,
-   "rank": 82,
+   "rank": 83,
    "versions": 1
   },
   {
@@ -2047,7 +2077,17 @@
    "model": "514 Cdi F",
    "modelKey": "514 cdi f",
    "units": 9,
-   "rank": 83,
+   "rank": 84,
+   "versions": 1
+  },
+  {
+   "seg": "pickups",
+   "brand": "Maxus",
+   "brandKey": "maxus",
+   "model": "Edeliver 9 L 3 H 2",
+   "modelKey": "edeliver 9 l 3 h 2",
+   "units": 8,
+   "rank": 85,
    "versions": 1
   },
   {
@@ -2057,27 +2097,17 @@
    "model": "Sch 1030 Dbev 1",
    "modelKey": "sch 1030 dbev 1",
    "units": 8,
-   "rank": 84,
-   "versions": 1
-  },
-  {
-   "seg": "pickups",
-   "brand": "Victory",
-   "brandKey": "victory",
-   "model": "Sch 5032 Xxybev 4",
-   "modelKey": "sch 5032 xxybev 4",
-   "units": 8,
-   "rank": 85,
-   "versions": 1
-  },
-  {
-   "seg": "pickups",
-   "brand": "Foton",
-   "brandKey": "foton",
-   "model": "Toano",
-   "modelKey": "toano",
-   "units": 8,
    "rank": 86,
+   "versions": 1
+  },
+  {
+   "seg": "pickups",
+   "brand": "RAM",
+   "brandKey": "ram",
+   "model": "Rampage RT",
+   "modelKey": "rampage rt",
+   "units": 8,
+   "rank": 87,
    "versions": 1
   },
   {
@@ -2086,9 +2116,39 @@
    "brandKey": "ram",
    "model": "1500",
    "modelKey": "1500",
-   "units": 7,
-   "rank": 87,
+   "units": 8,
+   "rank": 88,
    "versions": 2
+  },
+  {
+   "seg": "pickups",
+   "brand": "Foton",
+   "brandKey": "foton",
+   "model": "Toano",
+   "modelKey": "toano",
+   "units": 8,
+   "rank": 89,
+   "versions": 1
+  },
+  {
+   "seg": "pickups",
+   "brand": "JMC",
+   "brandKey": "jmc",
+   "model": "Grand Avenue Offroad",
+   "modelKey": "grand avenue offroad",
+   "units": 7,
+   "rank": 90,
+   "versions": 2
+  },
+  {
+   "seg": "pickups",
+   "brand": "RAM",
+   "brandKey": "ram",
+   "model": "Dakota Warlock",
+   "modelKey": "dakota warlock",
+   "units": 7,
+   "rank": 91,
+   "versions": 1
   },
   {
    "seg": "pickups",
@@ -2097,47 +2157,17 @@
    "model": "311 Cdi F",
    "modelKey": "311 cdi f",
    "units": 7,
-   "rank": 88,
-   "versions": 1
-  },
-  {
-   "seg": "pickups",
-   "brand": "Maxus",
-   "brandKey": "maxus",
-   "model": "Edeliver 9 L 3 H 2",
-   "modelKey": "edeliver 9 l 3 h 2",
-   "units": 7,
-   "rank": 89,
-   "versions": 1
-  },
-  {
-   "seg": "pickups",
-   "brand": "JAC",
-   "brandKey": "jac",
-   "model": "M 3",
-   "modelKey": "m 3",
-   "units": 6,
-   "rank": 90,
-   "versions": 1
-  },
-  {
-   "seg": "pickups",
-   "brand": "RAM",
-   "brandKey": "ram",
-   "model": "Dakota Warlock",
-   "modelKey": "dakota warlock",
-   "units": 6,
-   "rank": 91,
-   "versions": 1
-  },
-  {
-   "seg": "pickups",
-   "brand": "Opel",
-   "brandKey": "opel",
-   "model": "Combo",
-   "modelKey": "combo",
-   "units": 6,
    "rank": 92,
+   "versions": 1
+  },
+  {
+   "seg": "pickups",
+   "brand": "Keyton",
+   "brandKey": "keyton",
+   "model": "Q 2 Box",
+   "modelKey": "q 2 box",
+   "units": 7,
+   "rank": 93,
    "versions": 1
   },
   {
@@ -2147,8 +2177,18 @@
    "model": "T 60",
    "modelKey": "t 60",
    "units": 6,
-   "rank": 93,
+   "rank": 94,
    "versions": 3
+  },
+  {
+   "seg": "pickups",
+   "brand": "Opel",
+   "brandKey": "opel",
+   "model": "Combo",
+   "modelKey": "combo",
+   "units": 6,
+   "rank": 95,
+   "versions": 1
   },
   {
    "seg": "pickups",
@@ -2157,7 +2197,37 @@
    "model": "Traveller Combi Space",
    "modelKey": "traveller combi space",
    "units": 6,
-   "rank": 94,
+   "rank": 96,
+   "versions": 1
+  },
+  {
+   "seg": "pickups",
+   "brand": "Peugeot",
+   "brandKey": "peugeot",
+   "model": "Boxer L 4 H 2",
+   "modelKey": "boxer l 4 h 2",
+   "units": 6,
+   "rank": 97,
+   "versions": 1
+  },
+  {
+   "seg": "pickups",
+   "brand": "Citroen",
+   "brandKey": "citroen",
+   "model": "Berlingo V Ctrl",
+   "modelKey": "berlingo v ctrl",
+   "units": 6,
+   "rank": 98,
+   "versions": 2
+  },
+  {
+   "seg": "pickups",
+   "brand": "JAC",
+   "brandKey": "jac",
+   "model": "M 3",
+   "modelKey": "m 3",
+   "units": 6,
+   "rank": 99,
    "versions": 1
   },
   {
@@ -2167,7 +2237,7 @@
    "model": "C 32 EU V",
    "modelKey": "c 32 eu v",
    "units": 6,
-   "rank": 95,
+   "rank": 100,
    "versions": 1
   },
   {
@@ -2177,7 +2247,17 @@
    "model": "E View",
    "modelKey": "e view",
    "units": 6,
-   "rank": 96,
+   "rank": 101,
+   "versions": 1
+  },
+  {
+   "seg": "pickups",
+   "brand": "Foton",
+   "brandKey": "foton",
+   "model": "Eview Connect 7",
+   "modelKey": "eview connect 7",
+   "units": 6,
+   "rank": 102,
    "versions": 1
   },
   {
@@ -2187,66 +2267,6 @@
    "model": "Ewonder",
    "modelKey": "ewonder",
    "units": 6,
-   "rank": 97,
-   "versions": 1
-  },
-  {
-   "seg": "pickups",
-   "brand": "JAC",
-   "brandKey": "jac",
-   "model": "Hfc 1037 D 3 Kst",
-   "modelKey": "hfc 1037 d 3 kst",
-   "units": 5,
-   "rank": 98,
-   "versions": 1
-  },
-  {
-   "seg": "pickups",
-   "brand": "JMC",
-   "brandKey": "jmc",
-   "model": "Vigus",
-   "modelKey": "vigus",
-   "units": 5,
-   "rank": 99,
-   "versions": 1
-  },
-  {
-   "seg": "pickups",
-   "brand": "JMC",
-   "brandKey": "jmc",
-   "model": "N Tour Swb JX 5045 Xxytdal 6",
-   "modelKey": "n tour swb jx 5045 xxytdal 6",
-   "units": 5,
-   "rank": 100,
-   "versions": 1
-  },
-  {
-   "seg": "pickups",
-   "brand": "JMC",
-   "brandKey": "jmc",
-   "model": "Grand Avenue Offroad",
-   "modelKey": "grand avenue offroad",
-   "units": 5,
-   "rank": 101,
-   "versions": 2
-  },
-  {
-   "seg": "pickups",
-   "brand": "RAM",
-   "brandKey": "ram",
-   "model": "Rampage RT",
-   "modelKey": "rampage rt",
-   "units": 5,
-   "rank": 102,
-   "versions": 1
-  },
-  {
-   "seg": "pickups",
-   "brand": "RAM",
-   "brandKey": "ram",
-   "model": "2500",
-   "modelKey": "2500",
-   "units": 5,
    "rank": 103,
    "versions": 1
   },
@@ -2262,22 +2282,42 @@
   },
   {
    "seg": "pickups",
-   "brand": "Citroen",
-   "brandKey": "citroen",
-   "model": "Berlingo V Ctrl",
-   "modelKey": "berlingo v ctrl",
+   "brand": "JMC",
+   "brandKey": "jmc",
+   "model": "Vigus",
+   "modelKey": "vigus",
    "units": 5,
    "rank": 105,
-   "versions": 2
+   "versions": 1
   },
   {
    "seg": "pickups",
-   "brand": "Foton",
-   "brandKey": "foton",
-   "model": "Eview Connect 7",
-   "modelKey": "eview connect 7",
+   "brand": "JMC",
+   "brandKey": "jmc",
+   "model": "N Tour Swb JX 5045 Xxytdal 6",
+   "modelKey": "n tour swb jx 5045 xxytdal 6",
    "units": 5,
    "rank": 106,
+   "versions": 1
+  },
+  {
+   "seg": "pickups",
+   "brand": "RAM",
+   "brandKey": "ram",
+   "model": "2500",
+   "modelKey": "2500",
+   "units": 5,
+   "rank": 107,
+   "versions": 1
+  },
+  {
+   "seg": "pickups",
+   "brand": "JAC",
+   "brandKey": "jac",
+   "model": "Hfc 1037 D 3 Kst",
+   "modelKey": "hfc 1037 d 3 kst",
+   "units": 5,
+   "rank": 108,
    "versions": 1
   },
   {
@@ -2287,7 +2327,17 @@
    "model": "Eview Connect 8",
    "modelKey": "eview connect 8",
    "units": 5,
-   "rank": 107,
+   "rank": 109,
+   "versions": 1
+  },
+  {
+   "seg": "pickups",
+   "brand": "Maxus",
+   "brandKey": "maxus",
+   "model": "Edeliver 3 Lwb",
+   "modelKey": "edeliver 3 lwb",
+   "units": 4,
+   "rank": 110,
    "versions": 1
   },
   {
@@ -2297,18 +2347,18 @@
    "model": "Sch 5020 Xxyd",
    "modelKey": "sch 5020 xxyd",
    "units": 4,
-   "rank": 108,
+   "rank": 111,
    "versions": 1
   },
   {
    "seg": "pickups",
-   "brand": "Keyton",
-   "brandKey": "keyton",
-   "model": "Q 2 Box",
-   "modelKey": "q 2 box",
+   "brand": "GWM",
+   "brandKey": "gwm",
+   "model": "Wingle 7",
+   "modelKey": "wingle 7",
    "units": 4,
-   "rank": 109,
-   "versions": 1
+   "rank": 112,
+   "versions": 2
   },
   {
    "seg": "pickups",
@@ -2317,17 +2367,7 @@
    "model": "Citroen Jumpy",
    "modelKey": "citroen jumpy",
    "units": 4,
-   "rank": 110,
-   "versions": 1
-  },
-  {
-   "seg": "pickups",
-   "brand": "Mercedes-Benz",
-   "brandKey": "mercedesbenz",
-   "model": "Vito Tourer 116 Cdi",
-   "modelKey": "vito tourer 116 cdi",
-   "units": 3,
-   "rank": 111,
+   "rank": 113,
    "versions": 1
   },
   {
@@ -2337,7 +2377,7 @@
    "model": "Deliver 9 L 3 H 2",
    "modelKey": "deliver 9 l 3 h 2",
    "units": 3,
-   "rank": 112,
+   "rank": 114,
    "versions": 1
   },
   {
@@ -2347,7 +2387,7 @@
    "model": "Deliver 9 L 3 H 3",
    "modelKey": "deliver 9 l 3 h 3",
    "units": 3,
-   "rank": 113,
+   "rank": 115,
    "versions": 1
   },
   {
@@ -2357,7 +2397,7 @@
    "model": "Rifter 16 H",
    "modelKey": "rifter 16 h",
    "units": 3,
-   "rank": 114,
+   "rank": 116,
    "versions": 1
   },
   {
@@ -2367,7 +2407,7 @@
    "model": "Boxer L 2 H 2",
    "modelKey": "boxer l 2 h 2",
    "units": 3,
-   "rank": 115,
+   "rank": 117,
    "versions": 1
   },
   {
@@ -2377,7 +2417,7 @@
    "model": "Boxer FT 40 L 4 H 2",
    "modelKey": "boxer ft 40 l 4 h 2",
    "units": 3,
-   "rank": 116,
+   "rank": 118,
    "versions": 1
   },
   {
@@ -2387,7 +2427,37 @@
    "model": "Boxer FT 35 L 2 H 2 Hdi 130",
    "modelKey": "boxer ft 35 l 2 h 2 hdi 130",
    "units": 3,
-   "rank": 117,
+   "rank": 119,
+   "versions": 1
+  },
+  {
+   "seg": "pickups",
+   "brand": "Mercedes-Benz",
+   "brandKey": "mercedesbenz",
+   "model": "Vito Tourer 116 Cdi",
+   "modelKey": "vito tourer 116 cdi",
+   "units": 3,
+   "rank": 120,
+   "versions": 1
+  },
+  {
+   "seg": "pickups",
+   "brand": "Iveco",
+   "brandKey": "iveco",
+   "model": "Daily 30160 A",
+   "modelKey": "daily 30160 a",
+   "units": 3,
+   "rank": 121,
+   "versions": 1
+  },
+  {
+   "seg": "pickups",
+   "brand": "Foton",
+   "brandKey": "foton",
+   "model": "View EU V",
+   "modelKey": "view eu v",
+   "units": 3,
+   "rank": 122,
    "versions": 1
   },
   {
@@ -2397,37 +2467,17 @@
    "model": "H 1 Staria",
    "modelKey": "h 1 staria",
    "units": 3,
-   "rank": 118,
+   "rank": 123,
    "versions": 2
   },
   {
    "seg": "pickups",
-   "brand": "Iveco",
-   "brandKey": "iveco",
-   "model": "Daily 30160 A",
-   "modelKey": "daily 30160 a",
-   "units": 3,
-   "rank": 119,
-   "versions": 1
-  },
-  {
-   "seg": "pickups",
-   "brand": "GWM",
-   "brandKey": "gwm",
-   "model": "Wingle 7",
-   "modelKey": "wingle 7",
-   "units": 3,
-   "rank": 120,
-   "versions": 2
-  },
-  {
-   "seg": "pickups",
-   "brand": "Foton",
-   "brandKey": "foton",
-   "model": "View EU V",
-   "modelKey": "view eu v",
-   "units": 3,
-   "rank": 121,
+   "brand": "Maxus",
+   "brandKey": "maxus",
+   "model": "T 70",
+   "modelKey": "t 70",
+   "units": 2,
+   "rank": 124,
    "versions": 1
   },
   {
@@ -2437,17 +2487,7 @@
    "model": "BT 50",
    "modelKey": "bt 50",
    "units": 2,
-   "rank": 122,
-   "versions": 1
-  },
-  {
-   "seg": "pickups",
-   "brand": "Mercedes-Benz",
-   "brandKey": "mercedesbenz",
-   "model": "515 Cdi F 4325",
-   "modelKey": "515 cdi f 4325",
-   "units": 2,
-   "rank": 123,
+   "rank": 125,
    "versions": 1
   },
   {
@@ -2457,17 +2497,27 @@
    "model": "Super",
    "modelKey": "super",
    "units": 2,
-   "rank": 124,
+   "rank": 126,
    "versions": 1
   },
   {
    "seg": "pickups",
-   "brand": "Peugeot",
-   "brandKey": "peugeot",
-   "model": "Boxer L 4 H 2",
-   "modelKey": "boxer l 4 h 2",
+   "brand": "Mercedes-Benz",
+   "brandKey": "mercedesbenz",
+   "model": "Esprinter",
+   "modelKey": "esprinter",
    "units": 2,
-   "rank": 125,
+   "rank": 127,
+   "versions": 1
+  },
+  {
+   "seg": "pickups",
+   "brand": "Mercedes-Benz",
+   "brandKey": "mercedesbenz",
+   "model": "515 Cdi F 4325",
+   "modelKey": "515 cdi f 4325",
+   "units": 2,
+   "rank": 128,
    "versions": 1
   },
   {
@@ -2477,7 +2527,27 @@
    "model": "Daily 55170",
    "modelKey": "daily 55170",
    "units": 2,
-   "rank": 126,
+   "rank": 129,
+   "versions": 1
+  },
+  {
+   "seg": "pickups",
+   "brand": "Iveco",
+   "brandKey": "iveco",
+   "model": "Daily 50 C 15 H V",
+   "modelKey": "daily 50 c 15 h v",
+   "units": 2,
+   "rank": 130,
+   "versions": 1
+  },
+  {
+   "seg": "pickups",
+   "brand": "JAC",
+   "brandKey": "jac",
+   "model": "Sunray Pro",
+   "modelKey": "sunray pro",
+   "units": 2,
+   "rank": 131,
    "versions": 1
   },
   {
@@ -2487,77 +2557,7 @@
    "model": "EC 31",
    "modelKey": "ec 31",
    "units": 2,
-   "rank": 127,
-   "versions": 1
-  },
-  {
-   "seg": "pickups",
-   "brand": "BYD",
-   "brandKey": "byd",
-   "model": "T 3",
-   "modelKey": "t 3",
-   "units": 1,
-   "rank": 128,
-   "versions": 1
-  },
-  {
-   "seg": "pickups",
-   "brand": "JAC",
-   "brandKey": "jac",
-   "model": "Sunray Pro",
-   "modelKey": "sunray pro",
-   "units": 1,
-   "rank": 129,
-   "versions": 1
-  },
-  {
-   "seg": "pickups",
-   "brand": "Victory",
-   "brandKey": "victory",
-   "model": "Sch 1030 Sbev",
-   "modelKey": "sch 1030 sbev",
-   "units": 1,
-   "rank": 130,
-   "versions": 1
-  },
-  {
-   "seg": "pickups",
-   "brand": "Changan",
-   "brandKey": "changan",
-   "model": "Star",
-   "modelKey": "star",
-   "units": 1,
-   "rank": 131,
-   "versions": 1
-  },
-  {
-   "seg": "pickups",
-   "brand": "RAM",
-   "brandKey": "ram",
-   "model": "1500 Rho",
-   "modelKey": "1500 rho",
-   "units": 1,
    "rank": 132,
-   "versions": 1
-  },
-  {
-   "seg": "pickups",
-   "brand": "Mercedes-Benz",
-   "brandKey": "mercedesbenz",
-   "model": "Esprinter 414",
-   "modelKey": "esprinter 414",
-   "units": 1,
-   "rank": 133,
-   "versions": 1
-  },
-  {
-   "seg": "pickups",
-   "brand": "Maxus",
-   "brandKey": "maxus",
-   "model": "Edeliver 3 Lwb",
-   "modelKey": "edeliver 3 lwb",
-   "units": 1,
-   "rank": 134,
    "versions": 1
   },
   {
@@ -2567,7 +2567,7 @@
    "model": "Edeliver 3 Chassis",
    "modelKey": "edeliver 3 chassis",
    "units": 1,
-   "rank": 135,
+   "rank": 133,
    "versions": 1
   },
   {
@@ -2577,7 +2577,7 @@
    "model": "T 90",
    "modelKey": "t 90",
    "units": 1,
-   "rank": 136,
+   "rank": 134,
    "versions": 1
   },
   {
@@ -2587,7 +2587,57 @@
    "model": "Terron 9",
    "modelKey": "terron 9",
    "units": 1,
+   "rank": 135,
+   "versions": 1
+  },
+  {
+   "seg": "pickups",
+   "brand": "BYD",
+   "brandKey": "byd",
+   "model": "T 3",
+   "modelKey": "t 3",
+   "units": 1,
+   "rank": 136,
+   "versions": 1
+  },
+  {
+   "seg": "pickups",
+   "brand": "Geely-Riddara",
+   "brandKey": "riddara",
+   "model": "RD 6 Eco 55",
+   "modelKey": "rd 6 eco 55",
+   "units": 1,
    "rank": 137,
+   "versions": 1
+  },
+  {
+   "seg": "pickups",
+   "brand": "Changan",
+   "brandKey": "changan",
+   "model": "Star",
+   "modelKey": "star",
+   "units": 1,
+   "rank": 138,
+   "versions": 1
+  },
+  {
+   "seg": "pickups",
+   "brand": "Victory",
+   "brandKey": "victory",
+   "model": "Sch 1030 Sbev",
+   "modelKey": "sch 1030 sbev",
+   "units": 1,
+   "rank": 139,
+   "versions": 1
+  },
+  {
+   "seg": "pickups",
+   "brand": "RAM",
+   "brandKey": "ram",
+   "model": "1500 Rho",
+   "modelKey": "1500 rho",
+   "units": 1,
+   "rank": 140,
    "versions": 1
   },
   {
@@ -2597,7 +2647,7 @@
    "model": "Z 9 D",
    "modelKey": "z 9 d",
    "units": 1,
-   "rank": 138,
+   "rank": 141,
    "versions": 1
   },
   {
@@ -2607,7 +2657,27 @@
    "model": "Z 9 N",
    "modelKey": "z 9 n",
    "units": 1,
-   "rank": 139,
+   "rank": 142,
+   "versions": 1
+  },
+  {
+   "seg": "pickups",
+   "brand": "Mercedes-Benz",
+   "brandKey": "mercedesbenz",
+   "model": "Esprinter 414",
+   "modelKey": "esprinter 414",
+   "units": 1,
+   "rank": 143,
+   "versions": 1
+  },
+  {
+   "seg": "pickups",
+   "brand": "Nissan",
+   "brandKey": "nissan",
+   "model": "Frontier Pro",
+   "modelKey": "frontier pro",
+   "units": 1,
+   "rank": 144,
    "versions": 1
   },
   {
@@ -2617,7 +2687,7 @@
    "model": "Daily 30130",
    "modelKey": "daily 30130",
    "units": 1,
-   "rank": 140,
+   "rank": 145,
    "versions": 1
   },
   {
@@ -2627,7 +2697,7 @@
    "model": "Daily 45170",
    "modelKey": "daily 45170",
    "units": 1,
-   "rank": 141,
+   "rank": 146,
    "versions": 1
   },
   {
@@ -2637,7 +2707,7 @@
    "model": "EC 35",
    "modelKey": "ec 35",
    "units": 1,
-   "rank": 142,
+   "rank": 147,
    "versions": 1
   },
   {
@@ -2647,7 +2717,7 @@
    "model": "View",
    "modelKey": "view",
    "units": 1,
-   "rank": 143,
+   "rank": 148,
    "versions": 1
   },
   {
@@ -2657,7 +2727,7 @@
    "model": "E Toano",
    "modelKey": "e toano",
    "units": 1,
-   "rank": 144,
+   "rank": 149,
    "versions": 1
   },
   {
@@ -2667,7 +2737,7 @@
    "model": "Toano Minibus Techo Alto",
    "modelKey": "toano minibus techo alto",
    "units": 1,
-   "rank": 145,
+   "rank": 150,
    "versions": 1
   },
   {
@@ -2677,7 +2747,7 @@
    "model": "Etunland",
    "modelKey": "etunland",
    "units": 1,
-   "rank": 146,
+   "rank": 151,
    "versions": 1
   },
   {
@@ -2687,7 +2757,7 @@
    "model": "TM 2 Box Reefer 18 C",
    "modelKey": "tm 2 box reefer 18 c",
    "units": 1,
-   "rank": 147,
+   "rank": 152,
    "versions": 1
   },
   {
@@ -2696,7 +2766,7 @@
    "brandKey": "byd",
    "model": "Yuan Pro",
    "modelKey": "yuan pro",
-   "units": 3581,
+   "units": 3751,
    "rank": 1,
    "versions": 3
   },
@@ -2706,9 +2776,19 @@
    "brandKey": "chevrolet",
    "model": "Spark Euv",
    "modelKey": "spark euv",
-   "units": 1316,
+   "units": 1432,
    "rank": 2,
    "versions": 1
+  },
+  {
+   "seg": "suvs",
+   "brand": "Omoda",
+   "brandKey": "omodajaecoo",
+   "model": "Omoda",
+   "modelKey": "omoda",
+   "units": 984,
+   "rank": 3,
+   "versions": 3
   },
   {
    "seg": "suvs",
@@ -2716,8 +2796,8 @@
    "brandKey": "jetour",
    "model": "X 70",
    "modelKey": "x 70",
-   "units": 897,
-   "rank": 3,
+   "units": 935,
+   "rank": 4,
    "versions": 3
   },
   {
@@ -2726,8 +2806,8 @@
    "brandKey": "dongfeng",
    "model": "Vigo Pro",
    "modelKey": "vigo pro",
-   "units": 864,
-   "rank": 4,
+   "units": 902,
+   "rank": 5,
    "versions": 2
   },
   {
@@ -2736,29 +2816,9 @@
    "brandKey": "omodajaecoo",
    "model": "Omoda 5",
    "modelKey": "omoda 5",
-   "units": 863,
-   "rank": 5,
-   "versions": 5
-  },
-  {
-   "seg": "suvs",
-   "brand": "Omoda",
-   "brandKey": "omodajaecoo",
-   "model": "Omoda",
-   "modelKey": "omoda",
-   "units": 814,
+   "units": 890,
    "rank": 6,
-   "versions": 3
-  },
-  {
-   "seg": "suvs",
-   "brand": "Chery",
-   "brandKey": "chery",
-   "model": "Tiggo 2",
-   "modelKey": "tiggo 2",
-   "units": 784,
-   "rank": 7,
-   "versions": 3
+   "versions": 5
   },
   {
    "seg": "suvs",
@@ -2766,39 +2826,19 @@
    "brandKey": "chevrolet",
    "model": "Captiva",
    "modelKey": "captiva",
-   "units": 754,
+   "units": 875,
+   "rank": 7,
+   "versions": 4
+  },
+  {
+   "seg": "suvs",
+   "brand": "Chery",
+   "brandKey": "chery",
+   "model": "Tiggo 2",
+   "modelKey": "tiggo 2",
+   "units": 819,
    "rank": 8,
-   "versions": 4
-  },
-  {
-   "seg": "suvs",
-   "brand": "Toyota",
-   "brandKey": "toyota",
-   "model": "Yaris Cross",
-   "modelKey": "yaris cross",
-   "units": 677,
-   "rank": 9,
-   "versions": 2
-  },
-  {
-   "seg": "suvs",
-   "brand": "Suzuki",
-   "brandKey": "suzuki",
-   "model": "Fronx",
-   "modelKey": "fronx",
-   "units": 616,
-   "rank": 10,
-   "versions": 4
-  },
-  {
-   "seg": "suvs",
-   "brand": "Geely",
-   "brandKey": "geely",
-   "model": "EX 5 Max",
-   "modelKey": "ex 5 max",
-   "units": 613,
-   "rank": 11,
-   "versions": 1
+   "versions": 3
   },
   {
    "seg": "suvs",
@@ -2806,9 +2846,39 @@
    "brandKey": "gwm",
    "model": "Ora 5",
    "modelKey": "ora 5",
-   "units": 600,
-   "rank": 12,
+   "units": 798,
+   "rank": 9,
    "versions": 2
+  },
+  {
+   "seg": "suvs",
+   "brand": "Toyota",
+   "brandKey": "toyota",
+   "model": "Yaris Cross",
+   "modelKey": "yaris cross",
+   "units": 764,
+   "rank": 10,
+   "versions": 2
+  },
+  {
+   "seg": "suvs",
+   "brand": "Geely",
+   "brandKey": "geely",
+   "model": "EX 5 Max",
+   "modelKey": "ex 5 max",
+   "units": 661,
+   "rank": 11,
+   "versions": 1
+  },
+  {
+   "seg": "suvs",
+   "brand": "Suzuki",
+   "brandKey": "suzuki",
+   "model": "Fronx",
+   "modelKey": "fronx",
+   "units": 624,
+   "rank": 12,
+   "versions": 4
   },
   {
    "seg": "suvs",
@@ -2816,9 +2886,19 @@
    "brandKey": "gacmotor",
    "model": "Aion V Plus",
    "modelKey": "aion v plus",
-   "units": 512,
+   "units": 613,
    "rank": 13,
    "versions": 1
+  },
+  {
+   "seg": "suvs",
+   "brand": "BYD",
+   "brandKey": "byd",
+   "model": "Yuan Plus",
+   "modelKey": "yuan plus",
+   "units": 578,
+   "rank": 14,
+   "versions": 2
   },
   {
    "seg": "suvs",
@@ -2826,8 +2906,8 @@
    "brandKey": "jetour",
    "model": "X 50",
    "modelKey": "x 50",
-   "units": 511,
-   "rank": 14,
+   "units": 535,
+   "rank": 15,
    "versions": 2
   },
   {
@@ -2836,8 +2916,8 @@
    "brandKey": "volkswagen",
    "model": "Tera",
    "modelKey": "tera",
-   "units": 474,
-   "rank": 15,
+   "units": 535,
+   "rank": 16,
    "versions": 3
   },
   {
@@ -2846,39 +2926,9 @@
    "brandKey": "toyota",
    "model": "Corolla Cross",
    "modelKey": "corolla cross",
-   "units": 408,
-   "rank": 16,
-   "versions": 3
-  },
-  {
-   "seg": "suvs",
-   "brand": "Nissan",
-   "brandKey": "nissan",
-   "model": "Kicks",
-   "modelKey": "kicks",
-   "units": 391,
+   "units": 457,
    "rank": 17,
-   "versions": 7
-  },
-  {
-   "seg": "suvs",
-   "brand": "BYD",
-   "brandKey": "byd",
-   "model": "Yuan Plus",
-   "modelKey": "yuan plus",
-   "units": 358,
-   "rank": 18,
-   "versions": 2
-  },
-  {
-   "seg": "suvs",
-   "brand": "Geely",
-   "brandKey": "geely",
-   "model": "EX 5 Pro",
-   "modelKey": "ex 5 pro",
-   "units": 357,
-   "rank": 19,
-   "versions": 1
+   "versions": 3
   },
   {
    "seg": "suvs",
@@ -2886,9 +2936,19 @@
    "brandKey": "gacmotor",
    "model": "Aion V Max",
    "modelKey": "aion v max",
-   "units": 345,
-   "rank": 20,
+   "units": 439,
+   "rank": 18,
    "versions": 1
+  },
+  {
+   "seg": "suvs",
+   "brand": "Nissan",
+   "brandKey": "nissan",
+   "model": "Kicks",
+   "modelKey": "kicks",
+   "units": 422,
+   "rank": 19,
+   "versions": 7
   },
   {
    "seg": "suvs",
@@ -2896,9 +2956,29 @@
    "brandKey": "volkswagen",
    "model": "Tcross",
    "modelKey": "tcross",
-   "units": 318,
-   "rank": 21,
+   "units": 370,
+   "rank": 20,
    "versions": 5
+  },
+  {
+   "seg": "suvs",
+   "brand": "Geely",
+   "brandKey": "geely",
+   "model": "EX 5 Pro",
+   "modelKey": "ex 5 pro",
+   "units": 365,
+   "rank": 21,
+   "versions": 1
+  },
+  {
+   "seg": "suvs",
+   "brand": "Jaecoo",
+   "brandKey": "omodajaecoo",
+   "model": "Jaecoo 5",
+   "modelKey": "jaecoo 5",
+   "units": 351,
+   "rank": 22,
+   "versions": 2
   },
   {
    "seg": "suvs",
@@ -2906,8 +2986,8 @@
    "brandKey": "volkswagen",
    "model": "Nivus",
    "modelKey": "nivus",
-   "units": 302,
-   "rank": 22,
+   "units": 312,
+   "rank": 23,
    "versions": 6
   },
   {
@@ -2916,8 +2996,38 @@
    "brandKey": "byd",
    "model": "Song Plus",
    "modelKey": "song plus",
-   "units": 293,
-   "rank": 23,
+   "units": 307,
+   "rank": 24,
+   "versions": 3
+  },
+  {
+   "seg": "suvs",
+   "brand": "Deepal",
+   "brandKey": "deepal",
+   "model": "S 5",
+   "modelKey": "s 5",
+   "units": 295,
+   "rank": 25,
+   "versions": 2
+  },
+  {
+   "seg": "suvs",
+   "brand": "Chery",
+   "brandKey": "chery",
+   "model": "Tiggo 4",
+   "modelKey": "tiggo 4",
+   "units": 292,
+   "rank": 26,
+   "versions": 2
+  },
+  {
+   "seg": "suvs",
+   "brand": "MG",
+   "brandKey": "mg",
+   "model": "S 5",
+   "modelKey": "s 5",
+   "units": 283,
+   "rank": 27,
    "versions": 3
   },
   {
@@ -2927,46 +3037,6 @@
    "model": "Q 05",
    "modelKey": "q 05",
    "units": 278,
-   "rank": 24,
-   "versions": 2
-  },
-  {
-   "seg": "suvs",
-   "brand": "Chery",
-   "brandKey": "chery",
-   "model": "Tiggo 4",
-   "modelKey": "tiggo 4",
-   "units": 273,
-   "rank": 25,
-   "versions": 2
-  },
-  {
-   "seg": "suvs",
-   "brand": "MG",
-   "brandKey": "mg",
-   "model": "S 5",
-   "modelKey": "s 5",
-   "units": 265,
-   "rank": 26,
-   "versions": 3
-  },
-  {
-   "seg": "suvs",
-   "brand": "Deepal",
-   "brandKey": "deepal",
-   "model": "S 5",
-   "modelKey": "s 5",
-   "units": 252,
-   "rank": 27,
-   "versions": 2
-  },
-  {
-   "seg": "suvs",
-   "brand": "Jaecoo",
-   "brandKey": "omodajaecoo",
-   "model": "Jaecoo 5",
-   "modelKey": "jaecoo 5",
-   "units": 251,
    "rank": 28,
    "versions": 2
   },
@@ -2976,28 +3046,8 @@
    "brandKey": "ford",
    "model": "Territory",
    "modelKey": "territory",
-   "units": 247,
+   "units": 270,
    "rank": 29,
-   "versions": 1
-  },
-  {
-   "seg": "suvs",
-   "brand": "Hyundai",
-   "brandKey": "hyundai",
-   "model": "Creta",
-   "modelKey": "creta",
-   "units": 220,
-   "rank": 30,
-   "versions": 2
-  },
-  {
-   "seg": "suvs",
-   "brand": "Volkswagen",
-   "brandKey": "volkswagen",
-   "model": "Tera Trend",
-   "modelKey": "tera trend",
-   "units": 215,
-   "rank": 31,
    "versions": 1
   },
   {
@@ -3006,9 +3056,39 @@
    "brandKey": "chevrolet",
    "model": "Groove",
    "modelKey": "groove",
-   "units": 209,
-   "rank": 32,
+   "units": 252,
+   "rank": 30,
    "versions": 4
+  },
+  {
+   "seg": "suvs",
+   "brand": "Volkswagen",
+   "brandKey": "volkswagen",
+   "model": "Tera Trend",
+   "modelKey": "tera trend",
+   "units": 244,
+   "rank": 31,
+   "versions": 1
+  },
+  {
+   "seg": "suvs",
+   "brand": "Hyundai",
+   "brandKey": "hyundai",
+   "model": "Creta",
+   "modelKey": "creta",
+   "units": 229,
+   "rank": 32,
+   "versions": 2
+  },
+  {
+   "seg": "suvs",
+   "brand": "Geely",
+   "brandKey": "geely",
+   "model": "EX 5 Urban",
+   "modelKey": "ex 5 urban",
+   "units": 210,
+   "rank": 33,
+   "versions": 1
   },
   {
    "seg": "suvs",
@@ -3016,8 +3096,8 @@
    "brandKey": "chevrolet",
    "model": "Sonic",
    "modelKey": "sonic",
-   "units": 193,
-   "rank": 33,
+   "units": 199,
+   "rank": 34,
    "versions": 2
   },
   {
@@ -3026,29 +3106,9 @@
    "brandKey": "chevrolet",
    "model": "Tracker",
    "modelKey": "tracker",
-   "units": 181,
-   "rank": 34,
-   "versions": 5
-  },
-  {
-   "seg": "suvs",
-   "brand": "Jetour",
-   "brandKey": "jetour",
-   "model": "T 1",
-   "modelKey": "t 1",
-   "units": 176,
+   "units": 189,
    "rank": 35,
-   "versions": 3
-  },
-  {
-   "seg": "suvs",
-   "brand": "GAC",
-   "brandKey": "gacmotor",
-   "model": "Aion V",
-   "modelKey": "aion v",
-   "units": 167,
-   "rank": 36,
-   "versions": 1
+   "versions": 5
   },
   {
    "seg": "suvs",
@@ -3056,7 +3116,17 @@
    "brandKey": "toyota",
    "model": "BZ 4 X",
    "modelKey": "bz 4 x",
-   "units": 165,
+   "units": 181,
+   "rank": 36,
+   "versions": 3
+  },
+  {
+   "seg": "suvs",
+   "brand": "Jetour",
+   "brandKey": "jetour",
+   "model": "T 1",
+   "modelKey": "t 1",
+   "units": 177,
    "rank": 37,
    "versions": 3
   },
@@ -3066,9 +3136,19 @@
    "brandKey": "nissan",
    "model": "Magnite",
    "modelKey": "magnite",
-   "units": 165,
+   "units": 175,
    "rank": 38,
    "versions": 4
+  },
+  {
+   "seg": "suvs",
+   "brand": "GAC",
+   "brandKey": "gacmotor",
+   "model": "Aion V",
+   "modelKey": "aion v",
+   "units": 167,
+   "rank": 39,
+   "versions": 1
   },
   {
    "seg": "suvs",
@@ -3076,38 +3156,8 @@
    "brandKey": "renault",
    "model": "Kardian",
    "modelKey": "kardian",
-   "units": 156,
-   "rank": 39,
-   "versions": 2
-  },
-  {
-   "seg": "suvs",
-   "brand": "Chery",
-   "brandKey": "chery",
-   "model": "Tiggo 7 Pro",
-   "modelKey": "tiggo 7 pro",
-   "units": 143,
+   "units": 165,
    "rank": 40,
-   "versions": 3
-  },
-  {
-   "seg": "suvs",
-   "brand": "Volkswagen",
-   "brandKey": "volkswagen",
-   "model": "Tiguan",
-   "modelKey": "tiguan",
-   "units": 143,
-   "rank": 41,
-   "versions": 4
-  },
-  {
-   "seg": "suvs",
-   "brand": "Leapmotor",
-   "brandKey": "leapmotor",
-   "model": "B 10",
-   "modelKey": "b 10",
-   "units": 137,
-   "rank": 42,
    "versions": 2
   },
   {
@@ -3116,19 +3166,39 @@
    "brandKey": "honda",
    "model": "Wrv",
    "modelKey": "wrv",
-   "units": 137,
-   "rank": 43,
+   "units": 158,
+   "rank": 41,
    "versions": 2
   },
   {
    "seg": "suvs",
-   "brand": "Dongfeng Forthing",
-   "brandKey": "dongfeng",
-   "model": "Friday",
-   "modelKey": "friday",
-   "units": 133,
+   "brand": "Chery",
+   "brandKey": "chery",
+   "model": "Tiggo 7 Pro",
+   "modelKey": "tiggo 7 pro",
+   "units": 158,
+   "rank": 42,
+   "versions": 3
+  },
+  {
+   "seg": "suvs",
+   "brand": "Volkswagen",
+   "brandKey": "volkswagen",
+   "model": "Tiguan",
+   "modelKey": "tiguan",
+   "units": 147,
+   "rank": 43,
+   "versions": 4
+  },
+  {
+   "seg": "suvs",
+   "brand": "Leapmotor",
+   "brandKey": "leapmotor",
+   "model": "B 10",
+   "modelKey": "b 10",
+   "units": 146,
    "rank": 44,
-   "versions": 1
+   "versions": 2
   },
   {
    "seg": "suvs",
@@ -3136,37 +3206,37 @@
    "brandKey": "soueast",
    "model": "S 06",
    "modelKey": "s 06",
-   "units": 130,
+   "units": 143,
    "rank": 45,
    "versions": 3
   },
   {
    "seg": "suvs",
-   "brand": "Renault",
-   "brandKey": "renault",
-   "model": "Duster",
-   "modelKey": "duster",
-   "units": 125,
+   "brand": "Nevo",
+   "brandKey": "nevo",
+   "model": "Q 05",
+   "modelKey": "q 05",
+   "units": 142,
    "rank": 46,
-   "versions": 4
+   "versions": 3
   },
   {
    "seg": "suvs",
-   "brand": "Volkswagen",
-   "brandKey": "volkswagen",
-   "model": "Taos",
-   "modelKey": "taos",
-   "units": 121,
+   "brand": "Toyota",
+   "brandKey": "toyota",
+   "model": "Rav 4",
+   "modelKey": "rav 4",
+   "units": 141,
    "rank": 47,
-   "versions": 4
+   "versions": 10
   },
   {
    "seg": "suvs",
-   "brand": "Geely",
-   "brandKey": "geely",
-   "model": "EX 5 Urban",
-   "modelKey": "ex 5 urban",
-   "units": 113,
+   "brand": "Dongfeng Forthing",
+   "brandKey": "dongfeng",
+   "model": "Friday",
+   "modelKey": "friday",
+   "units": 141,
    "rank": 48,
    "versions": 1
   },
@@ -3176,18 +3246,38 @@
    "brandKey": "changan",
    "model": "CS 55",
    "modelKey": "cs 55",
-   "units": 110,
+   "units": 137,
    "rank": 49,
    "versions": 2
   },
   {
    "seg": "suvs",
-   "brand": "Fiat",
-   "brandKey": "fiat",
-   "model": "Pulse",
-   "modelKey": "pulse",
-   "units": 108,
+   "brand": "Renault",
+   "brandKey": "renault",
+   "model": "Duster",
+   "modelKey": "duster",
+   "units": 136,
    "rank": 50,
+   "versions": 4
+  },
+  {
+   "seg": "suvs",
+   "brand": "Volkswagen",
+   "brandKey": "volkswagen",
+   "model": "Taos",
+   "modelKey": "taos",
+   "units": 127,
+   "rank": 51,
+   "versions": 4
+  },
+  {
+   "seg": "suvs",
+   "brand": "Bestune",
+   "brandKey": "bestune",
+   "model": "Joy",
+   "modelKey": "joy",
+   "units": 121,
+   "rank": 52,
    "versions": 3
   },
   {
@@ -3196,19 +3286,29 @@
    "brandKey": "nissan",
    "model": "Xtrail",
    "modelKey": "xtrail",
-   "units": 106,
-   "rank": 51,
+   "units": 117,
+   "rank": 53,
    "versions": 3
   },
   {
    "seg": "suvs",
-   "brand": "Toyota",
-   "brandKey": "toyota",
-   "model": "Rav 4",
-   "modelKey": "rav 4",
+   "brand": "Fiat",
+   "brandKey": "fiat",
+   "model": "Pulse",
+   "modelKey": "pulse",
+   "units": 113,
+   "rank": 54,
+   "versions": 3
+  },
+  {
+   "seg": "suvs",
+   "brand": "GWM",
+   "brandKey": "gwm",
+   "model": "Haval H 6",
+   "modelKey": "haval h 6",
    "units": 104,
-   "rank": 52,
-   "versions": 9
+   "rank": 55,
+   "versions": 5
   },
   {
    "seg": "suvs",
@@ -3216,19 +3316,9 @@
    "brandKey": "soueast",
    "model": "S 07",
    "modelKey": "s 07",
-   "units": 99,
-   "rank": 53,
+   "units": 102,
+   "rank": 56,
    "versions": 2
-  },
-  {
-   "seg": "suvs",
-   "brand": "Bestune",
-   "brandKey": "bestune",
-   "model": "Joy",
-   "modelKey": "joy",
-   "units": 94,
-   "rank": 54,
-   "versions": 3
   },
   {
    "seg": "suvs",
@@ -3236,8 +3326,8 @@
    "brandKey": "leapmotor",
    "model": "C 10",
    "modelKey": "c 10",
-   "units": 92,
-   "rank": 55,
+   "units": 100,
+   "rank": 57,
    "versions": 2
   },
   {
@@ -3246,29 +3336,9 @@
    "brandKey": "citroen",
    "model": "Basalt",
    "modelKey": "basalt",
-   "units": 91,
-   "rank": 56,
-   "versions": 3
-  },
-  {
-   "seg": "suvs",
-   "brand": "Renault",
-   "brandKey": "renault",
-   "model": "Kardian Premiere Edition",
-   "modelKey": "kardian premiere edition",
-   "units": 87,
-   "rank": 57,
-   "versions": 1
-  },
-  {
-   "seg": "suvs",
-   "brand": "GWM",
-   "brandKey": "gwm",
-   "model": "Haval H 6",
-   "modelKey": "haval h 6",
-   "units": 86,
+   "units": 97,
    "rank": 58,
-   "versions": 5
+   "versions": 3
   },
   {
    "seg": "suvs",
@@ -3276,9 +3346,19 @@
    "brandKey": "hyundai",
    "model": "Kona",
    "modelKey": "kona",
-   "units": 82,
+   "units": 96,
    "rank": 59,
    "versions": 4
+  },
+  {
+   "seg": "suvs",
+   "brand": "Renault",
+   "brandKey": "renault",
+   "model": "Kardian Premiere Edition",
+   "modelKey": "kardian premiere edition",
+   "units": 92,
+   "rank": 60,
+   "versions": 1
   },
   {
    "seg": "suvs",
@@ -3286,8 +3366,8 @@
    "brandKey": "peugeot",
    "model": "2008",
    "modelKey": "2008",
-   "units": 81,
-   "rank": 60,
+   "units": 90,
+   "rank": 61,
    "versions": 6
   },
   {
@@ -3296,8 +3376,8 @@
    "brandKey": "renault",
    "model": "Boreal",
    "modelKey": "boreal",
-   "units": 80,
-   "rank": 61,
+   "units": 88,
+   "rank": 62,
    "versions": 2
   },
   {
@@ -3306,8 +3386,8 @@
    "brandKey": "hyundai",
    "model": "Tucson",
    "modelKey": "tucson",
-   "units": 79,
-   "rank": 62,
+   "units": 86,
+   "rank": 63,
    "versions": 5
   },
   {
@@ -3316,8 +3396,8 @@
    "brandKey": "deepal",
    "model": "S 7",
    "modelKey": "s 7",
-   "units": 76,
-   "rank": 63,
+   "units": 80,
+   "rank": 64,
    "versions": 2
   },
   {
@@ -3326,9 +3406,19 @@
    "brandKey": "jeep",
    "model": "Compass",
    "modelKey": "compass",
-   "units": 75,
-   "rank": 64,
+   "units": 77,
+   "rank": 65,
    "versions": 4
+  },
+  {
+   "seg": "suvs",
+   "brand": "Soueast",
+   "brandKey": "soueast",
+   "model": "S 08",
+   "modelKey": "s 08",
+   "units": 74,
+   "rank": 66,
+   "versions": 1
   },
   {
    "seg": "suvs",
@@ -3336,19 +3426,9 @@
    "brandKey": "bmw",
    "model": "X 1",
    "modelKey": "x 1",
-   "units": 70,
-   "rank": 65,
+   "units": 73,
+   "rank": 67,
    "versions": 2
-  },
-  {
-   "seg": "suvs",
-   "brand": "Citroen",
-   "brandKey": "citroen",
-   "model": "C 3 Aircross T 200 Shine 7",
-   "modelKey": "c 3 aircross t 200 shine 7",
-   "units": 68,
-   "rank": 66,
-   "versions": 1
   },
   {
    "seg": "suvs",
@@ -3356,8 +3436,38 @@
    "brandKey": "byd",
    "model": "Sealion",
    "modelKey": "sealion",
-   "units": 65,
-   "rank": 67,
+   "units": 70,
+   "rank": 68,
+   "versions": 1
+  },
+  {
+   "seg": "suvs",
+   "brand": "Lynk & Co",
+   "brandKey": "lynkco",
+   "model": "Lynk CO 02 Halo",
+   "modelKey": "lynk co 02 halo",
+   "units": 70,
+   "rank": 69,
+   "versions": 1
+  },
+  {
+   "seg": "suvs",
+   "brand": "Citroen",
+   "brandKey": "citroen",
+   "model": "C 3 Aircross T 200 Shine 7",
+   "modelKey": "c 3 aircross t 200 shine 7",
+   "units": 70,
+   "rank": 70,
+   "versions": 1
+  },
+  {
+   "seg": "suvs",
+   "brand": "Jeep",
+   "brandKey": "jeep",
+   "model": "Avenger",
+   "modelKey": "avenger",
+   "units": 68,
+   "rank": 71,
    "versions": 1
   },
   {
@@ -3366,18 +3476,28 @@
    "brandKey": "geely",
    "model": "GX 3 Pro",
    "modelKey": "gx 3 pro",
-   "units": 63,
-   "rank": 68,
+   "units": 64,
+   "rank": 72,
    "versions": 3
+  },
+  {
+   "seg": "suvs",
+   "brand": "BAIC",
+   "brandKey": "baic",
+   "model": "X 55 LV 3",
+   "modelKey": "x 55 lv 3",
+   "units": 64,
+   "rank": 73,
+   "versions": 1
   },
   {
    "seg": "suvs",
    "brand": "Lynk & Co",
    "brandKey": "lynkco",
-   "model": "Lynk CO 02 Halo",
-   "modelKey": "lynk co 02 halo",
+   "model": "Lynk CO 02 Pro",
+   "modelKey": "lynk co 02 pro",
    "units": 61,
-   "rank": 69,
+   "rank": 74,
    "versions": 1
   },
   {
@@ -3386,18 +3506,38 @@
    "brandKey": "chery",
    "model": "M 7 6",
    "modelKey": "m 7 6",
-   "units": 58,
-   "rank": 70,
+   "units": 59,
+   "rank": 75,
    "versions": 2
   },
   {
    "seg": "suvs",
-   "brand": "Lynk & Co",
-   "brandKey": "lynkco",
-   "model": "Lynk CO 02 Pro",
-   "modelKey": "lynk co 02 pro",
+   "brand": "BAIC",
+   "brandKey": "baic",
+   "model": "BJ 30 E",
+   "modelKey": "bj 30 e",
+   "units": 58,
+   "rank": 76,
+   "versions": 2
+  },
+  {
+   "seg": "suvs",
+   "brand": "Xpeng",
+   "brandKey": "xpeng",
+   "model": "G 6",
+   "modelKey": "g 6",
+   "units": 57,
+   "rank": 77,
+   "versions": 3
+  },
+  {
+   "seg": "suvs",
+   "brand": "BMW",
+   "brandKey": "bmw",
+   "model": "IX 3 50",
+   "modelKey": "ix 3 50",
    "units": 56,
-   "rank": 71,
+   "rank": 78,
    "versions": 1
   },
   {
@@ -3407,18 +3547,8 @@
    "model": "Mage",
    "modelKey": "mage",
    "units": 55,
-   "rank": 72,
+   "rank": 79,
    "versions": 1
-  },
-  {
-   "seg": "suvs",
-   "brand": "BAIC",
-   "brandKey": "baic",
-   "model": "BJ 30 E",
-   "modelKey": "bj 30 e",
-   "units": 52,
-   "rank": 73,
-   "versions": 2
   },
   {
    "seg": "suvs",
@@ -3426,58 +3556,18 @@
    "brandKey": "citroen",
    "model": "C 3 Aircross T 200 Shine",
    "modelKey": "c 3 aircross t 200 shine",
-   "units": 52,
-   "rank": 74,
+   "units": 54,
+   "rank": 80,
    "versions": 1
   },
   {
    "seg": "suvs",
-   "brand": "Soueast",
-   "brandKey": "soueast",
-   "model": "S 08",
-   "modelKey": "s 08",
-   "units": 50,
-   "rank": 75,
-   "versions": 1
-  },
-  {
-   "seg": "suvs",
-   "brand": "Xpeng",
-   "brandKey": "xpeng",
-   "model": "G 6",
-   "modelKey": "g 6",
-   "units": 49,
-   "rank": 76,
-   "versions": 3
-  },
-  {
-   "seg": "suvs",
-   "brand": "Geely",
-   "brandKey": "geely",
-   "model": "EX 5 Emi Max",
-   "modelKey": "ex 5 emi max",
-   "units": 49,
-   "rank": 77,
-   "versions": 1
-  },
-  {
-   "seg": "suvs",
-   "brand": "Mitsubishi",
-   "brandKey": "mitsubishi",
-   "model": "Eclipse Cross",
-   "modelKey": "eclipse cross",
-   "units": 48,
-   "rank": 78,
-   "versions": 1
-  },
-  {
-   "seg": "suvs",
-   "brand": "BMW",
-   "brandKey": "bmw",
-   "model": "IX 3 50",
-   "modelKey": "ix 3 50",
-   "units": 48,
-   "rank": 79,
+   "brand": "Jeep",
+   "brandKey": "jeep",
+   "model": "Avenger Summit Electric",
+   "modelKey": "avenger summit electric",
+   "units": 53,
+   "rank": 81,
    "versions": 1
   },
   {
@@ -3486,19 +3576,9 @@
    "brandKey": "jeep",
    "model": "Renegade",
    "modelKey": "renegade",
-   "units": 48,
-   "rank": 80,
+   "units": 51,
+   "rank": 82,
    "versions": 3
-  },
-  {
-   "seg": "suvs",
-   "brand": "Jeep",
-   "brandKey": "jeep",
-   "model": "Avenger Summit Electric",
-   "modelKey": "avenger summit electric",
-   "units": 48,
-   "rank": 81,
-   "versions": 1
   },
   {
    "seg": "suvs",
@@ -3506,9 +3586,49 @@
    "brandKey": "jetour",
    "model": "T 2",
    "modelKey": "t 2",
-   "units": 46,
-   "rank": 82,
+   "units": 51,
+   "rank": 83,
    "versions": 2
+  },
+  {
+   "seg": "suvs",
+   "brand": "Mitsubishi",
+   "brandKey": "mitsubishi",
+   "model": "Eclipse Cross",
+   "modelKey": "eclipse cross",
+   "units": 50,
+   "rank": 84,
+   "versions": 1
+  },
+  {
+   "seg": "suvs",
+   "brand": "Zeekr",
+   "brandKey": "zeekr",
+   "model": "7 X",
+   "modelKey": "7 x",
+   "units": 50,
+   "rank": 85,
+   "versions": 2
+  },
+  {
+   "seg": "suvs",
+   "brand": "Geely",
+   "brandKey": "geely",
+   "model": "EX 5 Emi Max",
+   "modelKey": "ex 5 emi max",
+   "units": 49,
+   "rank": 86,
+   "versions": 1
+  },
+  {
+   "seg": "suvs",
+   "brand": "Honda",
+   "brandKey": "honda",
+   "model": "3",
+   "modelKey": "3",
+   "units": 49,
+   "rank": 87,
+   "versions": 1
   },
   {
    "seg": "suvs",
@@ -3517,28 +3637,8 @@
    "model": "Grand Vitara",
    "modelKey": "grand vitara",
    "units": 46,
-   "rank": 83,
+   "rank": 88,
    "versions": 2
-  },
-  {
-   "seg": "suvs",
-   "brand": "Honda",
-   "brandKey": "honda",
-   "model": "3",
-   "modelKey": "3",
-   "units": 46,
-   "rank": 84,
-   "versions": 1
-  },
-  {
-   "seg": "suvs",
-   "brand": "Fiat",
-   "brandKey": "fiat",
-   "model": "Fastback Abarth",
-   "modelKey": "fastback abarth",
-   "units": 44,
-   "rank": 85,
-   "versions": 1
   },
   {
    "seg": "suvs",
@@ -3546,19 +3646,19 @@
    "brandKey": "mazda",
    "model": "CX 30",
    "modelKey": "cx 30",
-   "units": 43,
-   "rank": 86,
+   "units": 46,
+   "rank": 89,
    "versions": 3
   },
   {
    "seg": "suvs",
-   "brand": "Zeekr",
-   "brandKey": "zeekr",
-   "model": "7 X",
-   "modelKey": "7 x",
-   "units": 42,
-   "rank": 87,
-   "versions": 2
+   "brand": "Fiat",
+   "brandKey": "fiat",
+   "model": "Fastback Abarth",
+   "modelKey": "fastback abarth",
+   "units": 45,
+   "rank": 90,
+   "versions": 1
   },
   {
    "seg": "suvs",
@@ -3566,19 +3666,9 @@
    "brandKey": "bmw",
    "model": "X 3",
    "modelKey": "x 3",
-   "units": 42,
-   "rank": 88,
+   "units": 43,
+   "rank": 91,
    "versions": 3
-  },
-  {
-   "seg": "suvs",
-   "brand": "BAIC",
-   "brandKey": "baic",
-   "model": "X 55 LV 3",
-   "modelKey": "x 55 lv 3",
-   "units": 41,
-   "rank": 89,
-   "versions": 1
   },
   {
    "seg": "suvs",
@@ -3586,8 +3676,18 @@
    "brandKey": "peugeot",
    "model": "3008",
    "modelKey": "3008",
-   "units": 40,
-   "rank": 90,
+   "units": 42,
+   "rank": 92,
+   "versions": 3
+  },
+  {
+   "seg": "suvs",
+   "brand": "Hyundai",
+   "brandKey": "hyundai",
+   "model": "Elexio",
+   "modelKey": "elexio",
+   "units": 42,
+   "rank": 93,
    "versions": 3
   },
   {
@@ -3596,8 +3696,8 @@
    "brandKey": "deepal",
    "model": "G 318",
    "modelKey": "g 318",
-   "units": 39,
-   "rank": 91,
+   "units": 41,
+   "rank": 94,
    "versions": 1
   },
   {
@@ -3606,8 +3706,8 @@
    "brandKey": "bmw",
    "model": "X 3 30 E",
    "modelKey": "x 3 30 e",
-   "units": 38,
-   "rank": 92,
+   "units": 40,
+   "rank": 95,
    "versions": 1
   },
   {
@@ -3616,9 +3716,29 @@
    "brandKey": "fiat",
    "model": "Fastback",
    "modelKey": "fastback",
-   "units": 37,
-   "rank": 93,
+   "units": 40,
+   "rank": 96,
    "versions": 2
+  },
+  {
+   "seg": "suvs",
+   "brand": "Honda",
+   "brandKey": "honda",
+   "model": "Crv",
+   "modelKey": "crv",
+   "units": 39,
+   "rank": 97,
+   "versions": 1
+  },
+  {
+   "seg": "suvs",
+   "brand": "Citroen",
+   "brandKey": "citroen",
+   "model": "Basalt T 200 Shine",
+   "modelKey": "basalt t 200 shine",
+   "units": 37,
+   "rank": 98,
+   "versions": 1
   },
   {
    "seg": "suvs",
@@ -3627,7 +3747,7 @@
    "model": "Aion Y Plus",
    "modelKey": "aion y plus",
    "units": 37,
-   "rank": 94,
+   "rank": 99,
    "versions": 2
   },
   {
@@ -3637,56 +3757,6 @@
    "model": "X 3 20",
    "modelKey": "x 3 20",
    "units": 36,
-   "rank": 95,
-   "versions": 2
-  },
-  {
-   "seg": "suvs",
-   "brand": "Citroen",
-   "brandKey": "citroen",
-   "model": "Basalt T 200 Shine",
-   "modelKey": "basalt t 200 shine",
-   "units": 35,
-   "rank": 96,
-   "versions": 1
-  },
-  {
-   "seg": "suvs",
-   "brand": "Geely",
-   "brandKey": "geely",
-   "model": "EX 5 Emi Pro",
-   "modelKey": "ex 5 emi pro",
-   "units": 35,
-   "rank": 97,
-   "versions": 1
-  },
-  {
-   "seg": "suvs",
-   "brand": "Honda",
-   "brandKey": "honda",
-   "model": "Crv",
-   "modelKey": "crv",
-   "units": 34,
-   "rank": 98,
-   "versions": 1
-  },
-  {
-   "seg": "suvs",
-   "brand": "Hyundai",
-   "brandKey": "hyundai",
-   "model": "Santa FE",
-   "modelKey": "santa fe",
-   "units": 34,
-   "rank": 99,
-   "versions": 2
-  },
-  {
-   "seg": "suvs",
-   "brand": "Volvo",
-   "brandKey": "volvo",
-   "model": "EX 30",
-   "modelKey": "ex 30",
-   "units": 33,
    "rank": 100,
    "versions": 2
   },
@@ -3696,8 +3766,48 @@
    "brandKey": "byd",
    "model": "Atto 8",
    "modelKey": "atto 8",
-   "units": 31,
+   "units": 36,
    "rank": 101,
+   "versions": 2
+  },
+  {
+   "seg": "suvs",
+   "brand": "MG",
+   "brandKey": "mg",
+   "model": "MG ZS",
+   "modelKey": "mg zs",
+   "units": 36,
+   "rank": 102,
+   "versions": 3
+  },
+  {
+   "seg": "suvs",
+   "brand": "Geely",
+   "brandKey": "geely",
+   "model": "EX 5 Emi Pro",
+   "modelKey": "ex 5 emi pro",
+   "units": 35,
+   "rank": 103,
+   "versions": 1
+  },
+  {
+   "seg": "suvs",
+   "brand": "Hyundai",
+   "brandKey": "hyundai",
+   "model": "Santa FE",
+   "modelKey": "santa fe",
+   "units": 35,
+   "rank": 104,
+   "versions": 2
+  },
+  {
+   "seg": "suvs",
+   "brand": "Volvo",
+   "brandKey": "volvo",
+   "model": "EX 30",
+   "modelKey": "ex 30",
+   "units": 33,
+   "rank": 105,
    "versions": 2
   },
   {
@@ -3707,7 +3817,7 @@
    "model": "X 70 Plus",
    "modelKey": "x 70 plus",
    "units": 31,
-   "rank": 102,
+   "rank": 106,
    "versions": 1
   },
   {
@@ -3717,18 +3827,18 @@
    "model": "Dashing",
    "modelKey": "dashing",
    "units": 31,
-   "rank": 103,
+   "rank": 107,
    "versions": 2
   },
   {
    "seg": "suvs",
-   "brand": "MG",
-   "brandKey": "mg",
-   "model": "MG ZS",
-   "modelKey": "mg zs",
+   "brand": "Jaecoo",
+   "brandKey": "omodajaecoo",
+   "model": "Jaecoo 6",
+   "modelKey": "jaecoo 6",
    "units": 30,
-   "rank": 104,
-   "versions": 3
+   "rank": 108,
+   "versions": 2
   },
   {
    "seg": "suvs",
@@ -3737,28 +3847,8 @@
    "model": "Nat",
    "modelKey": "nat",
    "units": 30,
-   "rank": 105,
+   "rank": 109,
    "versions": 1
-  },
-  {
-   "seg": "suvs",
-   "brand": "Jaecoo",
-   "brandKey": "omodajaecoo",
-   "model": "Jaecoo 6",
-   "modelKey": "jaecoo 6",
-   "units": 29,
-   "rank": 106,
-   "versions": 2
-  },
-  {
-   "seg": "suvs",
-   "brand": "Suzuki",
-   "brandKey": "suzuki",
-   "model": "Jimny 5",
-   "modelKey": "jimny 5",
-   "units": 27,
-   "rank": 107,
-   "versions": 2
   },
   {
    "seg": "suvs",
@@ -3766,19 +3856,39 @@
    "brandKey": "baic",
    "model": "X 55 LV 4",
    "modelKey": "x 55 lv 4",
-   "units": 25,
-   "rank": 108,
+   "units": 30,
+   "rank": 110,
    "versions": 1
   },
   {
    "seg": "suvs",
-   "brand": "Mercedes-Benz",
-   "brandKey": "mercedesbenz",
-   "model": "Eqa 250",
-   "modelKey": "eqa 250",
-   "units": 25,
-   "rank": 109,
+   "brand": "BYD",
+   "brandKey": "byd",
+   "model": "TI 7",
+   "modelKey": "ti 7",
+   "units": 29,
+   "rank": 111,
    "versions": 1
+  },
+  {
+   "seg": "suvs",
+   "brand": "GAC",
+   "brandKey": "gacmotor",
+   "model": "Emzoom",
+   "modelKey": "emzoom",
+   "units": 29,
+   "rank": 112,
+   "versions": 3
+  },
+  {
+   "seg": "suvs",
+   "brand": "Suzuki",
+   "brandKey": "suzuki",
+   "model": "Jimny 5",
+   "modelKey": "jimny 5",
+   "units": 28,
+   "rank": 113,
+   "versions": 2
   },
   {
    "seg": "suvs",
@@ -3786,29 +3896,19 @@
    "brandKey": "ford",
    "model": "Bronco",
    "modelKey": "bronco",
-   "units": 25,
-   "rank": 110,
+   "units": 28,
+   "rank": 114,
    "versions": 3
   },
   {
    "seg": "suvs",
-   "brand": "Subaru",
-   "brandKey": "subaru",
-   "model": "Forester",
-   "modelKey": "forester",
-   "units": 25,
-   "rank": 111,
+   "brand": "Suzuki",
+   "brandKey": "suzuki",
+   "model": "Jimny",
+   "modelKey": "jimny",
+   "units": 27,
+   "rank": 115,
    "versions": 2
-  },
-  {
-   "seg": "suvs",
-   "brand": "Jetour",
-   "brandKey": "jetour",
-   "model": "G 700",
-   "modelKey": "g 700",
-   "units": 23,
-   "rank": 112,
-   "versions": 1
   },
   {
    "seg": "suvs",
@@ -3816,8 +3916,28 @@
    "brandKey": "gwm",
    "model": "Haval H 7",
    "modelKey": "haval h 7",
-   "units": 23,
-   "rank": 113,
+   "units": 27,
+   "rank": 116,
+   "versions": 2
+  },
+  {
+   "seg": "suvs",
+   "brand": "GAC",
+   "brandKey": "gacmotor",
+   "model": "GS 4 Max",
+   "modelKey": "gs 4 max",
+   "units": 27,
+   "rank": 117,
+   "versions": 1
+  },
+  {
+   "seg": "suvs",
+   "brand": "Subaru",
+   "brandKey": "subaru",
+   "model": "Forester",
+   "modelKey": "forester",
+   "units": 26,
+   "rank": 118,
    "versions": 2
   },
   {
@@ -3826,48 +3946,28 @@
    "brandKey": "citroen",
    "model": "C 3 Aircross Vti Feel",
    "modelKey": "c 3 aircross vti feel",
-   "units": 22,
-   "rank": 114,
+   "units": 26,
+   "rank": 119,
    "versions": 2
   },
   {
    "seg": "suvs",
-   "brand": "Kia",
-   "brandKey": "kia",
-   "model": "Sportage Xline Plus",
-   "modelKey": "sportage xline plus",
-   "units": 21,
-   "rank": 115,
-   "versions": 2
-  },
-  {
-   "seg": "suvs",
-   "brand": "Smart",
-   "brandKey": "smart",
-   "model": "3 Pro",
-   "modelKey": "3 pro",
-   "units": 21,
-   "rank": 116,
-   "versions": 2
-  },
-  {
-   "seg": "suvs",
-   "brand": "Renault",
-   "brandKey": "renault",
-   "model": "Koleos Alpine",
-   "modelKey": "koleos alpine",
-   "units": 21,
-   "rank": 117,
+   "brand": "Mercedes-Benz",
+   "brandKey": "mercedesbenz",
+   "model": "Eqa 250",
+   "modelKey": "eqa 250",
+   "units": 25,
+   "rank": 120,
    "versions": 1
   },
   {
    "seg": "suvs",
-   "brand": "GAC",
-   "brandKey": "gacmotor",
-   "model": "Emkoo",
-   "modelKey": "emkoo",
-   "units": 21,
-   "rank": 118,
+   "brand": "Jetour",
+   "brandKey": "jetour",
+   "model": "G 700",
+   "modelKey": "g 700",
+   "units": 24,
+   "rank": 121,
    "versions": 1
   },
   {
@@ -3876,28 +3976,18 @@
    "brandKey": "audi",
    "model": "Q 5",
    "modelKey": "q 5",
-   "units": 21,
-   "rank": 119,
+   "units": 24,
+   "rank": 122,
    "versions": 3
   },
   {
    "seg": "suvs",
-   "brand": "BMW",
-   "brandKey": "bmw",
-   "model": "X 5",
-   "modelKey": "x 5",
-   "units": 20,
-   "rank": 120,
-   "versions": 5
-  },
-  {
-   "seg": "suvs",
-   "brand": "Honda",
-   "brandKey": "honda",
-   "model": "Zrv E",
-   "modelKey": "zrv e",
-   "units": 19,
-   "rank": 121,
+   "brand": "Jeep",
+   "brandKey": "jeep",
+   "model": "Avenger Altitude Hyb",
+   "modelKey": "avenger altitude hyb",
+   "units": 23,
+   "rank": 123,
    "versions": 1
   },
   {
@@ -3906,8 +3996,108 @@
    "brandKey": "audi",
    "model": "Q 5 SB",
    "modelKey": "q 5 sb",
-   "units": 19,
-   "rank": 122,
+   "units": 23,
+   "rank": 124,
+   "versions": 3
+  },
+  {
+   "seg": "suvs",
+   "brand": "Kia",
+   "brandKey": "kia",
+   "model": "Sportage Xline Plus",
+   "modelKey": "sportage xline plus",
+   "units": 22,
+   "rank": 125,
+   "versions": 2
+  },
+  {
+   "seg": "suvs",
+   "brand": "Smart",
+   "brandKey": "smart",
+   "model": "3 Pro",
+   "modelKey": "3 pro",
+   "units": 22,
+   "rank": 126,
+   "versions": 2
+  },
+  {
+   "seg": "suvs",
+   "brand": "BMW",
+   "brandKey": "bmw",
+   "model": "X 5",
+   "modelKey": "x 5",
+   "units": 21,
+   "rank": 127,
+   "versions": 5
+  },
+  {
+   "seg": "suvs",
+   "brand": "Renault",
+   "brandKey": "renault",
+   "model": "Koleos Alpine",
+   "modelKey": "koleos alpine",
+   "units": 21,
+   "rank": 128,
+   "versions": 1
+  },
+  {
+   "seg": "suvs",
+   "brand": "Zeekr",
+   "brandKey": "zeekr",
+   "model": "X",
+   "modelKey": "x",
+   "units": 21,
+   "rank": 129,
+   "versions": 2
+  },
+  {
+   "seg": "suvs",
+   "brand": "GAC",
+   "brandKey": "gacmotor",
+   "model": "Emkoo",
+   "modelKey": "emkoo",
+   "units": 21,
+   "rank": 130,
+   "versions": 1
+  },
+  {
+   "seg": "suvs",
+   "brand": "Honda",
+   "brandKey": "honda",
+   "model": "Zrv E",
+   "modelKey": "zrv e",
+   "units": 20,
+   "rank": 131,
+   "versions": 1
+  },
+  {
+   "seg": "suvs",
+   "brand": "Subaru",
+   "brandKey": "subaru",
+   "model": "Crosstrek 2 0 IS ES",
+   "modelKey": "crosstrek 2 0 is es",
+   "units": 20,
+   "rank": 132,
+   "versions": 2
+  },
+  {
+   "seg": "suvs",
+   "brand": "MINI",
+   "brandKey": "mini",
+   "model": "Aceman",
+   "modelKey": "aceman",
+   "units": 18,
+   "rank": 133,
+   "versions": 1
+  },
+  {
+   "seg": "suvs",
+   "brand": "JMC",
+   "brandKey": "jmc",
+   "model": "Jmev Suv Ewind",
+   "modelKey": "jmev suv ewind",
+   "units": 18,
+   "rank": 134,
    "versions": 2
   },
   {
@@ -3917,37 +4107,17 @@
    "model": "EQ 7",
    "modelKey": "eq 7",
    "units": 18,
-   "rank": 123,
-   "versions": 1
-  },
-  {
-   "seg": "suvs",
-   "brand": "Subaru",
-   "brandKey": "subaru",
-   "model": "Crosstrek 2 0 IS ES",
-   "modelKey": "crosstrek 2 0 is es",
-   "units": 18,
-   "rank": 124,
-   "versions": 2
-  },
-  {
-   "seg": "suvs",
-   "brand": "BYD",
-   "brandKey": "byd",
-   "model": "TI 7",
-   "modelKey": "ti 7",
-   "units": 17,
-   "rank": 125,
+   "rank": 135,
    "versions": 1
   },
   {
    "seg": "suvs",
    "brand": "Audi",
    "brandKey": "audi",
-   "model": "Q 3 Advanced Plus",
-   "modelKey": "q 3 advanced plus",
-   "units": 17,
-   "rank": 126,
+   "model": "Q 6 SB Etron",
+   "modelKey": "q 6 sb etron",
+   "units": 18,
+   "rank": 136,
    "versions": 3
   },
   {
@@ -3957,7 +4127,7 @@
    "model": "Cityray",
    "modelKey": "cityray",
    "units": 17,
-   "rank": 127,
+   "rank": 137,
    "versions": 3
   },
   {
@@ -3966,8 +4136,8 @@
    "brandKey": "kia",
    "model": "K 3 Cross",
    "modelKey": "k 3 cross",
-   "units": 16,
-   "rank": 128,
+   "units": 17,
+   "rank": 138,
    "versions": 2
   },
   {
@@ -3976,18 +4146,38 @@
    "brandKey": "kia",
    "model": "K 3 Cross Gtline",
    "modelKey": "k 3 cross gtline",
-   "units": 16,
-   "rank": 129,
+   "units": 17,
+   "rank": 139,
    "versions": 1
   },
   {
    "seg": "suvs",
-   "brand": "Mercedes-Benz",
-   "brandKey": "mercedesbenz",
-   "model": "Glc Coupe 200",
-   "modelKey": "glc coupe 200",
+   "brand": "Audi",
+   "brandKey": "audi",
+   "model": "Q 3 Advanced Plus",
+   "modelKey": "q 3 advanced plus",
+   "units": 17,
+   "rank": 140,
+   "versions": 3
+  },
+  {
+   "seg": "suvs",
+   "brand": "MINI",
+   "brandKey": "mini",
+   "model": "Aceman E",
+   "modelKey": "aceman e",
    "units": 16,
-   "rank": 130,
+   "rank": 141,
+   "versions": 1
+  },
+  {
+   "seg": "suvs",
+   "brand": "Fiat",
+   "brandKey": "fiat",
+   "model": "Pulse Abarth",
+   "modelKey": "pulse abarth",
+   "units": 16,
+   "rank": 142,
    "versions": 1
   },
   {
@@ -3997,48 +4187,28 @@
    "model": "Outlander",
    "modelKey": "outlander",
    "units": 16,
-   "rank": 131,
+   "rank": 143,
    "versions": 2
   },
   {
    "seg": "suvs",
-   "brand": "MINI",
-   "brandKey": "mini",
-   "model": "Aceman E",
-   "modelKey": "aceman e",
+   "brand": "Mercedes-Benz",
+   "brandKey": "mercedesbenz",
+   "model": "Glc Coupe 200",
+   "modelKey": "glc coupe 200",
    "units": 16,
-   "rank": 132,
+   "rank": 144,
    "versions": 1
   },
   {
    "seg": "suvs",
-   "brand": "Fiat",
-   "brandKey": "fiat",
-   "model": "Pulse Abarth",
-   "modelKey": "pulse abarth",
+   "brand": "Kia",
+   "brandKey": "kia",
+   "model": "Carnival",
+   "modelKey": "carnival",
    "units": 15,
-   "rank": 133,
-   "versions": 1
-  },
-  {
-   "seg": "suvs",
-   "brand": "GAC",
-   "brandKey": "gacmotor",
-   "model": "GS 4 Max",
-   "modelKey": "gs 4 max",
-   "units": 15,
-   "rank": 134,
-   "versions": 1
-  },
-  {
-   "seg": "suvs",
-   "brand": "Audi",
-   "brandKey": "audi",
-   "model": "Q 6 SB Etron",
-   "modelKey": "q 6 sb etron",
-   "units": 15,
-   "rank": 135,
-   "versions": 3
+   "rank": 145,
+   "versions": 2
   },
   {
    "seg": "suvs",
@@ -4046,18 +4216,28 @@
    "brandKey": "mazda",
    "model": "CX 5",
    "modelKey": "cx 5",
-   "units": 14,
-   "rank": 136,
+   "units": 15,
+   "rank": 146,
    "versions": 5
   },
   {
    "seg": "suvs",
-   "brand": "Smart",
-   "brandKey": "smart",
-   "model": "1 Pro",
-   "modelKey": "1 pro",
+   "brand": "Xpeng",
+   "brandKey": "xpeng",
+   "model": "G 9",
+   "modelKey": "g 9",
+   "units": 15,
+   "rank": 147,
+   "versions": 1
+  },
+  {
+   "seg": "suvs",
+   "brand": "Lynk & Co",
+   "brandKey": "lynkco",
+   "model": "Lynk CO 08 Halo",
+   "modelKey": "lynk co 08 halo",
    "units": 14,
-   "rank": 137,
+   "rank": 148,
    "versions": 1
   },
   {
@@ -4067,37 +4247,17 @@
    "model": "5008",
    "modelKey": "5008",
    "units": 14,
-   "rank": 138,
+   "rank": 149,
    "versions": 1
   },
   {
    "seg": "suvs",
-   "brand": "Zeekr",
-   "brandKey": "zeekr",
-   "model": "X",
-   "modelKey": "x",
+   "brand": "Smart",
+   "brandKey": "smart",
+   "model": "1 Pro",
+   "modelKey": "1 pro",
    "units": 14,
-   "rank": 139,
-   "versions": 2
-  },
-  {
-   "seg": "suvs",
-   "brand": "Kia",
-   "brandKey": "kia",
-   "model": "Carnival",
-   "modelKey": "carnival",
-   "units": 13,
-   "rank": 140,
-   "versions": 2
-  },
-  {
-   "seg": "suvs",
-   "brand": "Mercedes-Benz",
-   "brandKey": "mercedesbenz",
-   "model": "Gle 300 D",
-   "modelKey": "gle 300 d",
-   "units": 13,
-   "rank": 141,
+   "rank": 150,
    "versions": 1
   },
   {
@@ -4107,17 +4267,17 @@
    "model": "RZ 187 Sjx Zrv",
    "modelKey": "rz 187 sjx zrv",
    "units": 13,
-   "rank": 142,
+   "rank": 151,
    "versions": 1
   },
   {
    "seg": "suvs",
-   "brand": "Lynk & Co",
-   "brandKey": "lynkco",
-   "model": "Lynk CO 08 Halo",
-   "modelKey": "lynk co 08 halo",
+   "brand": "Mercedes-Benz",
+   "brandKey": "mercedesbenz",
+   "model": "Gle 300 D",
+   "modelKey": "gle 300 d",
    "units": 13,
-   "rank": 143,
+   "rank": 152,
    "versions": 1
   },
   {
@@ -4127,27 +4287,7 @@
    "model": "Q 2 Advanced",
    "modelKey": "q 2 advanced",
    "units": 13,
-   "rank": 144,
-   "versions": 1
-  },
-  {
-   "seg": "suvs",
-   "brand": "Xpeng",
-   "brandKey": "xpeng",
-   "model": "G 9",
-   "modelKey": "g 9",
-   "units": 13,
-   "rank": 145,
-   "versions": 1
-  },
-  {
-   "seg": "suvs",
-   "brand": "MINI",
-   "brandKey": "mini",
-   "model": "Aceman",
-   "modelKey": "aceman",
-   "units": 13,
-   "rank": 146,
+   "rank": 153,
    "versions": 1
   },
   {
@@ -4157,18 +4297,8 @@
    "model": "Song Pro",
    "modelKey": "song pro",
    "units": 12,
-   "rank": 147,
+   "rank": 154,
    "versions": 1
-  },
-  {
-   "seg": "suvs",
-   "brand": "Audi",
-   "brandKey": "audi",
-   "model": "Q 3 Advanced",
-   "modelKey": "q 3 advanced",
-   "units": 12,
-   "rank": 148,
-   "versions": 2
   },
   {
    "seg": "suvs",
@@ -4177,8 +4307,38 @@
    "model": "Haval Jolion",
    "modelKey": "haval jolion",
    "units": 12,
-   "rank": 149,
+   "rank": 155,
    "versions": 4
+  },
+  {
+   "seg": "suvs",
+   "brand": "Audi",
+   "brandKey": "audi",
+   "model": "Q 3 Advanced",
+   "modelKey": "q 3 advanced",
+   "units": 12,
+   "rank": 156,
+   "versions": 2
+  },
+  {
+   "seg": "suvs",
+   "brand": "Opel",
+   "brandKey": "opel",
+   "model": "Emokka 136 CV",
+   "modelKey": "emokka 136 cv",
+   "units": 11,
+   "rank": 157,
+   "versions": 1
+  },
+  {
+   "seg": "suvs",
+   "brand": "Kia",
+   "brandKey": "kia",
+   "model": "EV 3 Light",
+   "modelKey": "ev 3 light",
+   "units": 11,
+   "rank": 158,
+   "versions": 2
   },
   {
    "seg": "suvs",
@@ -4187,7 +4347,7 @@
    "model": "Defender",
    "modelKey": "defender",
    "units": 11,
-   "rank": 150,
+   "rank": 159,
    "versions": 3
   },
   {
@@ -4197,28 +4357,8 @@
    "model": "Glc Coupe 300",
    "modelKey": "glc coupe 300",
    "units": 11,
-   "rank": 151,
+   "rank": 160,
    "versions": 1
-  },
-  {
-   "seg": "suvs",
-   "brand": "Opel",
-   "brandKey": "opel",
-   "model": "Emokka 136 CV",
-   "modelKey": "emokka 136 cv",
-   "units": 11,
-   "rank": 152,
-   "versions": 1
-  },
-  {
-   "seg": "suvs",
-   "brand": "Suzuki",
-   "brandKey": "suzuki",
-   "model": "Jimny",
-   "modelKey": "jimny",
-   "units": 11,
-   "rank": 153,
-   "versions": 2
   },
   {
    "seg": "suvs",
@@ -4226,28 +4366,68 @@
    "brandKey": "mercedesbenz",
    "model": "Glc 220 D",
    "modelKey": "glc 220 d",
-   "units": 10,
-   "rank": 154,
+   "units": 11,
+   "rank": 161,
    "versions": 1
   },
   {
    "seg": "suvs",
-   "brand": "Leapmotor",
-   "brandKey": "leapmotor",
-   "model": "C 16",
-   "modelKey": "c 16",
-   "units": 10,
-   "rank": 155,
-   "versions": 2
+   "brand": "GAC",
+   "brandKey": "gacmotor",
+   "model": "S 7",
+   "modelKey": "s 7",
+   "units": 11,
+   "rank": 162,
+   "versions": 1
   },
   {
    "seg": "suvs",
-   "brand": "Soueast",
-   "brandKey": "soueast",
-   "model": "S 09",
-   "modelKey": "s 09",
+   "brand": "Audi",
+   "brandKey": "audi",
+   "model": "Q 6 Etron",
+   "modelKey": "q 6 etron",
+   "units": 11,
+   "rank": 163,
+   "versions": 3
+  },
+  {
+   "seg": "suvs",
+   "brand": "BMW",
+   "brandKey": "bmw",
+   "model": "IX 3 40",
+   "modelKey": "ix 3 40",
    "units": 10,
-   "rank": 156,
+   "rank": 164,
+   "versions": 1
+  },
+  {
+   "seg": "suvs",
+   "brand": "Jaecoo",
+   "brandKey": "omodajaecoo",
+   "model": "Jaecoo 7",
+   "modelKey": "jaecoo 7",
+   "units": 10,
+   "rank": 165,
+   "versions": 1
+  },
+  {
+   "seg": "suvs",
+   "brand": "Kaiyi",
+   "brandKey": "kaiyi",
+   "model": "X 7",
+   "modelKey": "x 7",
+   "units": 10,
+   "rank": 166,
+   "versions": 1
+  },
+  {
+   "seg": "suvs",
+   "brand": "Kia",
+   "brandKey": "kia",
+   "model": "Sportage Xline",
+   "modelKey": "sportage xline",
+   "units": 10,
+   "rank": 167,
    "versions": 1
   },
   {
@@ -4257,27 +4437,67 @@
    "model": "Commander Blackhawk",
    "modelKey": "commander blackhawk",
    "units": 10,
-   "rank": 157,
+   "rank": 168,
    "versions": 1
   },
   {
    "seg": "suvs",
-   "brand": "Kia",
-   "brandKey": "kia",
-   "model": "Sportage Xline",
-   "modelKey": "sportage xline",
-   "units": 9,
-   "rank": 158,
+   "brand": "Leapmotor",
+   "brandKey": "leapmotor",
+   "model": "C 16",
+   "modelKey": "c 16",
+   "units": 10,
+   "rank": 169,
+   "versions": 2
+  },
+  {
+   "seg": "suvs",
+   "brand": "Soueast",
+   "brandKey": "soueast",
+   "model": "S 09",
+   "modelKey": "s 09",
+   "units": 10,
+   "rank": 170,
    "versions": 1
   },
   {
    "seg": "suvs",
-   "brand": "Jetour",
-   "brandKey": "jetour",
-   "model": "T 2 Traveller Xwd",
-   "modelKey": "t 2 traveller xwd",
+   "brand": "Citroen",
+   "brandKey": "citroen",
+   "model": "C 4 Cactus Thp 165 Shine Eat 6",
+   "modelKey": "c 4 cactus thp 165 shine eat 6",
+   "units": 10,
+   "rank": 171,
+   "versions": 1
+  },
+  {
+   "seg": "suvs",
+   "brand": "BMW",
+   "brandKey": "bmw",
+   "model": "X 6",
+   "modelKey": "x 6",
    "units": 9,
-   "rank": 159,
+   "rank": 172,
+   "versions": 2
+  },
+  {
+   "seg": "suvs",
+   "brand": "BMW",
+   "brandKey": "bmw",
+   "model": "IX 1 Edrive 20",
+   "modelKey": "ix 1 edrive 20",
+   "units": 9,
+   "rank": 173,
+   "versions": 1
+  },
+  {
+   "seg": "suvs",
+   "brand": "BYD",
+   "brandKey": "byd",
+   "model": "Sealion Blue",
+   "modelKey": "sealion blue",
+   "units": 9,
+   "rank": 174,
    "versions": 1
   },
   {
@@ -4287,18 +4507,8 @@
    "model": "T 77 Pro",
    "modelKey": "t 77 pro",
    "units": 9,
-   "rank": 160,
+   "rank": 175,
    "versions": 2
-  },
-  {
-   "seg": "suvs",
-   "brand": "Audi",
-   "brandKey": "audi",
-   "model": "Q 6 Etron",
-   "modelKey": "q 6 etron",
-   "units": 9,
-   "rank": 161,
-   "versions": 3
   },
   {
    "seg": "suvs",
@@ -4307,17 +4517,7 @@
    "model": "S 7",
    "modelKey": "s 7",
    "units": 9,
-   "rank": 162,
-   "versions": 1
-  },
-  {
-   "seg": "suvs",
-   "brand": "BMW",
-   "brandKey": "bmw",
-   "model": "IX 1 Edrive 20",
-   "modelKey": "ix 1 edrive 20",
-   "units": 9,
-   "rank": 163,
+   "rank": 176,
    "versions": 1
   },
   {
@@ -4327,28 +4527,38 @@
    "model": "Commander",
    "modelKey": "commander",
    "units": 9,
-   "rank": 164,
+   "rank": 177,
    "versions": 2
   },
   {
    "seg": "suvs",
-   "brand": "Kia",
-   "brandKey": "kia",
-   "model": "Sorento",
-   "modelKey": "sorento",
-   "units": 8,
-   "rank": 165,
+   "brand": "Mercedes-Benz",
+   "brandKey": "mercedesbenz",
+   "model": "Glb 250",
+   "modelKey": "glb 250",
+   "units": 9,
+   "rank": 178,
    "versions": 1
   },
   {
    "seg": "suvs",
-   "brand": "Kia",
-   "brandKey": "kia",
-   "model": "EV 3 Light",
-   "modelKey": "ev 3 light",
-   "units": 8,
-   "rank": 166,
-   "versions": 2
+   "brand": "Jetour",
+   "brandKey": "jetour",
+   "model": "T 2 Traveller Xwd",
+   "modelKey": "t 2 traveller xwd",
+   "units": 9,
+   "rank": 179,
+   "versions": 1
+  },
+  {
+   "seg": "suvs",
+   "brand": "Citroen",
+   "brandKey": "citroen",
+   "model": "C 3 Aircross Vti Shine",
+   "modelKey": "c 3 aircross vti shine",
+   "units": 9,
+   "rank": 180,
+   "versions": 1
   },
   {
    "seg": "suvs",
@@ -4357,7 +4567,7 @@
    "model": "Unit",
    "modelKey": "unit",
    "units": 8,
-   "rank": 167,
+   "rank": 181,
    "versions": 1
   },
   {
@@ -4367,27 +4577,7 @@
    "model": "Arkana Alpine",
    "modelKey": "arkana alpine",
    "units": 8,
-   "rank": 168,
-   "versions": 1
-  },
-  {
-   "seg": "suvs",
-   "brand": "Jaecoo",
-   "brandKey": "omodajaecoo",
-   "model": "Jaecoo 7",
-   "modelKey": "jaecoo 7",
-   "units": 8,
-   "rank": 169,
-   "versions": 1
-  },
-  {
-   "seg": "suvs",
-   "brand": "Citroen",
-   "brandKey": "citroen",
-   "model": "C 4 Cactus Thp 165 Shine Eat 6",
-   "modelKey": "c 4 cactus thp 165 shine eat 6",
-   "units": 8,
-   "rank": 170,
+   "rank": 182,
    "versions": 1
   },
   {
@@ -4397,28 +4587,18 @@
    "model": "Lynk CO 06 Hyper Pro",
    "modelKey": "lynk co 06 hyper pro",
    "units": 8,
-   "rank": 171,
+   "rank": 183,
    "versions": 1
   },
   {
    "seg": "suvs",
-   "brand": "Audi",
-   "brandKey": "audi",
-   "model": "Q 3 Sportback",
-   "modelKey": "q 3 sportback",
+   "brand": "Kia",
+   "brandKey": "kia",
+   "model": "Sorento",
+   "modelKey": "sorento",
    "units": 8,
-   "rank": 172,
-   "versions": 2
-  },
-  {
-   "seg": "suvs",
-   "brand": "BMW",
-   "brandKey": "bmw",
-   "model": "X 6",
-   "modelKey": "x 6",
-   "units": 8,
-   "rank": 173,
-   "versions": 2
+   "rank": 184,
+   "versions": 1
   },
   {
    "seg": "suvs",
@@ -4427,7 +4607,7 @@
    "model": "Forester 2 0 IS ES",
    "modelKey": "forester 2 0 is es",
    "units": 8,
-   "rank": 174,
+   "rank": 185,
    "versions": 1
   },
   {
@@ -4437,7 +4617,7 @@
    "model": "Haval Jolion Pro",
    "modelKey": "haval jolion pro",
    "units": 8,
-   "rank": 175,
+   "rank": 186,
    "versions": 2
   },
   {
@@ -4446,29 +4626,29 @@
    "brandKey": "mercedesbenz",
    "model": "Glc 200",
    "modelKey": "glc 200",
-   "units": 7,
-   "rank": 176,
-   "versions": 1
+   "units": 8,
+   "rank": 187,
+   "versions": 2
   },
   {
    "seg": "suvs",
-   "brand": "Citroen",
-   "brandKey": "citroen",
-   "model": "C 3 Aircross Vti Shine",
-   "modelKey": "c 3 aircross vti shine",
-   "units": 7,
-   "rank": 177,
-   "versions": 1
+   "brand": "Hyundai",
+   "brandKey": "hyundai",
+   "model": "Ioniq 5",
+   "modelKey": "ioniq 5",
+   "units": 8,
+   "rank": 188,
+   "versions": 2
   },
   {
    "seg": "suvs",
    "brand": "Audi",
    "brandKey": "audi",
-   "model": "Q 5 Advanced Plus",
-   "modelKey": "q 5 advanced plus",
-   "units": 7,
-   "rank": 178,
-   "versions": 1
+   "model": "Q 3 Sportback",
+   "modelKey": "q 3 sportback",
+   "units": 8,
+   "rank": 189,
+   "versions": 2
   },
   {
    "seg": "suvs",
@@ -4477,27 +4657,7 @@
    "model": "IX 2 Edrive 20",
    "modelKey": "ix 2 edrive 20",
    "units": 7,
-   "rank": 179,
-   "versions": 1
-  },
-  {
-   "seg": "suvs",
-   "brand": "Hyundai",
-   "brandKey": "hyundai",
-   "model": "Ioniq 5",
-   "modelKey": "ioniq 5",
-   "units": 7,
-   "rank": 180,
-   "versions": 2
-  },
-  {
-   "seg": "suvs",
-   "brand": "Subaru",
-   "brandKey": "subaru",
-   "model": "Crosstrek 2 0 IL ES",
-   "modelKey": "crosstrek 2 0 il es",
-   "units": 7,
-   "rank": 181,
+   "rank": 190,
    "versions": 1
   },
   {
@@ -4507,37 +4667,17 @@
    "model": "Compass Blackhawk",
    "modelKey": "compass blackhawk",
    "units": 7,
-   "rank": 182,
+   "rank": 191,
    "versions": 1
   },
   {
    "seg": "suvs",
-   "brand": "Kia",
-   "brandKey": "kia",
-   "model": "Niro",
-   "modelKey": "niro",
-   "units": 6,
-   "rank": 183,
-   "versions": 1
-  },
-  {
-   "seg": "suvs",
-   "brand": "Land Rover",
-   "brandKey": "landrover",
-   "model": "RR Evoque",
-   "modelKey": "rr evoque",
-   "units": 6,
-   "rank": 184,
-   "versions": 2
-  },
-  {
-   "seg": "suvs",
-   "brand": "Smart",
-   "brandKey": "smart",
-   "model": "3 Brabus",
-   "modelKey": "3 brabus",
-   "units": 6,
-   "rank": 185,
+   "brand": "Subaru",
+   "brandKey": "subaru",
+   "model": "Crosstrek 2 0 IL ES",
+   "modelKey": "crosstrek 2 0 il es",
+   "units": 7,
+   "rank": 192,
    "versions": 1
   },
   {
@@ -4546,38 +4686,28 @@
    "brandKey": "smart",
    "model": "1 Pure",
    "modelKey": "1 pure",
-   "units": 6,
-   "rank": 186,
+   "units": 7,
+   "rank": 193,
    "versions": 1
   },
   {
    "seg": "suvs",
-   "brand": "Bestune",
-   "brandKey": "bestune",
-   "model": "T 90",
-   "modelKey": "t 90",
-   "units": 6,
-   "rank": 187,
-   "versions": 2
-  },
-  {
-   "seg": "suvs",
-   "brand": "Mercedes-Benz",
-   "brandKey": "mercedesbenz",
-   "model": "Glb 250",
-   "modelKey": "glb 250",
-   "units": 6,
-   "rank": 188,
+   "brand": "Audi",
+   "brandKey": "audi",
+   "model": "Q 5 Advanced Plus",
+   "modelKey": "q 5 advanced plus",
+   "units": 7,
+   "rank": 194,
    "versions": 1
   },
   {
    "seg": "suvs",
-   "brand": "Peugeot",
-   "brandKey": "peugeot",
-   "model": "2008 Act",
-   "modelKey": "2008 act",
+   "brand": "BMW",
+   "brandKey": "bmw",
+   "model": "IX 2",
+   "modelKey": "ix 2",
    "units": 6,
-   "rank": 189,
+   "rank": 195,
    "versions": 1
   },
   {
@@ -4587,7 +4717,7 @@
    "model": "Lynk CO 09 Halo",
    "modelKey": "lynk co 09 halo",
    "units": 6,
-   "rank": 190,
+   "rank": 196,
    "versions": 1
   },
   {
@@ -4597,27 +4727,87 @@
    "model": "Lynk CO 06 Hyper Halo",
    "modelKey": "lynk co 06 hyper halo",
    "units": 6,
-   "rank": 191,
+   "rank": 197,
    "versions": 1
   },
   {
    "seg": "suvs",
-   "brand": "GAC",
-   "brandKey": "gacmotor",
-   "model": "Emzoom",
-   "modelKey": "emzoom",
+   "brand": "Bestune",
+   "brandKey": "bestune",
+   "model": "T 90",
+   "modelKey": "t 90",
    "units": 6,
-   "rank": 192,
+   "rank": 198,
    "versions": 2
   },
   {
    "seg": "suvs",
-   "brand": "BMW",
-   "brandKey": "bmw",
-   "model": "IX 2",
-   "modelKey": "ix 2",
+   "brand": "Peugeot",
+   "brandKey": "peugeot",
+   "model": "2008 Act",
+   "modelKey": "2008 act",
    "units": 6,
-   "rank": 193,
+   "rank": 199,
+   "versions": 1
+  },
+  {
+   "seg": "suvs",
+   "brand": "Kia",
+   "brandKey": "kia",
+   "model": "Niro",
+   "modelKey": "niro",
+   "units": 6,
+   "rank": 200,
+   "versions": 1
+  },
+  {
+   "seg": "suvs",
+   "brand": "Land Rover",
+   "brandKey": "landrover",
+   "model": "RR Evoque",
+   "modelKey": "rr evoque",
+   "units": 6,
+   "rank": 201,
+   "versions": 2
+  },
+  {
+   "seg": "suvs",
+   "brand": "GWM",
+   "brandKey": "gwm",
+   "model": "Tank 300",
+   "modelKey": "tank 300",
+   "units": 6,
+   "rank": 202,
+   "versions": 1
+  },
+  {
+   "seg": "suvs",
+   "brand": "Smart",
+   "brandKey": "smart",
+   "model": "3 Brabus",
+   "modelKey": "3 brabus",
+   "units": 6,
+   "rank": 203,
+   "versions": 1
+  },
+  {
+   "seg": "suvs",
+   "brand": "Mercedes-Benz",
+   "brandKey": "mercedesbenz",
+   "model": "Glc 350 E",
+   "modelKey": "glc 350 e",
+   "units": 6,
+   "rank": 204,
+   "versions": 1
+  },
+  {
+   "seg": "suvs",
+   "brand": "Rox",
+   "brandKey": "rox",
+   "model": "Adamas 6",
+   "modelKey": "adamas 6",
+   "units": 6,
+   "rank": 205,
    "versions": 1
   },
   {
@@ -4627,17 +4817,17 @@
    "model": "Ioniq 9",
    "modelKey": "ioniq 9",
    "units": 6,
-   "rank": 194,
+   "rank": 206,
    "versions": 3
   },
   {
    "seg": "suvs",
-   "brand": "GWM",
-   "brandKey": "gwm",
-   "model": "Tank 300",
-   "modelKey": "tank 300",
-   "units": 6,
-   "rank": 195,
+   "brand": "MINI",
+   "brandKey": "mini",
+   "model": "Aceman Jcw E",
+   "modelKey": "aceman jcw e",
+   "units": 5,
+   "rank": 207,
    "versions": 1
   },
   {
@@ -4647,57 +4837,7 @@
    "model": "EV 5 Land",
    "modelKey": "ev 5 land",
    "units": 5,
-   "rank": 196,
-   "versions": 1
-  },
-  {
-   "seg": "suvs",
-   "brand": "Mercedes-Benz",
-   "brandKey": "mercedesbenz",
-   "model": "Gla 250",
-   "modelKey": "gla 250",
-   "units": 5,
-   "rank": 197,
-   "versions": 1
-  },
-  {
-   "seg": "suvs",
-   "brand": "Mercedes-Benz",
-   "brandKey": "mercedesbenz",
-   "model": "Glc 350 E",
-   "modelKey": "glc 350 e",
-   "units": 5,
-   "rank": 198,
-   "versions": 1
-  },
-  {
-   "seg": "suvs",
-   "brand": "Dongfeng",
-   "brandKey": "dongfeng",
-   "model": "Huge",
-   "modelKey": "huge",
-   "units": 5,
-   "rank": 199,
-   "versions": 1
-  },
-  {
-   "seg": "suvs",
-   "brand": "Rox",
-   "brandKey": "rox",
-   "model": "Adamas 6",
-   "modelKey": "adamas 6",
-   "units": 5,
-   "rank": 200,
-   "versions": 1
-  },
-  {
-   "seg": "suvs",
-   "brand": "Subaru",
-   "brandKey": "subaru",
-   "model": "Forester 2 0 IL ES",
-   "modelKey": "forester 2 0 il es",
-   "units": 5,
-   "rank": 201,
+   "rank": 208,
    "versions": 1
   },
   {
@@ -4707,27 +4847,17 @@
    "model": "Wrangler",
    "modelKey": "wrangler",
    "units": 5,
-   "rank": 202,
+   "rank": 209,
    "versions": 1
   },
   {
    "seg": "suvs",
-   "brand": "JAC",
-   "brandKey": "jac",
-   "model": "JS 8 Pro",
-   "modelKey": "js 8 pro",
-   "units": 4,
-   "rank": 203,
-   "versions": 1
-  },
-  {
-   "seg": "suvs",
-   "brand": "MG",
-   "brandKey": "mg",
-   "model": "MG Ehs Dlx",
-   "modelKey": "mg ehs dlx",
-   "units": 4,
-   "rank": 204,
+   "brand": "Subaru",
+   "brandKey": "subaru",
+   "model": "Forester 2 0 IL ES",
+   "modelKey": "forester 2 0 il es",
+   "units": 5,
+   "rank": 210,
    "versions": 1
   },
   {
@@ -4736,39 +4866,29 @@
    "brandKey": "smart",
    "model": "5 Pro",
    "modelKey": "5 pro",
-   "units": 4,
-   "rank": 205,
+   "units": 5,
+   "rank": 211,
    "versions": 1
   },
   {
    "seg": "suvs",
    "brand": "Mercedes-Benz",
    "brandKey": "mercedesbenz",
-   "model": "Amg C 63",
-   "modelKey": "amg c 63",
-   "units": 4,
-   "rank": 206,
+   "model": "Gla 250",
+   "modelKey": "gla 250",
+   "units": 5,
+   "rank": 212,
    "versions": 1
   },
   {
    "seg": "suvs",
    "brand": "Mercedes-Benz",
    "brandKey": "mercedesbenz",
-   "model": "Glc 350 E Coupe",
-   "modelKey": "glc 350 e coupe",
-   "units": 4,
-   "rank": 207,
-   "versions": 1
-  },
-  {
-   "seg": "suvs",
-   "brand": "Mercedes-Benz",
-   "brandKey": "mercedesbenz",
-   "model": "Gle Coupe 300 D",
-   "modelKey": "gle coupe 300 d",
-   "units": 4,
-   "rank": 208,
-   "versions": 1
+   "model": "Gle 450",
+   "modelKey": "gle 450",
+   "units": 5,
+   "rank": 213,
+   "versions": 2
   },
   {
    "seg": "suvs",
@@ -4776,48 +4896,28 @@
    "brandKey": "mercedesbenz",
    "model": "Gla 220",
    "modelKey": "gla 220",
-   "units": 4,
-   "rank": 209,
+   "units": 5,
+   "rank": 214,
    "versions": 1
   },
   {
    "seg": "suvs",
-   "brand": "Honda",
-   "brandKey": "honda",
-   "model": "YG 188 Sjn Pilot",
-   "modelKey": "yg 188 sjn pilot",
-   "units": 4,
-   "rank": 210,
+   "brand": "Mercedes-Benz",
+   "brandKey": "mercedesbenz",
+   "model": "Glc 400",
+   "modelKey": "glc 400",
+   "units": 5,
+   "rank": 215,
    "versions": 1
   },
   {
    "seg": "suvs",
-   "brand": "Mitsubishi",
-   "brandKey": "mitsubishi",
-   "model": "Destinator",
-   "modelKey": "destinator",
-   "units": 4,
-   "rank": 211,
-   "versions": 1
-  },
-  {
-   "seg": "suvs",
-   "brand": "Nissan",
-   "brandKey": "nissan",
-   "model": "Qashqai",
-   "modelKey": "qashqai",
-   "units": 4,
-   "rank": 212,
-   "versions": 1
-  },
-  {
-   "seg": "suvs",
-   "brand": "Lynk & Co",
-   "brandKey": "lynkco",
-   "model": "Lynk CO 06",
-   "modelKey": "lynk co 06",
-   "units": 4,
-   "rank": 213,
+   "brand": "Dongfeng",
+   "brandKey": "dongfeng",
+   "model": "Huge",
+   "modelKey": "huge",
+   "units": 5,
+   "rank": 216,
    "versions": 1
   },
   {
@@ -4827,27 +4927,17 @@
    "model": "X 7",
    "modelKey": "x 7",
    "units": 4,
-   "rank": 214,
+   "rank": 217,
    "versions": 2
   },
   {
    "seg": "suvs",
-   "brand": "MINI",
-   "brandKey": "mini",
-   "model": "Aceman Jcw E",
-   "modelKey": "aceman jcw e",
+   "brand": "Lynk & Co",
+   "brandKey": "lynkco",
+   "model": "Lynk CO 06",
+   "modelKey": "lynk co 06",
    "units": 4,
-   "rank": 215,
-   "versions": 1
-  },
-  {
-   "seg": "suvs",
-   "brand": "Nevo",
-   "brandKey": "nevo",
-   "model": "Q 05",
-   "modelKey": "q 05",
-   "units": 4,
-   "rank": 216,
+   "rank": 218,
    "versions": 1
   },
   {
@@ -4857,17 +4947,87 @@
    "model": "Equinox",
    "modelKey": "equinox",
    "units": 4,
-   "rank": 217,
+   "rank": 219,
    "versions": 3
   },
   {
    "seg": "suvs",
-   "brand": "BYD",
-   "brandKey": "byd",
-   "model": "Tang",
-   "modelKey": "tang",
-   "units": 3,
-   "rank": 218,
+   "brand": "Honda",
+   "brandKey": "honda",
+   "model": "YG 188 Sjn Pilot",
+   "modelKey": "yg 188 sjn pilot",
+   "units": 4,
+   "rank": 220,
+   "versions": 1
+  },
+  {
+   "seg": "suvs",
+   "brand": "Mitsubishi",
+   "brandKey": "mitsubishi",
+   "model": "Destinator",
+   "modelKey": "destinator",
+   "units": 4,
+   "rank": 221,
+   "versions": 1
+  },
+  {
+   "seg": "suvs",
+   "brand": "Mercedes-Benz",
+   "brandKey": "mercedesbenz",
+   "model": "Amg C 63",
+   "modelKey": "amg c 63",
+   "units": 4,
+   "rank": 222,
+   "versions": 1
+  },
+  {
+   "seg": "suvs",
+   "brand": "Mercedes-Benz",
+   "brandKey": "mercedesbenz",
+   "model": "Glc 350 E Coupe",
+   "modelKey": "glc 350 e coupe",
+   "units": 4,
+   "rank": 223,
+   "versions": 1
+  },
+  {
+   "seg": "suvs",
+   "brand": "Mercedes-Benz",
+   "brandKey": "mercedesbenz",
+   "model": "Gle Coupe 300 D",
+   "modelKey": "gle coupe 300 d",
+   "units": 4,
+   "rank": 224,
+   "versions": 1
+  },
+  {
+   "seg": "suvs",
+   "brand": "Nissan",
+   "brandKey": "nissan",
+   "model": "Qashqai",
+   "modelKey": "qashqai",
+   "units": 4,
+   "rank": 225,
+   "versions": 1
+  },
+  {
+   "seg": "suvs",
+   "brand": "MG",
+   "brandKey": "mg",
+   "model": "MG Ehs Dlx",
+   "modelKey": "mg ehs dlx",
+   "units": 4,
+   "rank": 226,
+   "versions": 1
+  },
+  {
+   "seg": "suvs",
+   "brand": "JAC",
+   "brandKey": "jac",
+   "model": "JS 8 Pro",
+   "modelKey": "js 8 pro",
+   "units": 4,
+   "rank": 227,
    "versions": 1
   },
   {
@@ -4876,69 +5036,9 @@
    "brandKey": "seat",
    "model": "Arona",
    "modelKey": "arona",
-   "units": 3,
-   "rank": 219,
+   "units": 4,
+   "rank": 228,
    "versions": 2
-  },
-  {
-   "seg": "suvs",
-   "brand": "Mercedes-Benz",
-   "brandKey": "mercedesbenz",
-   "model": "Gle 450",
-   "modelKey": "gle 450",
-   "units": 3,
-   "rank": 220,
-   "versions": 2
-  },
-  {
-   "seg": "suvs",
-   "brand": "Mercedes-Benz",
-   "brandKey": "mercedesbenz",
-   "model": "Amg Glc 43",
-   "modelKey": "amg glc 43",
-   "units": 3,
-   "rank": 221,
-   "versions": 1
-  },
-  {
-   "seg": "suvs",
-   "brand": "Mercedes-Benz",
-   "brandKey": "mercedesbenz",
-   "model": "Amg Glc Coupe 63",
-   "modelKey": "amg glc coupe 63",
-   "units": 3,
-   "rank": 222,
-   "versions": 1
-  },
-  {
-   "seg": "suvs",
-   "brand": "Peugeot",
-   "brandKey": "peugeot",
-   "model": "2008 Allure",
-   "modelKey": "2008 allure",
-   "units": 3,
-   "rank": 223,
-   "versions": 1
-  },
-  {
-   "seg": "suvs",
-   "brand": "Audi",
-   "brandKey": "audi",
-   "model": "Q 5 Advanced",
-   "modelKey": "q 5 advanced",
-   "units": 3,
-   "rank": 224,
-   "versions": 1
-  },
-  {
-   "seg": "suvs",
-   "brand": "Audi",
-   "brandKey": "audi",
-   "model": "Q 3 Sportback Sline",
-   "modelKey": "q 3 sportback sline",
-   "units": 3,
-   "rank": 225,
-   "versions": 1
   },
   {
    "seg": "suvs",
@@ -4947,7 +5047,7 @@
    "model": "X 2",
    "modelKey": "x 2",
    "units": 3,
-   "rank": 226,
+   "rank": 229,
    "versions": 2
   },
   {
@@ -4957,7 +5057,7 @@
    "model": "Countryman C",
    "modelKey": "countryman c",
    "units": 3,
-   "rank": 227,
+   "rank": 230,
    "versions": 1
   },
   {
@@ -4967,7 +5067,17 @@
    "model": "Countryman E",
    "modelKey": "countryman e",
    "units": 3,
-   "rank": 228,
+   "rank": 231,
+   "versions": 1
+  },
+  {
+   "seg": "suvs",
+   "brand": "BYD",
+   "brandKey": "byd",
+   "model": "Tang",
+   "modelKey": "tang",
+   "units": 3,
+   "rank": 232,
    "versions": 1
   },
   {
@@ -4977,76 +5087,36 @@
    "model": "Blazer",
    "modelKey": "blazer",
    "units": 3,
-   "rank": 229,
-   "versions": 1
-  },
-  {
-   "seg": "suvs",
-   "brand": "JAC",
-   "brandKey": "jac",
-   "model": "RF 8",
-   "modelKey": "rf 8",
-   "units": 2,
-   "rank": 230,
-   "versions": 1
-  },
-  {
-   "seg": "suvs",
-   "brand": "Volvo",
-   "brandKey": "volvo",
-   "model": "XC 60 Recharge",
-   "modelKey": "xc 60 recharge",
-   "units": 2,
-   "rank": 231,
-   "versions": 1
-  },
-  {
-   "seg": "suvs",
-   "brand": "Volvo",
-   "brandKey": "volvo",
-   "model": "EX 90 Plus",
-   "modelKey": "ex 90 plus",
-   "units": 2,
-   "rank": 232,
-   "versions": 1
-  },
-  {
-   "seg": "suvs",
-   "brand": "Volvo",
-   "brandKey": "volvo",
-   "model": "XC 60",
-   "modelKey": "xc 60",
-   "units": 2,
    "rank": 233,
    "versions": 1
   },
   {
    "seg": "suvs",
-   "brand": "Kia",
-   "brandKey": "kia",
-   "model": "Carens",
-   "modelKey": "carens",
-   "units": 2,
+   "brand": "Peugeot",
+   "brandKey": "peugeot",
+   "model": "2008 Allure",
+   "modelKey": "2008 allure",
+   "units": 3,
    "rank": 234,
    "versions": 1
   },
   {
    "seg": "suvs",
-   "brand": "Mazda",
-   "brandKey": "mazda",
-   "model": "CX 9",
-   "modelKey": "cx 9",
-   "units": 2,
+   "brand": "Avatr",
+   "brandKey": "avatr",
+   "model": "Avatr 07",
+   "modelKey": "avatr 07",
+   "units": 3,
    "rank": 235,
    "versions": 1
   },
   {
    "seg": "suvs",
-   "brand": "BAIC",
-   "brandKey": "baic",
-   "model": "X 55",
-   "modelKey": "x 55",
-   "units": 2,
+   "brand": "Avatr",
+   "brandKey": "avatr",
+   "model": "Avatr 11",
+   "modelKey": "avatr 11",
+   "units": 3,
    "rank": 236,
    "versions": 2
   },
@@ -5054,9 +5124,9 @@
    "seg": "suvs",
    "brand": "Mercedes-Benz",
    "brandKey": "mercedesbenz",
-   "model": "Amg Glc Coupe 43",
-   "modelKey": "amg glc coupe 43",
-   "units": 2,
+   "model": "Amg Glc 43",
+   "modelKey": "amg glc 43",
+   "units": 3,
    "rank": 237,
    "versions": 1
   },
@@ -5064,9 +5134,9 @@
    "seg": "suvs",
    "brand": "Mercedes-Benz",
    "brandKey": "mercedesbenz",
-   "model": "Amg Glc 63",
-   "modelKey": "amg glc 63",
-   "units": 2,
+   "model": "Amg Glc Coupe 63",
+   "modelKey": "amg glc coupe 63",
+   "units": 3,
    "rank": 238,
    "versions": 1
   },
@@ -5076,28 +5146,8 @@
    "brandKey": "mercedesbenz",
    "model": "Glc 300",
    "modelKey": "glc 300",
-   "units": 2,
+   "units": 3,
    "rank": 239,
-   "versions": 1
-  },
-  {
-   "seg": "suvs",
-   "brand": "Ford",
-   "brandKey": "ford",
-   "model": "Everest",
-   "modelKey": "everest",
-   "units": 2,
-   "rank": 240,
-   "versions": 1
-  },
-  {
-   "seg": "suvs",
-   "brand": "Kaiyi",
-   "brandKey": "kaiyi",
-   "model": "X 7",
-   "modelKey": "x 7",
-   "units": 2,
-   "rank": 241,
    "versions": 1
   },
   {
@@ -5106,38 +5156,38 @@
    "brandKey": "gacmotor",
    "model": "Hyptec HT",
    "modelKey": "hyptec ht",
-   "units": 2,
+   "units": 3,
+   "rank": 240,
+   "versions": 1
+  },
+  {
+   "seg": "suvs",
+   "brand": "JAC",
+   "brandKey": "jac",
+   "model": "RF 8",
+   "modelKey": "rf 8",
+   "units": 3,
+   "rank": 241,
+   "versions": 1
+  },
+  {
+   "seg": "suvs",
+   "brand": "Audi",
+   "brandKey": "audi",
+   "model": "Q 5 Advanced",
+   "modelKey": "q 5 advanced",
+   "units": 3,
    "rank": 242,
    "versions": 1
   },
   {
    "seg": "suvs",
-   "brand": "GAC",
-   "brandKey": "gacmotor",
-   "model": "S 7",
-   "modelKey": "s 7",
-   "units": 2,
+   "brand": "Audi",
+   "brandKey": "audi",
+   "model": "Q 3 Sportback Sline",
+   "modelKey": "q 3 sportback sline",
+   "units": 3,
    "rank": 243,
-   "versions": 1
-  },
-  {
-   "seg": "suvs",
-   "brand": "Audi",
-   "brandKey": "audi",
-   "model": "RS Q 8",
-   "modelKey": "rs q 8",
-   "units": 2,
-   "rank": 244,
-   "versions": 1
-  },
-  {
-   "seg": "suvs",
-   "brand": "Audi",
-   "brandKey": "audi",
-   "model": "SQ 5",
-   "modelKey": "sq 5",
-   "units": 2,
-   "rank": 245,
    "versions": 1
   },
   {
@@ -5147,57 +5197,17 @@
    "model": "IX",
    "modelKey": "ix",
    "units": 2,
-   "rank": 246,
+   "rank": 244,
    "versions": 1
   },
   {
    "seg": "suvs",
-   "brand": "Arcfox",
-   "brandKey": "arcfox",
-   "model": "T 5",
-   "modelKey": "t 5",
+   "brand": "MINI",
+   "brandKey": "mini",
+   "model": "Countryman",
+   "modelKey": "countryman",
    "units": 2,
-   "rank": 247,
-   "versions": 1
-  },
-  {
-   "seg": "suvs",
-   "brand": "Rox",
-   "brandKey": "rox",
-   "model": "Adamas 7",
-   "modelKey": "adamas 7",
-   "units": 2,
-   "rank": 248,
-   "versions": 1
-  },
-  {
-   "seg": "suvs",
-   "brand": "Subaru",
-   "brandKey": "subaru",
-   "model": "Forester 2 5 IL ES",
-   "modelKey": "forester 2 5 il es",
-   "units": 2,
-   "rank": 249,
-   "versions": 1
-  },
-  {
-   "seg": "suvs",
-   "brand": "Jeep",
-   "brandKey": "jeep",
-   "model": "Grand Cherokee L",
-   "modelKey": "grand cherokee l",
-   "units": 2,
-   "rank": 250,
-   "versions": 1
-  },
-  {
-   "seg": "suvs",
-   "brand": "Jeep",
-   "brandKey": "jeep",
-   "model": "G Cherokee L Summit Reserve",
-   "modelKey": "g cherokee l summit reserve",
-   "units": 2,
-   "rank": 251,
+   "rank": 245,
    "versions": 1
   },
   {
@@ -5207,177 +5217,87 @@
    "model": "Bolt Euv",
    "modelKey": "bolt euv",
    "units": 2,
-   "rank": 252,
-   "versions": 1
-  },
-  {
-   "seg": "suvs",
-   "brand": "Volvo",
-   "brandKey": "volvo",
-   "model": "XC 40 Recharge",
-   "modelKey": "xc 40 recharge",
-   "units": 1,
-   "rank": 253,
-   "versions": 1
-  },
-  {
-   "seg": "suvs",
-   "brand": "Volvo",
-   "brandKey": "volvo",
-   "model": "XC 60 Recharge Plus T 8",
-   "modelKey": "xc 60 recharge plus t 8",
-   "units": 1,
-   "rank": 254,
-   "versions": 1
-  },
-  {
-   "seg": "suvs",
-   "brand": "Volvo",
-   "brandKey": "volvo",
-   "model": "XC 90 Recharge",
-   "modelKey": "xc 90 recharge",
-   "units": 1,
-   "rank": 255,
-   "versions": 1
-  },
-  {
-   "seg": "suvs",
-   "brand": "Volvo",
-   "brandKey": "volvo",
-   "model": "XC 90 Recharge Plus T 8",
-   "modelKey": "xc 90 recharge plus t 8",
-   "units": 1,
-   "rank": 256,
-   "versions": 1
-  },
-  {
-   "seg": "suvs",
-   "brand": "Volvo",
-   "brandKey": "volvo",
-   "model": "XC 90 Essential Bright",
-   "modelKey": "xc 90 essential bright",
-   "units": 1,
-   "rank": 257,
-   "versions": 1
-  },
-  {
-   "seg": "suvs",
-   "brand": "JMC",
-   "brandKey": "jmc",
-   "model": "Jmev Suv Ewind",
-   "modelKey": "jmev suv ewind",
-   "units": 1,
-   "rank": 258,
-   "versions": 1
-  },
-  {
-   "seg": "suvs",
-   "brand": "Chery",
-   "brandKey": "chery",
-   "model": "Tiggo 4 Pro",
-   "modelKey": "tiggo 4 pro",
-   "units": 1,
-   "rank": 259,
+   "rank": 246,
    "versions": 1
   },
   {
    "seg": "suvs",
    "brand": "Kia",
    "brandKey": "kia",
-   "model": "EV 5 Air",
-   "modelKey": "ev 5 air",
-   "units": 1,
-   "rank": 260,
+   "model": "Carens",
+   "modelKey": "carens",
+   "units": 2,
+   "rank": 247,
    "versions": 1
   },
   {
    "seg": "suvs",
-   "brand": "Land Rover",
-   "brandKey": "landrover",
-   "model": "Range Rover Velar",
-   "modelKey": "range rover velar",
-   "units": 1,
-   "rank": 261,
+   "brand": "Jeep",
+   "brandKey": "jeep",
+   "model": "Grand Cherokee L",
+   "modelKey": "grand cherokee l",
+   "units": 2,
+   "rank": 248,
    "versions": 1
   },
   {
    "seg": "suvs",
-   "brand": "Land Rover",
-   "brandKey": "landrover",
-   "model": "Rrs",
-   "modelKey": "rrs",
-   "units": 1,
-   "rank": 262,
+   "brand": "Jeep",
+   "brandKey": "jeep",
+   "model": "G Cherokee L Summit Reserve",
+   "modelKey": "g cherokee l summit reserve",
+   "units": 2,
+   "rank": 249,
    "versions": 1
   },
   {
    "seg": "suvs",
-   "brand": "Land Rover",
-   "brandKey": "landrover",
-   "model": "Defender Octa Black E 635 PS V 8",
-   "modelKey": "defender octa black e 635 ps v 8",
-   "units": 1,
-   "rank": 263,
+   "brand": "Subaru",
+   "brandKey": "subaru",
+   "model": "Forester 2 5 IL ES",
+   "modelKey": "forester 2 5 il es",
+   "units": 2,
+   "rank": 250,
    "versions": 1
   },
   {
    "seg": "suvs",
-   "brand": "Smart",
-   "brandKey": "smart",
-   "model": "1 Brabus",
-   "modelKey": "1 brabus",
-   "units": 1,
-   "rank": 264,
-   "versions": 1
-  },
-  {
-   "seg": "suvs",
-   "brand": "Maserati",
-   "brandKey": "maserati",
-   "model": "Grecale",
-   "modelKey": "grecale",
-   "units": 1,
-   "rank": 265,
-   "versions": 1
-  },
-  {
-   "seg": "suvs",
-   "brand": "Maserati",
-   "brandKey": "maserati",
-   "model": "Grecale Modena",
-   "modelKey": "grecale modena",
-   "units": 1,
-   "rank": 266,
-   "versions": 1
-  },
-  {
-   "seg": "suvs",
-   "brand": "Changan",
-   "brandKey": "changan",
-   "model": "X 7 Plus",
-   "modelKey": "x 7 plus",
-   "units": 1,
-   "rank": 267,
-   "versions": 1
-  },
-  {
-   "seg": "suvs",
-   "brand": "Bestune",
-   "brandKey": "bestune",
-   "model": "B 70",
-   "modelKey": "b 70",
-   "units": 1,
-   "rank": 268,
+   "brand": "Mazda",
+   "brandKey": "mazda",
+   "model": "CX 9",
+   "modelKey": "cx 9",
+   "units": 2,
+   "rank": 251,
    "versions": 1
   },
   {
    "seg": "suvs",
    "brand": "Mercedes-Benz",
    "brandKey": "mercedesbenz",
-   "model": "Amg Gla 35",
-   "modelKey": "amg gla 35",
-   "units": 1,
-   "rank": 269,
+   "model": "Glc 200 Coupe",
+   "modelKey": "glc 200 coupe",
+   "units": 2,
+   "rank": 252,
+   "versions": 1
+  },
+  {
+   "seg": "suvs",
+   "brand": "Mercedes-Benz",
+   "brandKey": "mercedesbenz",
+   "model": "Amg Glc Coupe 43",
+   "modelKey": "amg glc coupe 43",
+   "units": 2,
+   "rank": 253,
+   "versions": 1
+  },
+  {
+   "seg": "suvs",
+   "brand": "Mercedes-Benz",
+   "brandKey": "mercedesbenz",
+   "model": "Amg Glc 63",
+   "modelKey": "amg glc 63",
+   "units": 2,
+   "rank": 254,
    "versions": 1
   },
   {
@@ -5386,8 +5306,98 @@
    "brandKey": "mercedesbenz",
    "model": "G 580 E",
    "modelKey": "g 580 e",
-   "units": 1,
-   "rank": 270,
+   "units": 2,
+   "rank": 255,
+   "versions": 1
+  },
+  {
+   "seg": "suvs",
+   "brand": "Volvo",
+   "brandKey": "volvo",
+   "model": "XC 60 Recharge",
+   "modelKey": "xc 60 recharge",
+   "units": 2,
+   "rank": 256,
+   "versions": 1
+  },
+  {
+   "seg": "suvs",
+   "brand": "Volvo",
+   "brandKey": "volvo",
+   "model": "EX 90 Plus",
+   "modelKey": "ex 90 plus",
+   "units": 2,
+   "rank": 257,
+   "versions": 1
+  },
+  {
+   "seg": "suvs",
+   "brand": "Volvo",
+   "brandKey": "volvo",
+   "model": "XC 60",
+   "modelKey": "xc 60",
+   "units": 2,
+   "rank": 258,
+   "versions": 1
+  },
+  {
+   "seg": "suvs",
+   "brand": "Rox",
+   "brandKey": "rox",
+   "model": "Adamas 7",
+   "modelKey": "adamas 7",
+   "units": 2,
+   "rank": 259,
+   "versions": 1
+  },
+  {
+   "seg": "suvs",
+   "brand": "Ford",
+   "brandKey": "ford",
+   "model": "Everest",
+   "modelKey": "everest",
+   "units": 2,
+   "rank": 260,
+   "versions": 1
+  },
+  {
+   "seg": "suvs",
+   "brand": "BAIC",
+   "brandKey": "baic",
+   "model": "X 55",
+   "modelKey": "x 55",
+   "units": 2,
+   "rank": 261,
+   "versions": 2
+  },
+  {
+   "seg": "suvs",
+   "brand": "Arcfox",
+   "brandKey": "arcfox",
+   "model": "T 5",
+   "modelKey": "t 5",
+   "units": 2,
+   "rank": 262,
+   "versions": 1
+  },
+  {
+   "seg": "suvs",
+   "brand": "Audi",
+   "brandKey": "audi",
+   "model": "RS Q 8",
+   "modelKey": "rs q 8",
+   "units": 2,
+   "rank": 263,
+   "versions": 1
+  },
+  {
+   "seg": "suvs",
+   "brand": "Audi",
+   "brandKey": "audi",
+   "model": "SQ 5",
+   "modelKey": "sq 5",
+   "units": 2,
+   "rank": 264,
    "versions": 1
   },
   {
@@ -5397,97 +5407,7 @@
    "model": "Euniq 6",
    "modelKey": "euniq 6",
    "units": 1,
-   "rank": 271,
-   "versions": 1
-  },
-  {
-   "seg": "suvs",
-   "brand": "Ford",
-   "brandKey": "ford",
-   "model": "Explorer",
-   "modelKey": "explorer",
-   "units": 1,
-   "rank": 272,
-   "versions": 1
-  },
-  {
-   "seg": "suvs",
-   "brand": "Peugeot",
-   "brandKey": "peugeot",
-   "model": "3008 N",
-   "modelKey": "3008 n",
-   "units": 1,
-   "rank": 273,
-   "versions": 1
-  },
-  {
-   "seg": "suvs",
-   "brand": "Zeekr",
-   "brandKey": "zeekr",
-   "model": "X Smart",
-   "modelKey": "x smart",
-   "units": 1,
-   "rank": 274,
-   "versions": 1
-  },
-  {
-   "seg": "suvs",
-   "brand": "Lynk & Co",
-   "brandKey": "lynkco",
-   "model": "Lynk CO 01",
-   "modelKey": "lynk co 01",
-   "units": 1,
-   "rank": 275,
-   "versions": 1
-  },
-  {
-   "seg": "suvs",
-   "brand": "GAC",
-   "brandKey": "gacmotor",
-   "model": "GS 8",
-   "modelKey": "gs 8",
-   "units": 1,
-   "rank": 276,
-   "versions": 1
-  },
-  {
-   "seg": "suvs",
-   "brand": "Audi",
-   "brandKey": "audi",
-   "model": "Q 8 Etron Sportback",
-   "modelKey": "q 8 etron sportback",
-   "units": 1,
-   "rank": 277,
-   "versions": 1
-  },
-  {
-   "seg": "suvs",
-   "brand": "Audi",
-   "brandKey": "audi",
-   "model": "Q 8 Etron Advanced 55",
-   "modelKey": "q 8 etron advanced 55",
-   "units": 1,
-   "rank": 278,
-   "versions": 1
-  },
-  {
-   "seg": "suvs",
-   "brand": "Audi",
-   "brandKey": "audi",
-   "model": "Q 8 55 Tfsi",
-   "modelKey": "q 8 55 tfsi",
-   "units": 1,
-   "rank": 279,
-   "versions": 1
-  },
-  {
-   "seg": "suvs",
-   "brand": "Audi",
-   "brandKey": "audi",
-   "model": "SQ 5 SB",
-   "modelKey": "sq 5 sb",
-   "units": 1,
-   "rank": 280,
+   "rank": 265,
    "versions": 1
   },
   {
@@ -5497,7 +5417,7 @@
    "model": "IX 1",
    "modelKey": "ix 1",
    "units": 1,
-   "rank": 281,
+   "rank": 266,
    "versions": 1
   },
   {
@@ -5507,27 +5427,57 @@
    "model": "IX 3",
    "modelKey": "ix 3",
    "units": 1,
-   "rank": 282,
+   "rank": 267,
    "versions": 1
   },
   {
    "seg": "suvs",
-   "brand": "MINI",
-   "brandKey": "mini",
-   "model": "Countryman",
-   "modelKey": "countryman",
+   "brand": "Changan",
+   "brandKey": "changan",
+   "model": "X 7 Plus",
+   "modelKey": "x 7 plus",
    "units": 1,
-   "rank": 283,
+   "rank": 268,
    "versions": 1
   },
   {
    "seg": "suvs",
-   "brand": "Rox",
-   "brandKey": "rox",
-   "model": "01 7",
-   "modelKey": "01 7",
+   "brand": "Maserati",
+   "brandKey": "maserati",
+   "model": "Grecale",
+   "modelKey": "grecale",
    "units": 1,
-   "rank": 284,
+   "rank": 269,
+   "versions": 1
+  },
+  {
+   "seg": "suvs",
+   "brand": "Maserati",
+   "brandKey": "maserati",
+   "model": "Grecale Modena",
+   "modelKey": "grecale modena",
+   "units": 1,
+   "rank": 270,
+   "versions": 1
+  },
+  {
+   "seg": "suvs",
+   "brand": "Lynk & Co",
+   "brandKey": "lynkco",
+   "model": "Lynk CO 01",
+   "modelKey": "lynk co 01",
+   "units": 1,
+   "rank": 271,
+   "versions": 1
+  },
+  {
+   "seg": "suvs",
+   "brand": "Lynk & Co",
+   "brandKey": "lynkco",
+   "model": "Lynk CO 08 Pro",
+   "modelKey": "lynk co 08 pro",
+   "units": 1,
+   "rank": 272,
    "versions": 1
   },
   {
@@ -5537,7 +5487,217 @@
    "model": "Coolray",
    "modelKey": "coolray",
    "units": 1,
+   "rank": 273,
+   "versions": 1
+  },
+  {
+   "seg": "suvs",
+   "brand": "Bestune",
+   "brandKey": "bestune",
+   "model": "B 70",
+   "modelKey": "b 70",
+   "units": 1,
+   "rank": 274,
+   "versions": 1
+  },
+  {
+   "seg": "suvs",
+   "brand": "Peugeot",
+   "brandKey": "peugeot",
+   "model": "3008 N",
+   "modelKey": "3008 n",
+   "units": 1,
+   "rank": 275,
+   "versions": 1
+  },
+  {
+   "seg": "suvs",
+   "brand": "Kia",
+   "brandKey": "kia",
+   "model": "EV 5 Air",
+   "modelKey": "ev 5 air",
+   "units": 1,
+   "rank": 276,
+   "versions": 1
+  },
+  {
+   "seg": "suvs",
+   "brand": "Land Rover",
+   "brandKey": "landrover",
+   "model": "Range Rover Velar",
+   "modelKey": "range rover velar",
+   "units": 1,
+   "rank": 277,
+   "versions": 1
+  },
+  {
+   "seg": "suvs",
+   "brand": "Land Rover",
+   "brandKey": "landrover",
+   "model": "Rrs",
+   "modelKey": "rrs",
+   "units": 1,
+   "rank": 278,
+   "versions": 1
+  },
+  {
+   "seg": "suvs",
+   "brand": "Land Rover",
+   "brandKey": "landrover",
+   "model": "Defender Octa Black E 635 PS V 8",
+   "modelKey": "defender octa black e 635 ps v 8",
+   "units": 1,
+   "rank": 279,
+   "versions": 1
+  },
+  {
+   "seg": "suvs",
+   "brand": "Zeekr",
+   "brandKey": "zeekr",
+   "model": "X Smart",
+   "modelKey": "x smart",
+   "units": 1,
+   "rank": 280,
+   "versions": 1
+  },
+  {
+   "seg": "suvs",
+   "brand": "GWM",
+   "brandKey": "gwm",
+   "model": "Haval Jolion Max",
+   "modelKey": "haval jolion max",
+   "units": 1,
+   "rank": 281,
+   "versions": 1
+  },
+  {
+   "seg": "suvs",
+   "brand": "Smart",
+   "brandKey": "smart",
+   "model": "1 Brabus",
+   "modelKey": "1 brabus",
+   "units": 1,
+   "rank": 282,
+   "versions": 1
+  },
+  {
+   "seg": "suvs",
+   "brand": "Mercedes-Benz",
+   "brandKey": "mercedesbenz",
+   "model": "Amg Gla 35",
+   "modelKey": "amg gla 35",
+   "units": 1,
+   "rank": 283,
+   "versions": 1
+  },
+  {
+   "seg": "suvs",
+   "brand": "Chery",
+   "brandKey": "chery",
+   "model": "Tiggo 4 Pro",
+   "modelKey": "tiggo 4 pro",
+   "units": 1,
+   "rank": 284,
+   "versions": 1
+  },
+  {
+   "seg": "suvs",
+   "brand": "Volvo",
+   "brandKey": "volvo",
+   "model": "XC 40 Recharge",
+   "modelKey": "xc 40 recharge",
+   "units": 1,
    "rank": 285,
+   "versions": 1
+  },
+  {
+   "seg": "suvs",
+   "brand": "Volvo",
+   "brandKey": "volvo",
+   "model": "XC 60 Recharge Plus T 8",
+   "modelKey": "xc 60 recharge plus t 8",
+   "units": 1,
+   "rank": 286,
+   "versions": 1
+  },
+  {
+   "seg": "suvs",
+   "brand": "Volvo",
+   "brandKey": "volvo",
+   "model": "XC 90 Recharge",
+   "modelKey": "xc 90 recharge",
+   "units": 1,
+   "rank": 287,
+   "versions": 1
+  },
+  {
+   "seg": "suvs",
+   "brand": "Volvo",
+   "brandKey": "volvo",
+   "model": "XC 90 Recharge Plus T 8",
+   "modelKey": "xc 90 recharge plus t 8",
+   "units": 1,
+   "rank": 288,
+   "versions": 1
+  },
+  {
+   "seg": "suvs",
+   "brand": "Volvo",
+   "brandKey": "volvo",
+   "model": "XC 90 Essential Bright",
+   "modelKey": "xc 90 essential bright",
+   "units": 1,
+   "rank": 289,
+   "versions": 1
+  },
+  {
+   "seg": "suvs",
+   "brand": "Volvo",
+   "brandKey": "volvo",
+   "model": "XC 40 Plus Dark",
+   "modelKey": "xc 40 plus dark",
+   "units": 1,
+   "rank": 290,
+   "versions": 1
+  },
+  {
+   "seg": "suvs",
+   "brand": "Volvo",
+   "brandKey": "volvo",
+   "model": "XC 40",
+   "modelKey": "xc 40",
+   "units": 1,
+   "rank": 291,
+   "versions": 1
+  },
+  {
+   "seg": "suvs",
+   "brand": "Rox",
+   "brandKey": "rox",
+   "model": "01 7",
+   "modelKey": "01 7",
+   "units": 1,
+   "rank": 292,
+   "versions": 1
+  },
+  {
+   "seg": "suvs",
+   "brand": "Ford",
+   "brandKey": "ford",
+   "model": "Explorer",
+   "modelKey": "explorer",
+   "units": 1,
+   "rank": 293,
+   "versions": 1
+  },
+  {
+   "seg": "suvs",
+   "brand": "GAC",
+   "brandKey": "gacmotor",
+   "model": "GS 8",
+   "modelKey": "gs 8",
+   "units": 1,
+   "rank": 294,
    "versions": 1
   },
   {
@@ -5547,7 +5707,47 @@
    "model": "E 5",
    "modelKey": "e 5",
    "units": 1,
-   "rank": 286,
+   "rank": 295,
+   "versions": 1
+  },
+  {
+   "seg": "suvs",
+   "brand": "Audi",
+   "brandKey": "audi",
+   "model": "Q 8 Etron Sportback",
+   "modelKey": "q 8 etron sportback",
+   "units": 1,
+   "rank": 296,
+   "versions": 1
+  },
+  {
+   "seg": "suvs",
+   "brand": "Audi",
+   "brandKey": "audi",
+   "model": "Q 8 Etron Advanced 55",
+   "modelKey": "q 8 etron advanced 55",
+   "units": 1,
+   "rank": 297,
+   "versions": 1
+  },
+  {
+   "seg": "suvs",
+   "brand": "Audi",
+   "brandKey": "audi",
+   "model": "Q 8 55 Tfsi",
+   "modelKey": "q 8 55 tfsi",
+   "units": 1,
+   "rank": 298,
+   "versions": 1
+  },
+  {
+   "seg": "suvs",
+   "brand": "Audi",
+   "brandKey": "audi",
+   "model": "SQ 5 SB",
+   "modelKey": "sq 5 sb",
+   "units": 1,
+   "rank": 299,
    "versions": 1
   }
  ]
