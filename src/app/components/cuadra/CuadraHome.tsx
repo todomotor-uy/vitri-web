@@ -10,10 +10,10 @@ import { getLatestBlogPosts } from '@/lib/blog'
 import { fetchEvents, selectHomeEvents, todayKey } from '@/lib/events'
 import { formatDate } from '@/lib/format'
 import { placeLabel } from '@/lib/location'
-import { BIZ, SITE_CONFIG } from '@/lib/tenant'
+import { SITE_CONFIG } from '@/lib/tenant'
 import { SITE_LOGO, SITE_NAME, SITE_URL } from '@/lib/site'
 import { getSiteSettings } from '@/lib/site-settings.server'
-import { hasModule } from '@/lib/site-settings'
+import { hasModule, type CategoryOption } from '@/lib/site-settings'
 import type { Classified, Dealership } from '@/types/classified'
 import type { SiteEvent } from '@/types/event'
 import type { BlogPost } from '@/types/blog'
@@ -36,11 +36,40 @@ const CATEGORY_ICONS: Record<string, LucideIcon> = {
   other: Sparkles,
 }
 
+/** The order the home shows the categories in; other pages keep the settings'. */
+const CATEGORY_ORDER = [
+  'crafts', 'ceramics', 'textiles', 'jewelry', 'decor', 'paintings', 'prints', 'photography', 'services', 'other',
+]
+
+/** A sorted copy. Keys not in CATEGORY_ORDER go last, in their original order. */
+function byHomeOrder(categories: CategoryOption[]): CategoryOption[] {
+  const rank = (key: string) => {
+    const i = CATEGORY_ORDER.indexOf(key)
+    return i < 0 ? CATEGORY_ORDER.length : i
+  }
+  return [...categories].sort((a, b) => rank(a.key) - rank(b.key))
+}
+
+const HANDS = [
+  {
+    title: 'Manos y oficio',
+    text: 'Cerámica, madera, textil, cuero, joyería y más: piezas hechas a mano, con el tiempo y el cuidado de un oficio.',
+  },
+  {
+    title: 'Con nombre e historia',
+    text: 'Cada artesano y artista tiene su propia página para mostrar y compartir su trabajo, con su nombre, su historia y su contacto.',
+  },
+  {
+    title: 'Hablás directo con quien lo hizo',
+    text: 'Si una pieza te gusta, le escribís a la persona que la hizo. Te cuenta cómo la hizo, de qué materiales y qué más tiene en su taller.',
+  },
+]
+
 /**
- * Cuadra's home: the work first. Photographers, painters and artisans come to
- * show what they make, so the news comes right after the categories, then the
- * newest pieces, the people behind them, and the fairs and shows (events in
- * progress or upcoming, with their date range).
+ * Cuadra's home: the people who make the work. After the hero come the
+ * categories, what "made by people" means, the artisans and artists, their
+ * newest pieces, the fairs and shows (events in progress or upcoming, with
+ * their date range) and the news.
  *
  * Every section has an empty state that invites the first artist to publish,
  * because a new site starts with nothing in it. A failed fetch degrades to
@@ -81,22 +110,22 @@ export default async function CuadraHome() {
       <section className="cu-hero">
         <div className="cu-hero__in">
           <div className="cu-hero__copy">
-            <span className="cu-hero__eyebrow">Hecho en Uruguay</span>
-            <h1>Fotografía, arte y artesanías de quienes las hacen.</h1>
+            <span className="cu-hero__eyebrow">Hecho por personas · Hecho en Uruguay</span>
+            <h1>Hecho por personas.</h1>
             <p>
-              Fotógrafos, artistas y artesanos verificados muestran y venden su trabajo. Mirá, elegí y hablá
-              directo con quien lo hizo.
+              Artesanías, arte y oficios de Uruguay, con manos reales, oficio e historia detrás de cada pieza.
+              Conocé a quien la hizo y hablale directo.
             </p>
             <div className="cu-hero__ctas">
               {on('classifieds') && (
                 <Link href="/clasificados" className="tm-btn tm-btn--lg">
-                  Ver obras
+                  Conocé las piezas
                 </Link>
               )}
               {on('classifieds') && (
                 <PublishLink
                   className="tm-btn tm-btn--lg tm-btn--secondary"
-                  join={<>Sumate como {BIZ.one}</>}
+                  join="Sumate como artesano o artista"
                 >
                   <Plus size={16} aria-hidden="true" /> Publicar mi trabajo
                 </PublishLink>
@@ -109,8 +138,11 @@ export default async function CuadraHome() {
 
       {on('classifieds') && (
         <section className="h-sect">
+          <div className="h-sect__head">
+            <h2>Explorá por oficio</h2>
+          </div>
           <div className="cu-cats">
-            {settings.categories.map((c) => {
+            {byHomeOrder(settings.categories).map((c) => {
               const Icon = CATEGORY_ICONS[c.key] ?? Sparkles
               return (
                 <Link key={c.key} href={`/clasificados?category=${c.key}`} className="cu-cat">
@@ -123,73 +155,29 @@ export default async function CuadraHome() {
         </section>
       )}
 
-      {on('news') && posts.length > 0 && (
-        <section className="h-sect">
-          <div className="h-sect__head">
-            <div>
-              <h2>{SITE_CONFIG.copy.blog.title}</h2>
-              <p>Entrevistas, guías y lo que pasa en el mundo del arte y el oficio</p>
-            </div>
-            <Link href="/blog" className="h-link">
-              Ver todas <ArrowRight size={16} aria-hidden="true" />
-            </Link>
+      <section className="h-sect">
+        <div className="h-sect__head">
+          <div>
+            <h2>Hecho por personas</h2>
+            <p>Detrás de cada pieza hay alguien: sus manos, su taller y su forma de hacer las cosas.</p>
           </div>
-          <div className="h-posts">
-            {posts.map((post) => (
-              <Link href={`/blog/${post.slug}`} key={post.id} className="h-post">
-                <div className="h-post__top">
-                  {post.coverImage
-                    ? <Image src={post.coverImage} alt="" fill sizes="(max-width: 1000px) 100vw, 33vw" style={{ objectFit: 'cover' }} />
-                    : <Newspaper size={30} aria-hidden="true" />}
-                </div>
-                <div className="h-post__b">
-                  <span className="h-post__tag">{post.tags?.[0] || SITE_CONFIG.copy.blog.title}</span>
-                  <h3 className="h-post__t">{post.title}</h3>
-                  <span className="h-post__d">{formatDate(post.publishedAt)}</span>
-                </div>
-              </Link>
-            ))}
-          </div>
-        </section>
-      )}
-
-      {on('classifieds') && (
-        <section className="h-sect">
-          <div className="h-sect__head">
-            <div>
-              <h2>Recién publicadas</h2>
-              <p>Lo último que subieron fotógrafos, artistas y artesanos</p>
+        </div>
+        <div className="cu-hands">
+          {HANDS.map((h) => (
+            <div key={h.title} className="cu-hand">
+              <h3>{h.title}</h3>
+              <p>{h.text}</p>
             </div>
-            <Link href="/clasificados" className="h-link">
-              Ver todas <ArrowRight size={16} aria-hidden="true" />
-            </Link>
-          </div>
-          {works.length > 0 ? (
-            <div className="nh-grid">
-              {works.slice(0, 8).map((c) => (
-                <ClassifiedCard key={c.id} classified={c} />
-              ))}
-            </div>
-          ) : (
-            <div className="nh-empty">
-              <strong>Todavía no hay obras publicadas</strong>
-              ¿Hacés fotos, cuadros o artesanías? Pedí tu perfil de artista y, una vez verificado, publicá tus obras.
-              <div style={{ marginTop: 16 }}>
-                <Link href="/comercios/solicitar" className="tm-btn">
-                  <Plus size={16} aria-hidden="true" /> Pedir mi perfil
-                </Link>
-              </div>
-            </div>
-          )}
-        </section>
-      )}
+          ))}
+        </div>
+      </section>
 
       {on('storefronts') && (
         <section className="h-sect">
           <div className="h-sect__head">
             <div>
-              <h2>Artistas</h2>
-              <p>Cada uno con su perfil: todo su trabajo, su historia y cómo contactarlo</p>
+              <h2>Artesanos y artistas</h2>
+              <p>Cada uno con su propia página: su trabajo, su historia y cómo contactarlo</p>
             </div>
             <Link href="/comercios" className="h-link">
               Ver todos <ArrowRight size={16} aria-hidden="true" />
@@ -220,8 +208,40 @@ export default async function CuadraHome() {
             </div>
           ) : (
             <div className="nh-empty">
-              <strong>Pronto, los primeros perfiles</strong>
-              {SITE_CONFIG.copy.storefronts.emptyHint}
+              <strong>Pronto, los primeros artesanos y artistas</strong>
+              Si hacés artesanías, arte u oficios, pedí tu perfil: tu propia página para mostrar y compartir tu
+              trabajo hoy, con tu nombre y tu contacto.
+            </div>
+          )}
+        </section>
+      )}
+
+      {on('classifieds') && (
+        <section className="h-sect">
+          <div className="h-sect__head">
+            <div>
+              <h2>Recién publicadas</h2>
+              <p>Lo último que subieron artesanos, artistas y fotógrafos</p>
+            </div>
+            <Link href="/clasificados" className="h-link">
+              Ver todas <ArrowRight size={16} aria-hidden="true" />
+            </Link>
+          </div>
+          {works.length > 0 ? (
+            <div className="nh-grid">
+              {works.slice(0, 8).map((c) => (
+                <ClassifiedCard key={c.id} classified={c} />
+              ))}
+            </div>
+          ) : (
+            <div className="nh-empty">
+              <strong>Pronto, las primeras piezas hechas por personas</strong>
+              ¿Hacés artesanías, arte u oficios? Pedí tu perfil y, una vez verificado, mostrá tu trabajo.
+              <div style={{ marginTop: 16 }}>
+                <Link href="/comercios/solicitar" className="tm-btn">
+                  <Plus size={16} aria-hidden="true" /> Pedir mi perfil
+                </Link>
+              </div>
             </div>
           )}
         </section>
@@ -231,10 +251,11 @@ export default async function CuadraHome() {
         <section className="h-sect">
           <div className="nh-band">
             <div>
-              <h2>¿Hacés fotos, cuadros o artesanías?</h2>
+              <h2>¿Hacés artesanías, arte u oficios?</h2>
               <p>
-                En {SITE_NAME} publican artistas verificados. Pedí tu perfil: todas tus obras con tu nombre, tu
-                historia y tus datos de contacto en una sola página, y más fotos por obra.
+                En Cuadra, cada pieza tiene a una persona detrás. Pedí tu perfil y tené tu propia página para
+                mostrar y compartir tu trabajo hoy, con tu nombre, tu historia y tu contacto. Revisamos cada
+                perfil a mano y, si a alguien le interesa tu trabajo, te escribe directo a vos.
               </p>
             </div>
             <div className="nh-band__actions">
@@ -251,7 +272,7 @@ export default async function CuadraHome() {
           <div className="h-sect__head">
             <div>
               <h2>Ferias y muestras</h2>
-              <p>Dónde ver el trabajo en persona</p>
+              <p>Dónde conocer a quienes lo hacen y ver su trabajo en persona</p>
             </div>
             <Link href="/eventos" className="h-link">
               Ver calendario <ArrowRight size={16} aria-hidden="true" />
@@ -269,6 +290,36 @@ export default async function CuadraHome() {
               Pronto vas a encontrar acá ferias, muestras y talleres abiertos.
             </div>
           )}
+        </section>
+      )}
+
+      {on('news') && posts.length > 0 && (
+        <section className="h-sect">
+          <div className="h-sect__head">
+            <div>
+              <h2>{SITE_CONFIG.copy.blog.title}</h2>
+              <p>Entrevistas a quienes hacen, guías y lo que pasa en ferias, talleres y oficios</p>
+            </div>
+            <Link href="/blog" className="h-link">
+              Ver todas <ArrowRight size={16} aria-hidden="true" />
+            </Link>
+          </div>
+          <div className="h-posts">
+            {posts.map((post) => (
+              <Link href={`/blog/${post.slug}`} key={post.id} className="h-post">
+                <div className="h-post__top">
+                  {post.coverImage
+                    ? <Image src={post.coverImage} alt="" fill sizes="(max-width: 1000px) 100vw, 33vw" style={{ objectFit: 'cover' }} />
+                    : <Newspaper size={30} aria-hidden="true" />}
+                </div>
+                <div className="h-post__b">
+                  <span className="h-post__tag">{post.tags?.[0] || SITE_CONFIG.copy.blog.title}</span>
+                  <h3 className="h-post__t">{post.title}</h3>
+                  <span className="h-post__d">{formatDate(post.publishedAt)}</span>
+                </div>
+              </Link>
+            ))}
+          </div>
         </section>
       )}
     </div>

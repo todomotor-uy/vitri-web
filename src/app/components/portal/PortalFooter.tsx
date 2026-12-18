@@ -5,9 +5,20 @@ import { BIZ, IS_CUADRA, SITE_CONFIG } from '@/lib/tenant'
 /** The site's own name for a section, as its menu says it. */
 const navLabel = (href: string, fallback: string) => SITE_CONFIG.nav.find((l) => l.href === href)?.label ?? fallback
 import { getSiteSettings } from '@/lib/site-settings.server'
-import { hasModule } from '@/lib/site-settings'
+import { hasModule, type CategoryOption } from '@/lib/site-settings'
 import { BrandLogo } from './BrandLogo'
 import PublishLink from '../PublishLink'
+
+/** Cuadra's footer lists these categories, whatever order the settings have. */
+const CUADRA_FOOTER_CATEGORIES = ['crafts', 'ceramics', 'paintings', 'prints', 'photography']
+
+/** A key the site does not have is skipped; with none of them, the first five. */
+function footerCategories(categories: CategoryOption[]): CategoryOption[] {
+  const picked = IS_CUADRA
+    ? CUADRA_FOOTER_CATEGORIES.flatMap((key) => categories.filter((c) => c.key === key))
+    : []
+  return picked.length > 0 ? picked : categories.slice(0, 5)
+}
 
 export default async function PortalFooter() {
   const settings = await getSiteSettings()
@@ -26,7 +37,7 @@ export default async function PortalFooter() {
           {on('classifieds') && (
             <div className="k-footer__col">
               <h5>{navLabel('/clasificados', 'Clasificados')}</h5>
-              {settings.categories.slice(0, 5).map((c) => (
+              {footerCategories(settings.categories).map((c) => (
                 <Link key={c.key} href={`/clasificados?category=${c.key}`}>{c.label}</Link>
               ))}
             </div>
