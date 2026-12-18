@@ -424,14 +424,14 @@ const CUADRA: SiteConfig = {
   copy: {
     ogDescription: 'Fotografía, arte y artesanías de autores uruguayos',
     homeOg: {
-      alt: 'Cuadra — Fotografía, arte y artesanías de Uruguay',
-      eyebrow: 'Hecho en Uruguay',
-      title: 'Fotografía, arte y artesanías de quienes las hacen',
-      subtitle: 'Fotógrafos, artistas y artesanos publican su trabajo gratis. Contacto directo.',
+      alt: 'Cuadra — Hecho por personas: artesanías, arte y oficios de Uruguay',
+      eyebrow: 'HECHO EN URUGUAY',
+      title: 'Hecho por personas.',
+      subtitle: 'Artesanías, arte y oficios con nombre, manos e historia.',
     },
     footerBlurb:
-      'Fotógrafos, artistas y artesanos uruguayos muestran y venden su trabajo. Sin intermediarios: hablás directo con quien lo hace.',
-    footerTagline: 'Arte y oficio en Uruguay',
+      'Artesanías, arte y oficios hechos por personas en Uruguay. Sin intermediarios: hablás directo con quien lo hace.',
+    footerTagline: 'Hecho por personas, en Uruguay',
     notFoundSearch: 'entre las obras',
     blog: {
       title: 'Novedades',

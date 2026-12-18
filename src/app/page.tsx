@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { fetchVehicles, fetchFilters } from "@/lib/api";
 import { getLatestVehicles, getCountByCategory } from "@/lib/data";
 import { absoluteUrl, SITE_LOGO, SITE_NAME, SITE_URL } from "@/lib/site";
@@ -27,6 +28,28 @@ import CuadraHome from "./components/cuadra/CuadraHome";
 // Vehicle counts and the latest listings move at most daily; the fetches
 // underneath already revalidate on their own.
 export const revalidate = 3600;
+
+/**
+ * Cuadra's home has its own title and social text; its other pages keep the
+ * layout's. openGraph and twitter replace the layout's objects instead of
+ * merging with them, so their other fields are repeated. The image and its alt
+ * come from opengraph-image.tsx.
+ */
+const CUADRA_DESCRIPTION =
+  'Artesanías, arte y oficios hechos por personas en Uruguay. Conocé a artesanos y artistas con nombre e historia, y hablá directo con quien hizo cada pieza.';
+const CUADRA_SOCIAL = {
+  title: 'Cuadra · Hecho por personas',
+  description: 'Artesanías, arte y oficios hechos por personas en Uruguay. Conocé a quien lo hizo y hablale directo.',
+};
+
+export const metadata: Metadata = IS_CUADRA
+  ? {
+      title: { absolute: 'Cuadra | Hecho por personas: artesanías, arte y oficios de Uruguay' },
+      description: CUADRA_DESCRIPTION,
+      openGraph: { ...CUADRA_SOCIAL, type: 'website', siteName: SITE_NAME, locale: 'es_UY', url: SITE_URL },
+      twitter: { ...CUADRA_SOCIAL, card: 'summary_large_image' },
+    }
+  : {};
 
 const organizationJsonLd = {
   '@context': 'https://schema.org',
