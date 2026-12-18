@@ -78,7 +78,7 @@ describe('CuadraHome', () => {
     const html = renderToStaticMarkup(await CuadraHome())
     expect(mocks.fetchEvents).toHaveBeenCalledWith({ limit: 40, current: true })
     expect(html.indexOf('Una nota')).toBeGreaterThan(0)
-    expect(html.indexOf('Una nota')).toBeGreaterThan(html.indexOf('Ferias y muestras'))
+    expect(html.indexOf('Una nota')).toBeGreaterThan(html.indexOf('Ferias, muestras y talleres'))
     expect(html).toContain('Nueva')
     expect(html).not.toContain('Vieja')
     expect(html).toContain('ev-item__date--range')
@@ -116,7 +116,7 @@ describe('CuadraHome', () => {
       'Artesanos y artistas',
       'Recién publicadas',
       '¿Hacés artesanías, arte u oficios?',
-      'Ferias y muestras',
+      'Ferias, muestras y talleres',
       'Novedades',
     ])
     expect(texts(html, /<h1>([^<]*)</g)).toEqual(['Hecho por personas.'])

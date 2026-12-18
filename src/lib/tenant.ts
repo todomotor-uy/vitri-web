@@ -411,7 +411,7 @@ const CUADRA: SiteConfig = {
   nav: [
     { href: '/clasificados', label: 'Obras' },
     { href: '/comercios', label: 'Artistas' },
-    { href: '/eventos', label: 'Ferias y muestras' },
+    { href: '/eventos', label: 'Ferias, muestras y talleres' },
     { href: '/blog', label: 'Novedades' },
   ],
   features: {
@@ -462,7 +462,7 @@ const CUADRA: SiteConfig = {
     },
     cityPlaceholder: 'Ej. Montevideo',
     events: {
-      title: 'Ferias y muestras',
+      title: 'Ferias, muestras y talleres',
       description: 'Calendario de ferias, muestras, exposiciones y talleres de fotografía, arte y artesanía en Uruguay.',
       subtitle: 'Ferias, muestras, exposiciones y talleres para ver el trabajo en persona.',
       multiDayExample: 'una feria de fin de semana',
