@@ -163,9 +163,32 @@ describe('publish copy', () => {
     return renderToStaticMarkup(<PublishNote neverExpires={neverExpires} businessName={businessName} />)
   }
 
-  it.each(TENANTS)('keeps the 30-day text with the flag off on %s', async (tenant) => {
-    expect(await note(tenant, false)).toContain(OLD_OWN)
+  const CUADRA_OWN = 'Queda activo 30 días y lo podés renovar cuando esté por vencer.'
+  const FREE = /gratis|gratuit|sin costo|sin cargo/i
+
+  it.each(TENANTS)('keeps the 30-day business text with the flag off on %s', async (tenant) => {
     expect(await note(tenant, false, 'Taller')).toContain('Queda activo 30 días y se puede renovar.')
+  })
+
+  it.each(['todomotor-uy', 'nauti-uy'] as TenantId[])('keeps the exact own-listing markup on %s', async (tenant) => {
+    for (const flag of [false, true]) {
+      expect(await note(tenant, flag)).toBe(`<p class="text-sm text-muted -mt-3">${OLD_OWN}</p>`)
+      expect(await note(tenant, flag, 'Taller')).toBe(
+        '<p class="text-sm text-muted -mt-3">Lo publicás como producto de <strong class="text-ink">Taller</strong>: ' +
+          'aparece en su página y cualquier encargado lo puede editar. Queda activo 30 días y se puede renovar.</p>'
+      )
+    }
+  })
+
+  it('never says publishing is free on Cuadra', async () => {
+    expect(await note('cuadra-uy', false)).toBe(`<p class="text-sm text-muted -mt-3">${CUADRA_OWN}</p>`)
+    expect(await note('cuadra-uy', true)).toContain(
+      'Si tu perfil todavía no está aprobado, quedan activas 30 días y las podés renovar cuando estén por vencer.'
+    )
+    for (const flag of [false, true]) {
+      expect(await note('cuadra-uy', flag)).not.toMatch(FREE)
+      expect(await note('cuadra-uy', flag, 'Taller')).not.toMatch(FREE)
+    }
   })
 
   it.each(['todomotor-uy', 'nauti-uy'] as TenantId[])('ignores the flag on %s', async (tenant) => {
@@ -175,7 +198,7 @@ describe('publish copy', () => {
   it('says approved works do not expire on Cuadra with the flag on', async () => {
     const own = await note('cuadra-uy', true)
     expect(own).toContain('Las obras de un perfil aprobado no vencen, y las de Servicios tampoco.')
-    expect(own).not.toContain(OLD_OWN)
+    expect(own).not.toContain(CUADRA_OWN)
     expect(await note('cuadra-uy', true, 'Taller')).toContain('Las obras de un perfil aprobado no vencen.')
   })
 
