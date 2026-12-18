@@ -455,7 +455,7 @@ const CUADRA: SiteConfig = {
       allLink: 'Todas las obras',
       title: 'Obras en venta: fotografía, cuadros y artesanías',
       description:
-        'Fotografía, cuadros, láminas, cerámica, textiles y decoración de autores uruguayos. Publicá tu obra gratis y vendé directo.',
+        'Artesanías, cerámica, textiles, fotografía, cuadros y láminas hechos por personas en Uruguay. Publicá tu obra y vendé directo.',
       summary: 'fotografía, arte y artesanías',
       titlePlaceholder: 'Ej. Faro de José Ignacio, copia firmada 40×60',
       descriptionPlaceholder: 'Técnica, medidas, materiales, edición o tiraje, si va con marco, envíos, etc.',

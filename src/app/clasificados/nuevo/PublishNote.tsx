@@ -21,10 +21,14 @@ export default function PublishNote({ businessName, neverExpires }: { businessNa
       </p>
     )
   }
+  // Cuadra's copy never talks about price. A branch of its own, so the other
+  // sites' markup stays exactly as it was.
+  if (IS_CUADRA && !neverExpires) {
+    return <p className="text-sm text-muted -mt-3">Queda activo 30 días y lo podés renovar cuando esté por vencer.</p>
+  }
   return lasting ? (
     <p className="text-sm text-muted -mt-3">
-      Publicar es gratis. Las obras de un perfil aprobado no vencen, y las de Servicios tampoco. Si tu perfil todavía no
-      está aprobado, quedan activas 30 días y las podés renovar cuando estén por vencer.
+      Las obras de un perfil aprobado no vencen, y las de Servicios tampoco. Si tu perfil todavía no está aprobado, quedan activas 30 días y las podés renovar cuando estén por vencer.
     </p>
   ) : (
     <p className="text-sm text-muted -mt-3">
