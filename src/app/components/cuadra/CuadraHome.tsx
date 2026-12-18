@@ -271,7 +271,7 @@ export default async function CuadraHome() {
         <section className="h-sect">
           <div className="h-sect__head">
             <div>
-              <h2>Ferias y muestras</h2>
+              <h2>Ferias, muestras y talleres</h2>
               <p>Dónde conocer a quienes lo hacen y ver su trabajo en persona</p>
             </div>
             <Link href="/eventos" className="h-link">

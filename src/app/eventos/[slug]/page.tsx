@@ -14,7 +14,7 @@ import {
   sessionTime,
 } from '@/lib/events'
 import { absoluteUrl, SITE_NAME } from '@/lib/site'
-import { SITE_CONFIG } from '@/lib/tenant'
+import { IS_CUADRA, SITE_CONFIG } from '@/lib/tenant'
 import { blogTagsHref } from '@/lib/blog-tags'
 import JsonLd from '../../components/JsonLd'
 
@@ -165,7 +165,7 @@ export default async function EventPage({ params }: PageProps) {
       {event.tags.length > 0 && (
         <div className="flex flex-wrap gap-2 mt-8 pt-6 border-t border-hairline">
           {event.tags.map((t) => (
-            <Link key={t} href={blogTagsHref([t])} rel="nofollow" prefetch={false} className="tm-chip">
+            <Link key={t} href={IS_CUADRA ? `/eventos?tags=${encodeURIComponent(t)}` : blogTagsHref([t])} rel="nofollow" prefetch={false} className="tm-chip">
               #{t}
             </Link>
           ))}
