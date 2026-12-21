@@ -10,7 +10,7 @@
 
 import type { CuratedNode } from '@/lib/buying-guide/types'
 
-export const PICKS_UPDATED_AT = '2026-12-14'
+export const PICKS_UPDATED_AT = '2026-12-21'
 
 export const CURATED_PICKS: CuratedNode[] = [
   // ───────────────────────────── FAMILIA ─────────────────────────────
@@ -69,7 +69,7 @@ export const CURATED_PICKS: CuratedNode[] = [
     use: 'ciudad', band: 'hasta-20k',
     picks: [
       { slug: 'uy-hyundai-hb20-2025-10-comfort-m-t', why: ['6 airbags, AEB y asistente de carril desde 16.990', '3,94 m: fácil de estacionar', 'Red Hyundai y buena reventa'] },
-      { slug: 'uy-leapmotor-t03-2025-luxury', why: ['Eléctrico con 280 km de autonomía por 19.990', '6 airbags, AEB y asistente de carril', '3,62 m, ideal para el centro'] },
+      { slug: 'uy-jmc-jmev-3-2026-easy-plus-3024-kwh', why: ['Eléctrico con 262 km de autonomía por 18.990', '6 airbags, AEB, carril, crucero adaptativo y punto ciego', 'Cámara 360 y CarPlay en 3,72 m de largo', 'N.º 9 en ventas de autos 2026 en Uruguay (ACAU)'] },
       { slug: 'uy-suzuki-swift-hybrid-2027-gl-12-mt', why: ['6 airbags, AEB, carril y crucero adaptativo desde 16.990', '3,86 m: fácil de estacionar', 'CarPlay y acceso sin llave', 'Marca con red de servicio consolidada'] },
       { slug: 'uy-byd-seagull-2025-gl', why: ['Eléctrico de 300 km de autonomía', 'CarPlay, cámara y sensores de estacionamiento', '3,78 m y bajo costo por km'] },
       { slug: 'uy-chevrolet-onix-2025-lt-1-0', why: ['6 airbags y acceso sin llave', 'Uno de los hatch más vendidos: repuestos y reventa', 'Motor 1.0 de bajo consumo'] },
