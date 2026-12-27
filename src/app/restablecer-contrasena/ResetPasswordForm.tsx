@@ -33,7 +33,9 @@ export default function ResetPasswordForm() {
       if (found) window.history.replaceState(null, '', window.location.pathname)
       return found
     }
-    const initial = takeToken(params.get('token'))
+    // The inline script on the page may already have taken it out of the address.
+    const early = (window as Window & { __vitriResetToken?: string }).__vitriResetToken
+    const initial = takeToken(params.get('token')) || early || null
     // A second run (Strict Mode) finds the address already clean.
     setToken((current) => current || initial)
 

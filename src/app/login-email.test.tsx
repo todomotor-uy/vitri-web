@@ -315,6 +315,37 @@ describe('/restablecer-contrasena', () => {
     expect(mocks.confirmPasswordReset).toHaveBeenCalledWith('newer', 'secreto123')
   })
 
+  it('uses the token the inline script took out of the address before hydration', async () => {
+    window.history.replaceState(null, '', '/restablecer-contrasena')
+    mocks.query = ''
+    ;(window as Window & { __vitriResetToken?: string }).__vitriResetToken = 'early'
+    mocks.confirmPasswordReset.mockResolvedValue({ ok: true })
+    await mount(['email'], <StrictMode><ResetPasswordForm /></StrictMode>)
+    await send()
+    expect(mocks.confirmPasswordReset).toHaveBeenCalledWith('early', 'secreto123')
+    delete (window as Window & { __vitriResetToken?: string }).__vitriResetToken
+  })
+
+  it('ships an inline script that clears the token from the address while parsing', async () => {
+    const { readFileSync } = await import('node:fs')
+    const src = readFileSync('src/app/restablecer-contrasena/page.tsx', 'utf8')
+    expect(src).toContain('window.__vitriResetToken=t')
+    expect(src).toContain("history.replaceState(null,'',location.pathname)")
+    const script = src.match(/const TAKE_TOKEN_EARLY = `([^`]+)`/)![1]
+    for (const [url, want] of [
+      ['/restablecer-contrasena#token=h1', 'h1'],
+      ['/restablecer-contrasena?token=q1', 'q1'],
+      ['/restablecer-contrasena?token=q1#token=h1', 'h1'],
+    ] as const) {
+      window.history.replaceState(null, '', url)
+      delete (window as Window & { __vitriResetToken?: string }).__vitriResetToken
+      new Function(script)()
+      expect((window as Window & { __vitriResetToken?: string }).__vitriResetToken).toBe(want)
+      expect(window.location.pathname + window.location.search + window.location.hash).toBe('/restablecer-contrasena')
+    }
+    delete (window as Window & { __vitriResetToken?: string }).__vitriResetToken
+  })
+
   it('says so when the link has no token', async () => {
     mocks.query = ''
     await mount(['email'], <ResetPasswordForm />)
