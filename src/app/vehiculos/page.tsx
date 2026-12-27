@@ -13,6 +13,7 @@ import VehicleList from "../components/VehicleList";
 import CatalogPagination from "../components/CatalogPagination";
 import { CATALOG_PER_PAGE, catalogHref } from "@/lib/catalog";
 import JsonLd from "../components/JsonLd";
+import { notFoundWhenModuleOff, requireModule } from "@/lib/site-settings.server";
 
 /**
  * The catalogue, moved off `/`.
@@ -52,6 +53,7 @@ function filterParams(params: Awaited<PageProps['searchParams']>) {
 }
 
 export async function generateMetadata({ searchParams }: PageProps): Promise<Metadata> {
+  await requireModule('catalog');
   const params = await searchParams;
   const { category } = params;
   const page = Math.max(1, parseInt(params.page || '1', 10) || 1);
@@ -95,10 +97,11 @@ export async function generateMetadata({ searchParams }: PageProps): Promise<Met
 }
 
 export default async function VehiclesPage({ searchParams }: PageProps) {
+  await requireModule('catalog');
   const params = await searchParams;
   const page = Math.max(1, parseInt(params.page || '1', 10) || 1);
 
-  const { vehicles, meta } = await fetchVehicles({
+  const { vehicles, meta } = await notFoundWhenModuleOff(fetchVehicles({
     page,
     limit: CATALOG_PER_PAGE,
     brand: params.brand || undefined,
@@ -107,7 +110,7 @@ export default async function VehiclesPage({ searchParams }: PageProps) {
     minPrice: params.min_price ? parseInt(params.min_price) : undefined,
     maxPrice: params.max_price ? parseInt(params.max_price) : undefined,
     sort: (params.sort as NonNullable<Parameters<typeof fetchVehicles>[0]>['sort']) || undefined,
-  });
+  }));
 
   const filters = await fetchFilters();
   const brands = (filters.brands || []).map(b => b.name);

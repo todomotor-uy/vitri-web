@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { fetchVehicles } from '@/lib/api'
 import { Category } from '@/types/vehicle'
+import { moduleRoute } from '@/lib/site-settings.server'
 
 export async function GET(request: NextRequest) {
   const searchParams = request.nextUrl.searchParams
@@ -14,16 +15,18 @@ export async function GET(request: NextRequest) {
   const maxPrice = searchParams.get('max_price') ? parseInt(searchParams.get('max_price')!) : undefined
   const sort = (searchParams.get('sort') as NonNullable<Parameters<typeof fetchVehicles>[0]>['sort']) || undefined
 
-  const result = await fetchVehicles({
-    page,
-    limit,
-    brand,
-    category: (category && category !== 'all') ? category as Category : undefined,
-    fuelType,
-    minPrice,
-    maxPrice,
-    sort,
-  })
+  return moduleRoute('catalog', async () => {
+    const result = await fetchVehicles({
+      page,
+      limit,
+      brand,
+      category: (category && category !== 'all') ? category as Category : undefined,
+      fuelType,
+      minPrice,
+      maxPrice,
+      sort,
+    })
 
-  return NextResponse.json(result)
+    return NextResponse.json(result)
+  })
 }

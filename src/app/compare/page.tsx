@@ -9,6 +9,7 @@ import { hasBattery, showsDisplacement, showsFuelTank, showsGearCount } from "@/
 import { FuelTag } from "@/app/components/ui/FuelTag";
 import { ButtonLink } from "@/app/components/ui/Button";
 import CompareAdd from "@/app/components/CompareAdd";
+import { requireModule } from "@/lib/site-settings.server";
 
 export const metadata: Metadata = {
     title: "Comparador de Vehículos",
@@ -74,6 +75,7 @@ export default async function ComparatorPage({
 }: {
     searchParams: Promise<{ [key: string]: string | string[] | undefined }>
 }) {
+    await requireModule('catalog');
     const params = await searchParams;
 
     // Canonical param: ?vehicles=slug1,slug2,… — legacy ?vehicle1=&vehicle2= still accepted

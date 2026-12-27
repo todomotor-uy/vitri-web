@@ -3,7 +3,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest'
 import type { TenantId } from '@/lib/tenant'
 
 vi.mock('@/lib/site-settings.server', () => ({
-  getSiteSettings: async () => ({ modules: ['classifieds'], categories: [], verifiedSellersOnly: true }),
+  requireModule: async () => {}, getSiteSettings: async () => ({ modules: ['classifieds'], categories: [], verifiedSellersOnly: true }),
 }))
 
 const FREE = /gratis|gratuit|sin costo|sin cargo/i

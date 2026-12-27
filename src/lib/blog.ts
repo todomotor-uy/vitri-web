@@ -29,7 +29,9 @@ export async function fetchBlogPosts(params: FetchBlogPostsParams = {}): Promise
   })
 
   if (!response.ok) {
-    throw new Error(`Failed to fetch blog posts: ${response.statusText}`)
+    // The code tells a switched-off module apart (see notFoundWhenModuleOff).
+    const body = await response.json().catch(() => null)
+    throw Object.assign(new Error(`Failed to fetch blog posts: ${response.statusText}`), { code: body?.code })
   }
 
   const data: BlogListResponse = await response.json()

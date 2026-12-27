@@ -21,6 +21,7 @@ import { brandSlug } from "@/lib/catalog";
 import type { Vehicle } from "@/types/vehicle";
 import { IS_TODOMOTOR, SITE_CONFIG } from '@/lib/tenant';
 import ContextCtas from '@/app/components/ContextCtas';
+import { requireModule } from '@/lib/site-settings.server';
 
 type Params = Promise<{ slug: string }>
 
@@ -52,6 +53,7 @@ function buildMetaDescription(vehicle: Vehicle): string {
 }
 
 export async function generateMetadata({ params }: { params: Params }) {
+  await requireModule('catalog');
   const { slug } = await params;
   const vehicle = await getVehicleBySlug(slug);
   if (!vehicle) return { title: 'Vehiculo no encontrado' };
@@ -114,6 +116,7 @@ const transmissionNames: Record<string, string> = {
 };
 
 export default async function VehiclePage({ params }: { params: Params }) {
+  await requireModule('catalog');
   const { slug } = await params;
   const vehicle = await getVehicleBySlug(slug);
 

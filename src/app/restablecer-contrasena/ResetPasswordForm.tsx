@@ -15,8 +15,9 @@ type Status = 'form' | 'done' | 'invalid'
 export default function ResetPasswordForm() {
   const params = useSearchParams()
   // Kept in memory so it can be taken out of the address bar, where analytics
-  // and browser history would otherwise keep it.
-  const [token] = useState(() => params.get('token'))
+  // and browser history would otherwise keep it. Undefined until the address
+  // has been read: the server never sees the fragment.
+  const [token, setToken] = useState<string | null | undefined>(undefined)
   const { user, login } = useAuth()
   const [password, setPassword] = useState('')
   const [confirmation, setConfirmation] = useState('')
@@ -25,8 +26,33 @@ export default function ResetPasswordForm() {
   const [status, setStatus] = useState<Status>('form')
 
   useEffect(() => {
-    if (token) window.history.replaceState(null, '', window.location.pathname)
-  }, [token])
+    // #token=… is the current link format; ?token=… is in emails already sent.
+    const takeToken = (fallback: string | null) => {
+      const fromHash = new URLSearchParams(window.location.hash.slice(1)).get('token')
+      const found = fromHash || fallback
+      if (found) window.history.replaceState(null, '', window.location.pathname)
+      return found
+    }
+    // The inline script on the page may already have taken it out of the address.
+    const early = (window as Window & { __vitriResetToken?: string }).__vitriResetToken
+    const initial = takeToken(params.get('token')) || early || null
+    // A second run (Strict Mode) finds the address already clean.
+    setToken((current) => current || initial)
+
+    // Opening another reset link in this tab only changes the fragment.
+    const onHashChange = () => {
+      const next = takeToken(null)
+      if (!next) return
+      setToken(next)
+      setStatus('form')
+      setError(null)
+      setPending(false)
+    }
+    window.addEventListener('hashchange', onHashChange)
+    return () => window.removeEventListener('hashchange', onHashChange)
+    // Once, on mount: cleaning the address changes `params`.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
 
   const submit = async (e: React.FormEvent) => {
     e.preventDefault()
@@ -45,6 +71,10 @@ export default function ResetPasswordForm() {
       else setError(authErrorMessage(err, 'reset'))
       setPending(false)
     }
+  }
+
+  if (token === undefined) {
+    return <p className="max-w-sm mx-auto px-4 py-16 text-sm text-muted text-center">Cargando…</p>
   }
 
   const problem = !token

@@ -6,6 +6,7 @@ import { groupByBrand, cheapest } from '@/lib/catalog'
 import { formatPrice } from '@/lib/format'
 import { SITE_URL } from '@/lib/site'
 import JsonLd from '@/app/components/JsonLd'
+import { requireModule } from '@/lib/site-settings.server'
 
 /** The index that makes every /marcas/[slug] page reachable by a crawler. */
 
@@ -17,6 +18,7 @@ export const metadata: Metadata = {
 }
 
 export default async function BrandsIndexPage() {
+  await requireModule('catalog')
   const brands = groupByBrand(await getAllVehicles())
 
   const breadcrumbJsonLd = {

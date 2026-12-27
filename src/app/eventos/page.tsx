@@ -16,6 +16,7 @@ import { IS_CUADRA, SITE_CONFIG } from '@/lib/tenant'
 import type { SiteEvent } from '@/types/event'
 import EventListItem from '../components/EventListItem'
 import EventTagFilters from '../components/cuadra/EventTagFilters'
+import { requireModule } from '@/lib/site-settings.server'
 
 const COPY = SITE_CONFIG.copy.events
 
@@ -64,6 +65,7 @@ interface PageProps {
  * phone, where the grid only marks the days that have something on.
  */
 export default async function EventsPage({ searchParams }: PageProps) {
+  await requireModule('events')
   const params = await searchParams
   const month = parseMonth(params.mes)
   // A repeated param arrives as an array: ?tags=a&tags=b reads as ?tags=a,b.
