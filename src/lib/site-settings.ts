@@ -54,6 +54,8 @@ export interface CategoryOption {
   vehicleFields?: boolean
 }
 
+export type AuthMethod = 'google' | 'email'
+
 export interface SiteSettings {
   modules: ModuleName[]
   categories: CategoryOption[]
@@ -70,6 +72,24 @@ export interface SiteSettings {
    * services. Absent unless the API sends a non-empty list.
    */
   serviceCategories?: ServiceCategory[]
+  /**
+   * How people sign in on this site. Absent means Google only; read it through
+   * authMethodsOf.
+   */
+  authMethods?: AuthMethod[]
+}
+
+const GOOGLE_ONLY: AuthMethod[] = ['google']
+
+/** The known sign-in methods in a value from the API; Google only if there are none. */
+function parseAuthMethods(value: unknown): AuthMethod[] {
+  if (!Array.isArray(value)) return GOOGLE_ONLY
+  const known = (['google', 'email'] as const).filter((m) => value.includes(m))
+  return known.length > 0 ? known : GOOGLE_ONLY
+}
+
+export function authMethodsOf(settings: SiteSettings): AuthMethod[] {
+  return parseAuthMethods(settings.authMethods)
 }
 
 export interface ServiceCategory {
@@ -163,9 +183,11 @@ export function settingsFromTenant(tenant: unknown): SiteSettings {
     categories?: unknown
     verifiedSellersOnly?: unknown
     storefrontPublishNeverExpires?: unknown
+    authMethods?: unknown
     moduleSettings?: { bookings?: { serviceCategories?: unknown } | null } | null
   }
   const serviceCategories = parseServiceCategories(t.moduleSettings?.bookings?.serviceCategories)
+  const authMethods = parseAuthMethods(t.authMethods)
   const modules = Array.isArray(t.modules) ? t.modules.filter(isModule) : null
   const categories = Array.isArray(t.categories)
     ? (t.categories as CategoryOption[]).filter((c) => c && typeof c.key === 'string' && typeof c.label === 'string')
@@ -178,6 +200,8 @@ export function settingsFromTenant(tenant: unknown): SiteSettings {
     // Only set when true, so the settings of every other site stay as they were.
     ...(t.storefrontPublishNeverExpires === true ? { storefrontPublishNeverExpires: true } : {}),
     ...(serviceCategories.length > 0 ? { serviceCategories } : {}),
+    // Left out on Google-only sites, for the same reason.
+    ...(authMethods.includes('email') ? { authMethods } : {}),
   }
 }
 

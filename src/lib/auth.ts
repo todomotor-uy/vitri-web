@@ -1,4 +1,5 @@
 import type { Dealership } from '@/types/classified'
+import { ApiError } from '@/lib/api-error'
 import { tenantHeader } from '@/lib/tenant'
 
 const API_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:8080'
@@ -25,7 +26,7 @@ export interface User {
     updatedAt: string
 }
 
-interface LoginResponse {
+export interface LoginResponse {
     token: string
     user: User
 }
@@ -56,6 +57,42 @@ export async function loginWithGoogle(idToken: string): Promise<LoginResponse> {
     }
 
     return res.json()
+}
+
+/**
+ * The email and password endpoints. A refusal throws ApiError with the HTTP
+ * status and the API's code; a request that never arrived rejects with fetch's
+ * TypeError. See lib/auth-errors for the wording.
+ */
+async function postAuth<T>(path: string, body: Record<string, string>): Promise<T> {
+    const res = await fetch(`${API_URL}/api/auth/${path}`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', ...tenantHeader() },
+        body: JSON.stringify(body),
+    })
+
+    if (!res.ok) {
+        const err = await res.json().catch(() => ({}))
+        throw new ApiError(err.error || `HTTP ${res.status}`, res.status, err.code)
+    }
+
+    return res.json()
+}
+
+export function loginWithEmail(email: string, password: string): Promise<LoginResponse> {
+    return postAuth('login', { email, password })
+}
+
+export function registerWithEmail(name: string, email: string, password: string): Promise<LoginResponse> {
+    return postAuth('register', { name, email, password })
+}
+
+export function requestPasswordReset(email: string): Promise<{ message?: string }> {
+    return postAuth('forgot-password', { email })
+}
+
+export function confirmPasswordReset(token: string, password: string): Promise<{ ok: boolean }> {
+    return postAuth('reset-password', { token, password })
 }
 
 export async function fetchCurrentUser(token: string): Promise<User> {
