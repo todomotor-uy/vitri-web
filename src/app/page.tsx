@@ -11,9 +11,10 @@ import AdSlot from "./components/ads/AdSlot";
 import BrandStrip from "./components/BrandStrip";
 import BlogPreviewSection from "./components/BlogPreviewSection";
 import { getLatestBlogPosts } from "@/lib/blog";
-import { IS_CUADRA, IS_NAUTI } from "@/lib/tenant";
+import { IS_CUADRA, IS_NAUTI, IS_SORA } from "@/lib/tenant";
 import NautiHome from "./components/nauti/NautiHome";
 import CuadraHome from "./components/cuadra/CuadraHome";
+import SoraHome from "./components/sora/SoraHome";
 
 /**
  * The home page, and nothing else.
@@ -81,6 +82,7 @@ export default async function Home() {
   // Each tenant has its own home; Nauti has no vehicle catalogue to fetch.
   if (IS_NAUTI) return <NautiHome />;
   if (IS_CUADRA) return <CuadraHome />;
+  if (IS_SORA) return <SoraHome />;
 
   const [{ meta }, filters, latestVehicles, categoryCounts, latestBlogPosts] = await Promise.all([
     fetchVehicles({ page: 1, limit: 1 }),

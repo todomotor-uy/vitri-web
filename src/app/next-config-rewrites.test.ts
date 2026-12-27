@@ -26,6 +26,19 @@ describe('next.config rewrites', () => {
     })
   })
 
+  it('serves Sora its own icon and hides the other sites’ legal pages', async () => {
+    expect(await rewritesFor('sora-uy')).toEqual({
+      beforeFiles: [
+        { source: '/favicon.ico', destination: '/brand/sora-mark.svg' },
+        { source: '/icon.svg', destination: '/brand/sora-mark.svg' },
+        { source: '/terminos', destination: '/__no-such-page__/terminos' },
+        { source: '/politica-publicitaria', destination: '/__no-such-page__/politica-publicitaria' },
+      ],
+      afterFiles: [],
+      fallback: [],
+    })
+  })
+
   it.each(['todomotor-uy', 'nauti-uy'] as TenantId[])(
     'only rewrites /terminos on %s (no icon or politica rewrite)',
     async (tenant) => {

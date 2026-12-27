@@ -1,0 +1,128 @@
+/* ============================================================
+   Sora — tenant theme, "Ciruela editorial". Every rule is scoped
+   to <html data-tenant="sora">. The palette is the block below.
+   ============================================================ */
+[data-tenant="sora"] {
+  --bg-app:          #FAF8FB;
+  --bg-alt:          #F1EBF5;
+  --surface-sunken:  #F1EBF5;
+  --surface-inverse: #2B1C36;
+
+  --text-strong:     #1F1B24;
+  --text-body:       #423B49;
+  --text-muted:      #6E6676;
+  --text-faint:      #968E9E;
+  --text-on-inverse: #F6F2F8;
+  --text-inverse-muted: #C3B4CE;
+
+  --border:          #E7DFEC;
+  --border-strong:   #D5C8DD;
+  --hairline:        #EFE9F2;
+
+  --accent:          #5B3A70;
+  --accent-hover:    #7C5295;
+  --accent-press:    #482E59;
+  --accent-soft:     #F1EBF5;
+  --accent-faint:    #F7F3F9;
+  --accent-ink:      #3D274B;
+  --accent-ring:     rgba(91,58,112,0.30);
+
+  --brand-deep:      #2B1C36;
+  --brand-deep-2:    #1F1428;
+}
+
+[data-tenant="sora"] .tm-logo--inverse .tm-logo__motor { color: #C9A8DC; }
+
+/* ---- Home ---- */
+[data-tenant="sora"] .so-hero { background: var(--bg-alt); border-bottom: 1px solid var(--border); }
+[data-tenant="sora"] .so-hero__in { max-width: var(--container-wide); margin: 0 auto; padding: 48px 24px; }
+[data-tenant="sora"] .so-eyebrow {
+  font-family: var(--font-mono); font-size: var(--text-xs); letter-spacing: 0.14em;
+  text-transform: uppercase; color: var(--accent);
+}
+[data-tenant="sora"] .so-hero h1 {
+  font-family: var(--font-display); font-weight: 700; font-size: clamp(2rem, 5vw, 3.2rem);
+  line-height: 1.05; letter-spacing: -0.035em; color: var(--text-strong); margin: 10px 0 0; max-width: 18ch;
+}
+[data-tenant="sora"] .so-hero p { margin: 12px 0 0; max-width: 56ch; color: var(--text-body); line-height: 1.6; }
+[data-tenant="sora"] .so-search {
+  display: grid; grid-template-columns: 1.6fr 1fr 1fr auto; gap: 12px; align-items: end;
+  margin-top: 24px; padding: 16px; background: var(--surface);
+  border: 1px solid var(--border); border-radius: var(--radius-lg);
+}
+[data-tenant="sora"] .so-cats { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; }
+[data-tenant="sora"] .so-cat,
+[data-tenant="sora"] .so-mode {
+  display: flex; gap: 10px; padding: 18px 16px; border: 1px solid var(--border);
+  border-radius: var(--radius-lg); background: var(--surface); color: var(--text-strong);
+  text-decoration: none; transition: border-color .15s ease;
+}
+[data-tenant="sora"] .so-cat { flex-direction: column; font-weight: 600; }
+[data-tenant="sora"] .so-cat:hover,
+[data-tenant="sora"] .so-mode:hover { border-color: var(--accent-hover); }
+[data-tenant="sora"] .so-cat svg,
+[data-tenant="sora"] .so-mode svg { color: var(--accent); flex: none; }
+[data-tenant="sora"] .so-modes { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+[data-tenant="sora"] .so-mode strong { display: block; }
+[data-tenant="sora"] .so-mode span { font-size: var(--text-sm); }
+[data-tenant="sora"] .so-steps {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 24px;
+  list-style: none; margin: 0; padding: 0; counter-reset: so-step;
+}
+[data-tenant="sora"] .so-steps li { counter-increment: so-step; border-top: 1px solid var(--border-strong); padding-top: 14px; }
+[data-tenant="sora"] .so-steps li::before {
+  content: counter(so-step, decimal-leading-zero); font-family: var(--font-mono); color: var(--accent);
+}
+[data-tenant="sora"] .so-steps h3 { font-family: var(--font-display); font-weight: 700; color: var(--text-strong); margin: 6px 0; }
+[data-tenant="sora"] .so-band {
+  display: flex; flex-wrap: wrap; gap: 20px; align-items: center; justify-content: space-between;
+  padding: 32px; border-radius: var(--radius-lg); background: var(--accent-soft); border: 1px solid var(--border);
+}
+[data-tenant="sora"] .so-band h2 {
+  font-family: var(--font-display); font-weight: 700; font-size: var(--text-2xl);
+  color: var(--text-strong); margin: 0 0 8px;
+}
+[data-tenant="sora"] .so-band p { margin: 0; max-width: 56ch; }
+
+/* ---- Directory ---- */
+[data-tenant="sora"] .so-filters {
+  display: grid; grid-template-columns: 1.6fr 1fr 1fr 1fr; gap: 12px; margin-bottom: 20px;
+}
+[data-tenant="sora"] .so-filters__modes { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+[data-tenant="sora"] .so-pill {
+  padding: 6px 14px; border-radius: 999px; border: 1px solid var(--border-strong);
+  background: var(--surface); color: var(--text-body); font-size: var(--text-sm); cursor: pointer;
+}
+[data-tenant="sora"] .so-pill[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--text-on-accent); }
+[data-tenant="sora"] .so-clear { background: none; border: 0; color: var(--accent); font-size: var(--text-sm); cursor: pointer; text-decoration: underline; }
+[data-tenant="sora"] .so-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; }
+[data-tenant="sora"] .so-card {
+  display: flex; flex-direction: column; gap: 12px; padding: 20px;
+  border: 1px solid var(--border); border-radius: var(--radius-lg); background: var(--surface);
+}
+[data-tenant="sora"] .so-card h2 a:hover { color: var(--accent); }
+[data-tenant="sora"] .so-card__foot {
+  display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-end; justify-content: space-between;
+  margin-top: auto; padding-top: 12px; border-top: 1px solid var(--hairline);
+}
+[data-tenant="sora"] .so-chips { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; margin: 0; padding: 0; }
+[data-tenant="sora"] .so-chip {
+  font-size: var(--text-xs); padding: 3px 10px; border-radius: 999px;
+  background: var(--accent-soft); color: var(--accent-ink);
+}
+[data-tenant="sora"] .so-chip--line { background: transparent; border: 1px solid var(--border-strong); color: var(--text-muted); }
+[data-tenant="sora"] .so-empty {
+  border: 1px dashed var(--border-strong); border-radius: var(--radius-lg); background: var(--surface);
+  padding: 32px 20px; text-align: center; color: var(--text-muted);
+}
+[data-tenant="sora"] .so-empty h2 { font-family: var(--font-display); font-weight: 700; font-size: var(--text-lg); color: var(--text-strong); }
+[data-tenant="sora"] .so-empty p { margin: 6px 0 16px; }
+[data-tenant="sora"] .so-pages { display: flex; justify-content: center; align-items: center; gap: 16px; margin-top: 24px; }
+
+@media (max-width: 760px) {
+  [data-tenant="sora"] .so-search,
+  [data-tenant="sora"] .so-filters { grid-template-columns: 1fr; }
+  [data-tenant="sora"] .so-hero__in { padding: 32px 16px; }
+  [data-tenant="sora"] .so-grid { grid-template-columns: 1fr; }
+  [data-tenant="sora"] .so-band { padding: 24px 20px; }
+}

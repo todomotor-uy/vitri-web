@@ -9,7 +9,7 @@ import {
     loginWithGoogle,
     fetchCurrentUser,
 } from '@/lib/auth'
-import { IS_CUADRA } from '@/lib/tenant'
+import { IS_CUADRA, IS_SORA } from '@/lib/tenant'
 
 declare global {
     interface Window {
@@ -217,7 +217,9 @@ export default function AuthProvider({ children }: { children: React.ReactNode }
                             Iniciá sesión para continuar
                         </h3>
                         <p className={`text-sm text-muted ${IS_CUADRA ? 'mb-6' : 'mb-2'}`}>
-                            Usá tu cuenta de Google para comentar y publicar
+                            {IS_SORA
+                                ? 'Usá tu cuenta de Google para reservar y administrar tu negocio'
+                                : 'Usá tu cuenta de Google para comentar y publicar'}
                         </p>
                         {/* Said out loud because the Google button reads as a
                             paywall to people who have not met one before. */}

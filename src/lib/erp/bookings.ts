@@ -8,6 +8,8 @@
  * calls things comes from the business's `vocabulary`, never from here.
  */
 import { ApiError } from '../api-error'
+import type { Modality } from '../modality'
+import type { ServiceCategory } from '../site-settings'
 import { BookingApiError, authed, call, callPage, qs, type Paginated } from './http'
 import { WEEKDAYS, orgPath, type AvailabilityException, type HoursRule, type OrgLocation, type PublicLocation } from './org'
 
@@ -131,6 +133,8 @@ export interface BookingSettings {
   templates?: string[]
   policy?: BookingPolicy
   vocabulary?: Partial<Vocabulary>
+  /** The site's taxonomy of services. A save replaces the whole object. */
+  serviceCategories?: ServiceCategory[]
 }
 
 export interface BookingProfile {
@@ -189,6 +193,8 @@ export interface PublicOffering {
   description?: string | null
   imageUrl?: string | null
   category?: string | null
+  /** Absent from an API older than modalities. */
+  modality?: Modality
   mode: BookingMode
   durationMin: number
   /** Other lengths the customer may pick. */
@@ -412,6 +418,8 @@ export interface BookingsContext {
   template?: string
   resourceKinds: ResourceKind[]
   agendas: AgendaSettings
+  /** The site's service taxonomy; empty or absent means free-text category. */
+  serviceCategories?: ServiceCategory[] | null
 }
 
 export interface Resource {
@@ -447,6 +455,7 @@ export interface Offering {
   description?: string | null
   imageUrl?: string | null
   category?: string | null
+  modality?: Modality
   mode: BookingMode
   resourceKind: ResourceKind | ''
   durationMin: number

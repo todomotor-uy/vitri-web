@@ -1,5 +1,6 @@
 import { fetchClassifiedFacets } from '@/lib/classifieds-api'
-import { getSiteSettings } from '@/lib/site-settings.server'
+import { getSiteSettings, requireModule } from '@/lib/site-settings.server'
+import { IS_SORA } from '@/lib/tenant'
 import NewClassifiedClient from './NewClassifiedClient'
 
 /**
@@ -8,6 +9,9 @@ import NewClassifiedClient from './NewClassifiedClient'
  * and it is a required field.
  */
 export default async function NewClassifiedPage() {
+  // Sora runs without classifieds, and may be built before the API knows the
+  // site: check before asking for facets, which would fail the build.
+  if (IS_SORA) await requireModule('classifieds')
   const [facets, settings] = await Promise.all([fetchClassifiedFacets(), getSiteSettings()])
   return <NewClassifiedClient facets={facets} verifiedSellersOnly={settings.verifiedSellersOnly} />
 }

@@ -3,7 +3,8 @@ import type { Metadata } from 'next'
 import { fetchDealerships } from '@/lib/dealerships-api'
 import { absoluteUrl } from '@/lib/site'
 import JsonLd from '../components/JsonLd'
-import { BIZ, SITE_CONFIG } from '@/lib/tenant'
+import { BIZ, IS_SORA, SITE_CONFIG } from '@/lib/tenant'
+import ServicesDirectoryPage from '../components/sora/ServicesDirectoryPage'
 import { getSiteSettings } from '@/lib/site-settings.server'
 import { hasModule } from '@/lib/site-settings'
 import DealershipCard from './DealershipCard'
@@ -22,6 +23,12 @@ export const metadata: Metadata = {
 }
 
 export default async function DealershipsPage() {
+  // Sora with bookings on: the directory of services takes this route.
+  if (IS_SORA) {
+    const settings = await getSiteSettings()
+    if (hasModule(settings, 'bookings')) return <ServicesDirectoryPage settings={settings} />
+  }
+
   const data = await fetchDealerships({ limit: 50, revalidate: 300 }).catch(() => ({
     data: [],
     meta: { total: 0, page: 1, limit: 50, lastPage: 1 },

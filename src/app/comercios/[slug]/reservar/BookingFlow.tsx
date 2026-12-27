@@ -24,6 +24,8 @@ import {
   type Session,
   type Slot,
 } from '@/lib/erp'
+import { IS_SORA } from '@/lib/tenant'
+import { MODALITY_LABELS, isModality } from '@/lib/modality'
 import { useAuth } from '../../../components/AuthProvider'
 import { Button, ButtonLink } from '../../../components/ui/Button'
 import { Input, Textarea } from '../../../components/ui/Input'
@@ -340,6 +342,12 @@ export default function BookingFlow({ slug, initialOffering }: { slug: string; i
         {v.booking} en {info.business.name}
       </h1>
 
+      {IS_SORA && info.offerings.length === 1 && isModality(info.offerings[0].modality) && (
+        <p className="text-sm text-muted">
+          {info.offerings[0].name} · {MODALITY_LABELS[info.offerings[0].modality]}
+        </p>
+      )}
+
       {info.offerings.length === 0 && <p className="text-sm text-muted">Todavía no hay nada para reservar.</p>}
 
       {info.offerings.length > 1 && (
@@ -356,6 +364,7 @@ export default function BookingFlow({ slug, initialOffering }: { slug: string; i
                       {(o.mode === 'session' ? [o.durationMin] : durationChoices(o.durationMin, o.durationOptions)).map(formatDuration).join(' o ')}
                     </span>
                     {price && <span className="font-semibold">{price}</span>}
+                    {IS_SORA && isModality(o.modality) && <span className="text-muted">{MODALITY_LABELS[o.modality]}</span>}
                   </span>
                   {o.description && <span className="block text-xs text-muted mt-0.5 line-clamp-2">{o.description}</span>}
                 </Choice>

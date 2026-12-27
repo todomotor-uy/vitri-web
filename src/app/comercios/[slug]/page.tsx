@@ -15,7 +15,7 @@ import { pinOf, placeLabel } from '@/lib/location'
 import { getSiteSettings } from '@/lib/site-settings.server'
 import { hasModule } from '@/lib/site-settings'
 import MapView from '../../components/map/MapView'
-import { BIZ, IS_TODOMOTOR, SITE_CONFIG } from '@/lib/tenant'
+import { BIZ, IS_SORA, IS_TODOMOTOR, SITE_CONFIG } from '@/lib/tenant'
 import ClassifiedCard from '../../components/ClassifiedCard'
 import BookingSection from './BookingSection'
 import { fetchBookingInfo } from '@/lib/erp'
@@ -222,18 +222,21 @@ export default async function DealershipPage({ params }: PageProps) {
       )}
 
       {/* Server-rendered so the inventory is in the HTML; the client component
-          takes over the moment anyone filters or pages. */}
-      <DealershipInventory
-        slug={slug}
-        initial={initial}
-        fallback={
-          <ClassifiedList
-            classifieds={initial.data}
-            emptyTitle="Todavía no hay avisos publicados"
-            emptyDescription="Por ahora no hay publicaciones activas."
-          />
-        }
-      />
+          takes over the moment anyone filters or pages. A Sora business offers
+          services: without classifieds there is no inventory to show. */}
+      {(!IS_SORA || hasModule(settings, 'classifieds')) && (
+        <DealershipInventory
+          slug={slug}
+          initial={initial}
+          fallback={
+            <ClassifiedList
+              classifieds={initial.data}
+              emptyTitle="Todavía no hay avisos publicados"
+              emptyDescription="Por ahora no hay publicaciones activas."
+            />
+          }
+        />
+      )}
 
       {sold.length > 0 && (
         <section className="mt-10" aria-labelledby="sold-works">

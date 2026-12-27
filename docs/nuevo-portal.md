@@ -63,7 +63,7 @@ Hasta la fase 4 del plan de Vitri, la marca todavía vive en código. Para un si
 - Todo sitio que no es TodoMotor usa el header, footer y sitemap de portal (`components/portal/`, `IS_TODOMOTOR`). Sumar su logo en [`BrandLogo`](../src/app/components/portal/BrandLogo.tsx) y su marca en `MARKS` de `og.tsx`.
 - Portada propia en `components/<marca>/` y una línea en [`page.tsx`](../src/app/page.tsx) (ver `components/nauti/` y `components/cuadra/`).
 - Rubros de respaldo en `FALLBACK_CATEGORIES` de [`site-settings.ts`](../src/lib/site-settings.ts), iguales a los que arranca la API para su vertical.
-- [`scripts/vercel-ignore.sh`](../scripts/vercel-ignore.sh) conoce los sitios `todomotor`, `nauti` y `cuadra` (y el panel `superadmin`): sumar la marca nueva y sus carpetas exclusivas.
+- [`scripts/vercel-ignore.sh`](../scripts/vercel-ignore.sh) conoce los sitios `todomotor`, `nauti`, `cuadra` y `sora` (y el panel `superadmin`): sumar la marca nueva y sus carpetas exclusivas.
 
 Probar en local con `NEXT_PUBLIC_TENANT=<id>` y `NEXT_PUBLIC_API_URL=https://api.todomotor.uy`.
 

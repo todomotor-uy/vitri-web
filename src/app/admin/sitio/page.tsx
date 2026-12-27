@@ -3,15 +3,17 @@
 import { useEffect, useMemo, useState } from 'react'
 import { AlertCircle, ArrowDown, ArrowUp, CheckCircle, Plus, Trash2 } from 'lucide-react'
 import { fetchSiteSettings, updateSiteSettings, type AdminSiteSettings } from '@/lib/ops-api'
-import { type CategoryOption, type ModuleName } from '@/lib/site-settings'
+import { parseServiceCategories, type CategoryOption, type ModuleName } from '@/lib/site-settings'
 import { Select } from '../../components/ui/Select'
 import { ASSIGN_STRATEGY_LABELS, MODE_LABELS, type AssignStrategy, type BookingPolicy, type BookingSettings, type Vocabulary } from '@/lib/erp'
 import { translateApiError } from '@/lib/api-error'
-import { BIZ } from '@/lib/tenant'
+import { BIZ, IS_SORA } from '@/lib/tenant'
+import { SORA_DEFAULT_CATEGORIES } from '@/lib/sora/categories'
 import { Button } from '../../components/ui/Button'
 import { Input } from '../../components/ui/Input'
 import { useAuth } from '../../components/AuthProvider'
 import MailCard from './MailCard'
+import ServiceCategoriesCard, { serviceCategoriesError, type ServiceCategoryRow } from './ServiceCategoriesCard'
 
 interface CategoryRow extends CategoryOption {
   /** A key already saved: listings may carry it, so it cannot be renamed. */
@@ -45,6 +47,12 @@ function cleanBookingSettings(b: BookingSettings): BookingSettings {
   if (b.templates && b.templates.length) out.templates = [...b.templates].sort()
   if (Object.keys(policy).length) out.policy = policy
   if (Object.keys(vocabulary).length) out.vocabulary = vocabulary
+  // The save replaces the whole object: leaving these out deletes them.
+  const serviceCategories = parseServiceCategories(b.serviceCategories).map(({ key, label }) => ({
+    key: key.trim(),
+    label: label.trim(),
+  }))
+  if (serviceCategories.length) out.serviceCategories = serviceCategories
   // {} rather than null: the API reads null as "leave it", {} as "clear it".
   return out
 }
@@ -138,6 +146,7 @@ export default function SiteSettingsPage() {
   const [templates, setTemplates] = useState<string[]>([])
   const [vocab, setVocab] = useState<Partial<Vocabulary>>({})
   const [policy, setPolicy] = useState<BookingPolicy>({})
+  const [serviceRows, setServiceRows] = useState<ServiceCategoryRow[]>([])
   const [error, setError] = useState<string | null>(null)
   const [saved, setSaved] = useState(false)
   const [saving, setSaving] = useState(false)
@@ -157,6 +166,13 @@ export default function SiteSettingsPage() {
     setTemplates(s.moduleSettings.bookings?.templates ?? [])
     setVocab(s.moduleSettings.bookings?.vocabulary ?? {})
     setPolicy(s.moduleSettings.bookings?.policy ?? {})
+    setServiceRows(
+      parseServiceCategories(s.moduleSettings.bookings?.serviceCategories).map((c) => ({
+        ...c,
+        keyTouched: true,
+        rowId: rowId(),
+      }))
+    )
   }
 
   useEffect(() => {
@@ -181,9 +197,11 @@ export default function SiteSettingsPage() {
       storefrontListingsNeverExpire: storefrontNeverExpire,
       verifiedSellersOnly: verifiedOnly,
       timezone: timezone.trim(),
-      moduleSettings: { bookings: cleanBookingSettings({ templates, vocabulary: vocab, policy }) },
+      moduleSettings: {
+        bookings: cleanBookingSettings({ templates, vocabulary: vocab, policy, serviceCategories: serviceRows }),
+      },
     }),
-    [name, hashtag, baseUrl, googleClientId, superAdmin, rows, listingDays, storefrontNeverExpire, verifiedOnly, timezone, templates, vocab, policy]
+    [name, hashtag, baseUrl, googleClientId, superAdmin, rows, listingDays, storefrontNeverExpire, verifiedOnly, timezone, templates, vocab, policy, serviceRows]
   )
 
   const dirty = useMemo(() => {
@@ -253,6 +271,11 @@ export default function SiteSettingsPage() {
     }
     if (rows.some((r) => !r.label.trim() || !r.key.trim())) {
       setError('Cada rubro necesita un nombre y una clave.')
+      return
+    }
+    const serviceError = serviceCategoriesError(serviceRows)
+    if (serviceError) {
+      setError(serviceError)
       return
     }
     setSaving(true)
@@ -404,6 +427,15 @@ export default function SiteSettingsPage() {
           </>
         )}
       </Card>
+
+      {on('bookings') && (
+        <ServiceCategoriesCard
+          rows={serviceRows}
+          onChange={setServiceRows}
+          keyFromLabel={keyFromLabel}
+          suggested={IS_SORA ? SORA_DEFAULT_CATEGORIES : undefined}
+        />
+      )}
 
       <Card title="Vencimiento de los avisos">
         <div className="max-w-[200px]">

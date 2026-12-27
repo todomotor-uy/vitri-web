@@ -5,7 +5,7 @@ import { getAllIndexableClassifieds } from '@/lib/classifieds-api'
 import { getAllDealerships } from '@/lib/dealerships-api'
 import { CATEGORIES } from '@/types/vehicle'
 import { absoluteUrl, SITE_URL } from '@/lib/site'
-import { IS_CUADRA, IS_TODOMOTOR } from '@/lib/tenant'
+import { IS_CUADRA, IS_SORA, IS_TODOMOTOR } from '@/lib/tenant'
 import { fetchEvents } from '@/lib/events'
 import type { SiteEvent } from '@/types/event'
 import { CATALOG_PER_PAGE, catalogHref, groupByBrand } from '@/lib/catalog'
@@ -21,6 +21,7 @@ function warnIfEmpty(label: string, count: number) {
 }
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  if (IS_SORA) return soraSitemap()
   if (!IS_TODOMOTOR) return portalSitemap()
 
   const [vehicles, posts, classifieds, dealerships] = await Promise.all([
@@ -151,6 +152,23 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...blogEntries,
     ...vehicleEntries,
     ...classifiedEntries,
+  ]
+}
+
+/** Sora: home, the directory and each business. */
+async function soraSitemap(): Promise<MetadataRoute.Sitemap> {
+  const dealerships = await getAllDealerships()
+  const now = new Date()
+  return [
+    { url: SITE_URL, lastModified: now, changeFrequency: 'daily', priority: 1.0 },
+    { url: absoluteUrl('/comercios'), lastModified: now, changeFrequency: 'daily', priority: 0.9 },
+    ...dealerships.map((d) => ({
+      url: absoluteUrl(`/comercios/${d.slug}`),
+      lastModified: now,
+      changeFrequency: 'daily' as const,
+      priority: 0.7,
+    })),
+    { url: absoluteUrl('/privacidad'), lastModified: now, changeFrequency: 'yearly', priority: 0.3 },
   ]
 }
 
