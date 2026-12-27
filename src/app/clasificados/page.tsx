@@ -227,6 +227,14 @@ export default async function ClassifiedsPage({ searchParams }: PageProps) {
                   emptyTitle: 'Todavía no hay clasificados acá',
                   emptyDescription: 'Publicá el tuyo y conectá con compradores de todo el país.',
                   emptyCta: { label: 'Publicá el primero', href: '/clasificados/nuevo' },
+                  // Where only verified sellers publish, everyone else is invited to apply.
+                  ...(settings.verifiedSellersOnly && {
+                    emptyAction: (
+                      <PublishLink className="tm-btn tm-btn--md" join={<>Sumate como {BIZ.one}</>}>
+                        Publicá el primero
+                      </PublishLink>
+                    ),
+                  }),
                 })}
           />
 

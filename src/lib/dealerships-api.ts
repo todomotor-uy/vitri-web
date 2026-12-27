@@ -9,18 +9,20 @@ const COUNTRY = process.env.NEXT_PUBLIC_COUNTRY || 'uy'
 
 async function handleApiError(response: Response): Promise<never> {
   let detail = response.statusText
+  let code: string | undefined
   try {
     const text = await response.text()
     try {
       const json = JSON.parse(text)
       detail = json.error || json.message || text
+      if (typeof json.code === 'string') code = json.code
     } catch {
       detail = text || response.statusText
     }
   } catch {
     // ignore
   }
-  throw new ApiError(detail, response.status)
+  throw new ApiError(detail, response.status, code)
 }
 
 function publicHeaders(): HeadersInit {

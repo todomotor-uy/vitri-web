@@ -6,7 +6,7 @@ import { useEffect, useRef, useState } from 'react'
 import { AlertCircle, Store } from 'lucide-react'
 import { applyForDealership } from '@/lib/dealerships-api'
 import { INSTAGRAM_ERROR, looksLikeInstagram } from '@/lib/instagram'
-import { translateApiError } from '@/lib/api-error'
+import { translateApplicationError } from '@/lib/api-error'
 import RequireAuth from '../../components/RequireAuth'
 import { useAuth } from '../../components/AuthProvider'
 import { Button } from '../../components/ui/Button'
@@ -103,7 +103,7 @@ function ApplyInner() {
       // Left disabled on purpose: the redirect is in flight and a second
       // submit would collide with the one-application-per-user index.
     } catch (err) {
-      setError(translateApiError(err, 'No pudimos enviar tu solicitud'))
+      setError(translateApplicationError(err, 'No pudimos enviar tu solicitud'))
       setSubmitting(false)
     }
   }
