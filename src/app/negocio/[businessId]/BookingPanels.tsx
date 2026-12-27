@@ -8,6 +8,8 @@ import { Input, Textarea } from '../../components/ui/Input'
 import { Select } from '../../components/ui/Select'
 import {
   SOURCE_LABELS,
+  bookingSegments,
+  hasProcessingTime,
   createBizBooking,
   dateInZone,
   durationChoices,
@@ -50,6 +52,21 @@ export function Drawer({ title, onClose, children }: { title: string; onClose: (
         {children}
       </div>
     </div>
+  )
+}
+
+/** The working blocks and the pause of a booking with processing time; nothing otherwise. */
+export function ProcessingStretches({ booking, tz, className = '' }: { booking: Booking; tz: string; className?: string }) {
+  const seg = bookingSegments(booking)
+  if (!seg) return null
+  const range = (s: { startsAt: string; endsAt: string }) => `${timeInZone(s.startsAt, tz)}–${timeInZone(s.endsAt, tz)}`
+  return (
+    <span className={`block text-muted ${className}`}>
+      <span className="block">
+        Atención {range(seg.blocks[0])} y {range(seg.blocks[1])}
+      </span>
+      <span className="block">Pausa {range(seg.gap)}</span>
+    </span>
   )
 }
 
@@ -113,6 +130,7 @@ export function BookingDetail({
         <p className="text-sm text-body">
           {longDateCap(b.startsAt, tz)}, {timeInZone(b.startsAt, tz)}–{timeInZone(b.endsAt, tz)}
         </p>
+        <ProcessingStretches booking={b} tz={tz} className="text-sm" />
         {b.location && <p className="text-sm text-muted">{b.location.name}</p>}
         {b.assigned.length > 0 && (
           <p className="text-sm text-muted">
@@ -291,7 +309,8 @@ export function NewBookingForm({
   const { busy, error, run, setError } = useAction()
 
   const loc = locs.find((l) => l.id === locationId) ?? (locs.length === 1 ? locs[0] : undefined)
-  const lengths = offering && offering.mode !== 'session' ? durationChoices(offering.durationMin, offering.durationOptions) : []
+  const lengths =
+    offering && offering.mode !== 'session' && !hasProcessingTime(offering) ? durationChoices(offering.durationMin, offering.durationOptions) : []
   const durationMin = lengths.includes(length) ? length : undefined
   const candidates = useMemo(
     () =>

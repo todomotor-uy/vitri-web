@@ -8,6 +8,7 @@ import { Select } from '../../components/ui/Select'
 import {
   addDays,
   bookingErrorMessage,
+  bookingSegments,
   dateInZone,
   fetchAgenda,
   fetchLocationAgendas,
@@ -18,14 +19,16 @@ import {
   timeInZone,
   type Agenda,
   type Booking,
+  type BookingSegments,
   type BusinessLocation,
   type Offering,
+  type TimeStretch,
   agree,
   statusLabel,
 } from '@/lib/erp'
 import { Note } from '../ui'
 import { useBiz } from './BizContext'
-import { BookingDetail, Drawer, NewBookingForm } from './BookingPanels'
+import { BookingDetail, Drawer, NewBookingForm, ProcessingStretches } from './BookingPanels'
 
 const HOUR_PX = 56
 
@@ -37,30 +40,36 @@ const STATUS_STYLE: Record<string, string> = {
   cancelled: 'bg-sunken border-line text-muted line-through',
 }
 
+type Placed = { b: Booking; seg: BookingSegments | null; lane: number; of: number }
+
 /**
  * Side-by-side lanes for overlapping bookings in one column: a shared
- * resource (a café's seats) holds many at once.
+ * resource (a café's seats) holds many at once. Only working time collides, so
+ * a booking taken inside another's processing gap stays in its lane.
  */
-function lanes(list: Booking[]): { b: Booking; lane: number; of: number }[] {
+function lanes(list: Booking[], resourceId?: string): Placed[] {
   const sorted = [...list].sort((a, b) => a.startsAt.localeCompare(b.startsAt))
-  const out: { b: Booking; lane: number; of: number }[] = []
-  let group: { b: Booking; lane: number; of: number }[] = []
+  const out: Placed[] = []
+  let group: Placed[] = []
   let groupEnd = ''
-  const ends: string[] = []
+  const taken: TimeStretch[][] = []
   const close = () => {
     const n = Math.max(1, ...group.map((g) => g.lane + 1))
     for (const g of group) g.of = n
     out.push(...group)
     group = []
-    ends.length = 0
+    taken.length = 0
   }
   for (const b of sorted) {
     if (group.length && b.startsAt >= groupEnd) close()
-    let lane = ends.findIndex((e) => e <= b.startsAt)
-    if (lane === -1) lane = ends.length
-    ends[lane] = b.endsAt
-    group.push({ b, lane, of: 1 })
-    if (b.endsAt > groupEnd || group.length === 1) groupEnd = b.endsAt > groupEnd ? b.endsAt : groupEnd
+    const seg = bookingSegments(b, resourceId)
+    const busy: TimeStretch[] = seg ? seg.blocks : [b]
+    const collides = (t: TimeStretch) => busy.some((x) => Date.parse(x.startsAt) < Date.parse(t.endsAt) && Date.parse(t.startsAt) < Date.parse(x.endsAt))
+    let lane = taken.findIndex((stretches) => !stretches.some(collides))
+    if (lane === -1) lane = taken.length
+    taken[lane] = [...(taken[lane] ?? []), ...busy]
+    group.push({ b, seg, lane, of: 1 })
+    if (b.endsAt > groupEnd) groupEnd = b.endsAt
   }
   if (group.length) close()
   return out
@@ -320,31 +329,13 @@ export default function AgendaPage() {
                       {Array.from({ length: (span.hi - span.lo) / 60 }, (_, i) => (
                         <div key={i} className="absolute inset-x-0 border-t border-hairline" style={{ top: i * HOUR_PX }} />
                       ))}
-                      {lanes(r.bookings).map(({ b, lane, of }) => {
-                        const s = minutesInZone(b.startsAt, tz)
-                        const e = minutesInZone(b.endsAt, tz) || 24 * 60
-                        return (
-                          <button
-                            key={b.id}
-                            type="button"
-                            onClick={() => setSelected(b)}
-                            className={`absolute rounded-[var(--radius-sm)] border-l-4 px-1.5 py-0.5 text-left text-xs overflow-hidden ${STATUS_STYLE[b.status]}`}
-                            style={{
-                              top: ((s - span.lo) / 60) * HOUR_PX + 1,
-                              height: Math.max(((e - s) / 60) * HOUR_PX - 2, 18),
-                              left: `calc(${(lane / of) * 100}% + 2px)`,
-                              width: `calc(${100 / of}% - 4px)`,
-                            }}
-                            title={`${b.customerName} · ${b.offering?.name ?? ''} · ${statusLabel(b.status, v.booking)}`}
-                          >
-                            <span className="font-semibold">{timeInZone(b.startsAt, tz)}</span> {b.customerName}
-                            <span className="block truncate opacity-80">
-                              {b.offering?.name}
-                              {b.partySize > 1 ? ` · ${b.partySize}` : ''}
-                            </span>
-                          </button>
-                        )
-                      })}
+                      <ColumnBookings
+                        placed={lanes(r.bookings, r.resourceId)}
+                        from={span.lo}
+                        tz={tz}
+                        bookingWord={v.booking}
+                        onSelect={setSelected}
+                      />
                     </div>
                   </div>
                 ))}
@@ -383,6 +374,7 @@ export default function AgendaPage() {
                   >
                     <span className="font-semibold">{timeInZone(b.startsAt, tz)}</span> {b.customerName}
                     <span className="block truncate opacity-80">{b.assigned.map((a) => a.name).join(', ') || b.offering?.name}</span>
+                    <ProcessingStretches booking={b} tz={tz} />
                   </button>
                 ))}
               </div>
@@ -413,6 +405,73 @@ export default function AgendaPage() {
         </Drawer>
       )}
     </div>
+  )
+}
+
+/**
+ * The bookings of one day column. One with processing time is two blocks with a
+ * dashed pause between them; the pauses are drawn first so that whatever is
+ * booked inside one sits on top.
+ */
+function ColumnBookings({
+  placed,
+  from,
+  tz,
+  bookingWord,
+  onSelect,
+}: {
+  placed: Placed[]
+  /** The minute of the day at the top of the grid. */
+  from: number
+  tz: string
+  bookingWord: string
+  onSelect: (b: Booking) => void
+}) {
+  const box = (t: TimeStretch, lane: number, of: number) => {
+    const s = minutesInZone(t.startsAt, tz)
+    const e = minutesInZone(t.endsAt, tz) || 24 * 60
+    return {
+      top: ((s - from) / 60) * HOUR_PX + 1,
+      height: Math.max(((e - s) / 60) * HOUR_PX - 2, 18),
+      left: `calc(${(lane / of) * 100}% + 2px)`,
+      width: `calc(${100 / of}% - 4px)`,
+    }
+  }
+  return (
+    <>
+      {placed.map(
+        ({ b, seg, lane, of }) =>
+          seg && (
+            <div
+              key={`${b.id}-gap`}
+              data-testid="processing-gap"
+              className="absolute pointer-events-none rounded-[var(--radius-sm)] border border-dashed border-line-strong px-1.5 text-[11px] text-muted overflow-hidden"
+              style={box(seg.gap, lane, of)}
+            >
+              Pausa · Libre
+            </div>
+          )
+      )}
+      {placed.flatMap(({ b, seg, lane, of }) =>
+        (seg ? seg.blocks : [b]).map((t, i) => (
+          <button
+            key={`${b.id}-${i}`}
+            type="button"
+            onClick={() => onSelect(b)}
+            className={`absolute rounded-[var(--radius-sm)] border-l-4 px-1.5 py-0.5 text-left text-xs overflow-hidden ${STATUS_STYLE[b.status]}`}
+            style={box(t, lane, of)}
+            title={`${b.customerName} · ${b.offering?.name ?? ''} · ${statusLabel(b.status, bookingWord)}${i ? ' · cierre' : ''}`}
+          >
+            <span className="font-semibold">{timeInZone(t.startsAt, tz)}</span> {b.customerName}
+            <span className="block truncate opacity-80">
+              {i ? 'Cierre · ' : ''}
+              {b.offering?.name}
+              {b.partySize > 1 ? ` · ${b.partySize}` : ''}
+            </span>
+          </button>
+        ))
+      )}
+    </>
   )
 }
 

@@ -23,6 +23,8 @@ import {
   formatDuration,
   formatPrice,
   generateSessions,
+  hasProcessingTime,
+  offeringTotalDurationMin,
   longDateCap,
   saveProviders,
   timeInZone,
@@ -83,7 +85,25 @@ function OfferingForm({
   const [locationIds, setLocationIds] = useState<string[]>(initial?.locationIds ?? [])
   const [requiresApproval, setRequiresApproval] = useState<boolean | null>(initial?.policy?.requiresApproval ?? null)
   const [active, setActive] = useState(initial?.active ?? true)
+  const [pause, setPause] = useState(!!initial && hasProcessingTime(initial))
+  const [processingMin, setProcessingMin] = useState(String(initial?.processingMin || ''))
+  const [finishMin, setFinishMin] = useState(String(initial?.finishMin || ''))
+  const [submitted, setSubmitted] = useState(false)
   const session = mode === 'session'
+  const threePart = pause && !session
+  const parts = [Number(duration), Number(processingMin), Number(finishMin)]
+  const total = parts[0] + parts[1] + parts[2]
+  const pauseError = !threePart
+    ? null
+    : !Number.isInteger(parts[0]) || parts[0] < 5
+      ? 'La atención inicial tiene que ser de al menos 5 minutos.'
+      : !Number.isInteger(parts[1]) || parts[1] <= 0
+        ? 'Poné cuántos minutos dura la pausa.'
+        : !Number.isInteger(parts[2]) || parts[2] <= 0
+          ? 'Poné cuántos minutos dura el cierre.'
+          : total > 1440
+            ? 'La duración total no puede pasar de 24 horas (1440 min).'
+            : null
   const durationOptions = options
     .split(/[^0-9]+/)
     .map(Number)
@@ -94,6 +114,8 @@ function OfferingForm({
       className="space-y-4"
       onSubmit={(e) => {
         e.preventDefault()
+        setSubmitted(true)
+        if (pauseError) return
         const policy = {
           ...(requiresApproval !== null ? { requiresApproval } : {}),
           ...(step ? { slotIntervalMin: step } : {}),
@@ -106,7 +128,9 @@ function OfferingForm({
           mode,
           resourceKind: session || !biz.agendas.resources ? '' : resourceKind,
           durationMin: Number(duration) || 30,
-          durationOptions: session ? [] : durationOptions,
+          processingMin: threePart ? parts[1] : 0,
+          finishMin: threePart ? parts[2] : 0,
+          durationOptions: session || threePart ? [] : durationOptions,
           bufferBeforeMin: Number(bufferBefore) || 0,
           bufferAfterMin: Number(bufferAfter) || 0,
           currency,
@@ -178,20 +202,52 @@ function OfferingForm({
         <legend className="sr-only">Turnos</legend>
         <p className="text-sm font-semibold text-ink">Turnos</p>
         <div className="grid sm:grid-cols-3 gap-2">
-          <Input label="Dura (min)" type="number" min={5} max={1440} value={duration} onChange={(e) => setDuration(e.target.value)} />
+          <Input
+            label={threePart ? 'Atención inicial (min)' : 'Dura (min)'}
+            type="number"
+            min={5}
+            max={1440}
+            value={duration}
+            onChange={(e) => setDuration(e.target.value)}
+          />
+          {threePart && (
+            <>
+              <Input
+                label="Pausa / exposición (min)"
+                type="number"
+                hint={
+                  biz.agendas.resources
+                    ? `El cliente espera y ${agree(v.resource, 'la', 'el')} ${v.resource.toLowerCase()} queda libre para otra reserva.`
+                    : 'El cliente espera antes del cierre.'
+                }
+                value={processingMin}
+                onChange={(e) => setProcessingMin(e.target.value)}
+              />
+              <Input label="Cierre / acabado (min)" type="number" value={finishMin} onChange={(e) => setFinishMin(e.target.value)} />
+            </>
+          )}
           {!session && (
             <>
               <IntervalField value={step} onChange={setStep} inherited={biz.policy.slotIntervalMin} from={biz.agendas.locations ? `${agree(v.location, 'el de la', 'el del')} ${v.location.toLowerCase()} o el del negocio` : 'el del negocio'} />
               <Input
                 label="Otras duraciones"
                 placeholder="Ej. 90, 120"
-                hint="El cliente elige. Vacío: solo la de arriba."
-                value={options}
+                hint={threePart ? 'No se combina con la pausa.' : 'El cliente elige. Vacío: solo la de arriba.'}
+                disabled={threePart}
+                value={threePart ? '' : options}
                 onChange={(e) => setOptions(e.target.value)}
               />
             </>
           )}
         </div>
+        {!session && (
+          <div className="space-y-1">
+            <Checkbox checked={pause} onChange={setPause}>
+              Tiempo de exposición / pausa
+            </Checkbox>
+            {threePart && total > 0 && <p className="text-sm font-semibold text-ink">Duración total: {formatDuration(total)}</p>}
+          </div>
+        )}
         <div className="grid sm:grid-cols-3 gap-2">
           <Input label={`${v.party} por reserva, mín.`} type="number" min={1} value={partyMin} onChange={(e) => setPartyMin(e.target.value)} />
           <Input label="máx." type="number" min={1} value={partyMax} onChange={(e) => setPartyMax(e.target.value)} />
@@ -283,6 +339,7 @@ function OfferingForm({
         </div>
       </details>
 
+      {submitted && pauseError && <Note>{pauseError}</Note>}
       <Checkbox checked={active} onChange={setActive}>
         Activo (se puede reservar)
       </Checkbox>
@@ -326,7 +383,7 @@ function ProvidersEditor({ offering, resources, onSaved }: { offering: Offering;
             <Checkbox checked={!!p} onChange={(c) => set(c ? {} : null)}>
               {r.name}
             </Checkbox>
-            <Input size="sm" type="number" placeholder="Duración" aria-label={`Duración de ${r.name}`} disabled={!p} value={p?.durationMin ?? ''} onChange={(e) => set({ durationMin: e.target.value ? Number(e.target.value) : null })} />
+            <Input size="sm" type="number" placeholder={hasProcessingTime(offering) ? 'Inicial' : 'Duración'} aria-label={`${hasProcessingTime(offering) ? 'Atención inicial' : 'Duración'} de ${r.name}`} disabled={!p} value={p?.durationMin ?? ''} onChange={(e) => set({ durationMin: e.target.value ? Number(e.target.value) : null })} />
             <Input size="sm" type="number" placeholder="Precio" aria-label={`Precio de ${r.name}`} disabled={!p} value={p?.price ?? ''} onChange={(e) => set({ price: e.target.value ? Number(e.target.value) : null })} />
             <Input size="sm" type="date" aria-label={`Desde, ${r.name}`} disabled={!p} value={p?.validFrom ?? ''} onChange={(e) => set({ validFrom: e.target.value || null })} />
             <Input size="sm" type="date" aria-label={`Hasta, ${r.name}`} disabled={!p} value={p?.validUntil ?? ''} onChange={(e) => set({ validUntil: e.target.value || null })} />
@@ -619,7 +676,9 @@ export default function OfferingsPage() {
 function offeringSummary(o: Offering, party: string): string {
   const lengths = [o.durationMin, ...(o.durationOptions ?? [])].sort((a, b) => a - b)
   const parts = [
-    lengths.length > 1 ? `${lengths.map((m) => formatDuration(m)).join(' / ')}` : formatDuration(o.durationMin),
+    hasProcessingTime(o)
+      ? `${formatDuration(offeringTotalDurationMin(o))} (${o.durationMin} + ${o.processingMin} pausa + ${o.finishMin})`
+      : lengths.map((m) => formatDuration(m)).join(' / '),
     o.policy?.slotIntervalMin ? `cada ${o.policy.slotIntervalMin} min` : '',
     o.partyMax > 1 ? `${o.partyMin === o.partyMax ? o.partyMax : `${o.partyMin}–${o.partyMax}`} ${party.toLowerCase()}` : '',
     o.slotCapacity > 0 ? `tope ${o.slotCapacity} ${o.slotCapacityUnit === 'people' ? 'personas' : 'reservas'} por turno` : '',

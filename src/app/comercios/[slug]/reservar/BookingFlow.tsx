@@ -12,6 +12,8 @@ import {
   fetchAvailability,
   fetchBookingInfo,
   formatDuration,
+  hasProcessingTime,
+  offeringDurations,
   formatPrice,
   longDateCap,
   newIdempotencyKey,
@@ -153,7 +155,8 @@ export default function BookingFlow({ slug, initialOffering }: { slug: string; i
     () => (info?.agendas.resources && offering ? info.resources.filter((r) => offering.resourceIds.includes(r.id)) : []),
     [info, offering]
   )
-  const lengths = offering && offering.mode !== 'session' ? durationChoices(offering.durationMin, offering.durationOptions) : []
+  const lengths =
+    offering && offering.mode !== 'session' && !hasProcessingTime(offering) ? durationChoices(offering.durationMin, offering.durationOptions) : []
   const durationMin = lengths.length > 1 && lengths.includes(length) ? length : undefined
   const today = dateInZone(new Date(), tz)
   const lastDay = policy ? addDays(today, policy.maxAdvanceDays) : addDays(today, 60)
@@ -361,7 +364,7 @@ export default function BookingFlow({ slug, initialOffering }: { slug: string; i
                     <span className="font-semibold text-ink flex-1">{o.name}</span>
                     <span className="text-muted inline-flex items-center gap-1">
                       <Clock size={12} aria-hidden="true" />
-                      {(o.mode === 'session' ? [o.durationMin] : durationChoices(o.durationMin, o.durationOptions)).map(formatDuration).join(' o ')}
+                      {offeringDurations(o).map(formatDuration).join(' o ')}
                     </span>
                     {price && <span className="font-semibold">{price}</span>}
                     {IS_SORA && isModality(o.modality) && <span className="text-muted">{MODALITY_LABELS[o.modality]}</span>}
