@@ -65,6 +65,22 @@ export interface SiteSettings {
    * it is unreachable, so a deploy-order mistake cannot promise it.
    */
   storefrontPublishNeverExpires?: boolean
+  /**
+   * moduleSettings.bookings.serviceCategories: the site's taxonomy of bookable
+   * services. Absent unless the API sends a non-empty list.
+   */
+  serviceCategories?: ServiceCategory[]
+}
+
+export interface ServiceCategory {
+  key: string
+  label: string
+}
+
+/** The well-formed entries of a serviceCategories value from the API. */
+export function parseServiceCategories(value: unknown): ServiceCategory[] {
+  if (!Array.isArray(value)) return []
+  return (value as ServiceCategory[]).filter((c) => c && typeof c.key === 'string' && typeof c.label === 'string')
 }
 
 const AUTOMOTIVE_CATEGORIES: CategoryOption[] = [
@@ -89,6 +105,13 @@ const NAUTICAL_CATEGORIES: CategoryOption[] = [
   { key: 'other', label: 'Otros' },
 ]
 
+/** Mirrors the API's services starter set (models.servicesListingCategories). */
+const SERVICES_CATEGORIES: CategoryOption[] = [
+  { key: 'products', label: 'Productos' },
+  { key: 'services', label: 'Servicios', neverExpires: true },
+  { key: 'other', label: 'Otros' },
+]
+
 /** Mirrors the API's art starter set (models.artListingCategories). */
 const ART_CATEGORIES: CategoryOption[] = [
   { key: 'photography', label: 'Fotografía' },
@@ -107,9 +130,13 @@ const FALLBACK_CATEGORIES: Record<typeof SITE_CONFIG.brand, CategoryOption[]> = 
   todomotor: AUTOMOTIVE_CATEGORIES,
   nauti: NAUTICAL_CATEGORIES,
   cuadra: ART_CATEGORIES,
+  sora: SERVICES_CATEGORIES,
 }
 
 function fallbackModules(): ModuleName[] {
+  // Sora is its bookings directory: without an answer from the API it still
+  // shows it (and its empty state), with no news or classifieds.
+  if (SITE_CONFIG.brand === 'sora') return ['storefronts', 'bookings']
   const f = SITE_CONFIG.features
   const m: ModuleName[] = ['news']
   if (f.events) m.push('events')
@@ -136,7 +163,9 @@ export function settingsFromTenant(tenant: unknown): SiteSettings {
     categories?: unknown
     verifiedSellersOnly?: unknown
     storefrontPublishNeverExpires?: unknown
+    moduleSettings?: { bookings?: { serviceCategories?: unknown } | null } | null
   }
+  const serviceCategories = parseServiceCategories(t.moduleSettings?.bookings?.serviceCategories)
   const modules = Array.isArray(t.modules) ? t.modules.filter(isModule) : null
   const categories = Array.isArray(t.categories)
     ? (t.categories as CategoryOption[]).filter((c) => c && typeof c.key === 'string' && typeof c.label === 'string')
@@ -148,6 +177,7 @@ export function settingsFromTenant(tenant: unknown): SiteSettings {
       typeof t.verifiedSellersOnly === 'boolean' ? t.verifiedSellersOnly : FALLBACK_SETTINGS.verifiedSellersOnly,
     // Only set when true, so the settings of every other site stay as they were.
     ...(t.storefrontPublishNeverExpires === true ? { storefrontPublishNeverExpires: true } : {}),
+    ...(serviceCategories.length > 0 ? { serviceCategories } : {}),
   }
 }
 
@@ -164,6 +194,7 @@ const NAV_MODULE: Record<string, ModuleName> = {
   '/eventos': 'events',
   '/clasificados': 'classifieds',
   '/comercios': 'storefronts',
+  '/comercios/solicitar': 'storefronts',
   '/reservas': 'bookings',
 }
 

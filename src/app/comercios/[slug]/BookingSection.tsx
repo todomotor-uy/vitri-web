@@ -2,6 +2,8 @@ import Link from 'next/link'
 import { CalendarCheck, Clock, MapPin } from 'lucide-react'
 import { ButtonLink } from '../../components/ui/Button'
 import { Badge } from '../../components/ui/Badge'
+import { IS_SORA } from '@/lib/tenant'
+import { MODALITY_LABELS, isModality } from '@/lib/modality'
 import { durationChoices, formatDuration, formatPrice, hoursLines, type BookingInfo } from '@/lib/erp'
 
 /**
@@ -64,6 +66,7 @@ export default function BookingSection({ slug, info }: { slug: string; info: Boo
                   {(o.mode === 'session' ? [o.durationMin] : durationChoices(o.durationMin, o.durationOptions)).map(formatDuration).join(' o ')}
                 </span>
                 {o.mode === 'session' && <Badge size="sm">Con horarios fijos</Badge>}
+                {IS_SORA && isModality(o.modality) && <Badge size="sm">{MODALITY_LABELS[o.modality]}</Badge>}
                 {price && <span className="text-sm font-semibold text-ink">{price}</span>}
               </li>
             )

@@ -11,11 +11,11 @@
  * call down with it. So the header is only sent when the tenant is explicit.
  */
 
-export type TenantId = 'todomotor-uy' | 'nauti-uy' | 'cuadra-uy'
+export type TenantId = 'todomotor-uy' | 'nauti-uy' | 'cuadra-uy' | 'sora-uy'
 
 const RAW_TENANT = process.env.NEXT_PUBLIC_TENANT?.trim() || ''
 
-const TENANT_IDS: TenantId[] = ['todomotor-uy', 'nauti-uy', 'cuadra-uy']
+const TENANT_IDS: TenantId[] = ['todomotor-uy', 'nauti-uy', 'cuadra-uy', 'sora-uy']
 
 export const TENANT_ID: TenantId = TENANT_IDS.find((t) => t === RAW_TENANT) ?? 'todomotor-uy'
 
@@ -169,7 +169,7 @@ export interface SiteTheme {
 
 export interface SiteConfig {
   id: TenantId
-  brand: 'todomotor' | 'nauti' | 'cuadra'
+  brand: 'todomotor' | 'nauti' | 'cuadra' | 'sora'
   name: string
   /** The brand on its own, for running text ("con vidriera en TodoMotor"). */
   shortName: string
@@ -504,12 +504,141 @@ const CUADRA: SiteConfig = {
   theme: { accent: '#C24F35', background: '#FFF7F3', icon: '/brand/cuadra-mark.svg' },
 }
 
-const CONFIGS: Record<TenantId, SiteConfig> = { 'todomotor-uy': TODOMOTOR, 'nauti-uy': NAUTI, 'cuadra-uy': CUADRA }
+/**
+ * Sora: booking personal-care services (hair, barber, massage, nails…).
+ *
+ * The name may still change and there is no domain yet. Everything that says
+ * the brand lives here (name, wordmark, texts), in styles/sora.css (palette)
+ * and in public/brand/sora-mark.svg; `theme` and SORA_MARK in lib/og.tsx repeat
+ * the palette for images, which cannot read CSS.
+ */
+const SORA_NAME = 'Sora'
+const SORA_TAGLINE = 'Tu próximo turno, sin vueltas'
+
+/** Without a domain: the project's own URL on Vercel, or the local server. */
+const SORA_URL =
+  process.env.NEXT_PUBLIC_SITE_URL ||
+  (process.env.NEXT_PUBLIC_VERCEL_PROJECT_PRODUCTION_URL || process.env.VERCEL_PROJECT_PRODUCTION_URL
+    ? `https://${process.env.NEXT_PUBLIC_VERCEL_PROJECT_PRODUCTION_URL || process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+    : 'http://localhost:3000')
+
+const SORA: SiteConfig = {
+  id: 'sora-uy',
+  brand: 'sora',
+  name: SORA_NAME,
+  shortName: SORA_NAME,
+  title: `${SORA_NAME} | Turnos de belleza y cuidado personal en Uruguay`,
+  description:
+    'Encontrá y reservá peluquería, barbería, masajes, uñas, estética, depilación y cejas y pestañas en Uruguay. En el local, a domicilio u online.',
+  keywords: 'turnos uruguay, peluquería, barbería, masajes, uñas, estética, depilación, cejas y pestañas',
+  defaultUrl: SORA_URL,
+  // Placeholder until the brand has a domain and a mailbox of its own.
+  contactEmail: process.env.NEXT_PUBLIC_CONTACT_EMAIL || 'contacto@todomotor.uy',
+  logo: ['sora', '.'],
+  nav: [
+    { href: '/comercios', label: 'Explorar' },
+    { href: '/blog', label: 'Novedades' },
+    { href: '/reservas', label: 'Mis reservas' },
+    { href: '/comercios/solicitar', label: 'Sumá tu negocio' },
+  ],
+  features: {
+    catalog: false, guide: false, compare: false, saved: false, dealerships: true, ads: false, events: false,
+    openStorefrontApply: true, instagram: true,
+  },
+  dealershipLabel: { plural: 'Negocios', singular: 'Negocio' },
+  rssTitle: `Novedades — ${SORA_NAME}`,
+  copy: {
+    ogDescription: 'Reservá servicios de belleza y cuidado personal en Uruguay',
+    homeOg: {
+      alt: `${SORA_NAME} — ${SORA_TAGLINE}`,
+      eyebrow: 'Belleza y cuidado personal',
+      title: SORA_TAGLINE,
+      subtitle: 'Peluquería, barbería, masajes, uñas y más en Uruguay.',
+    },
+    footerBlurb: 'Turnos de belleza y cuidado personal en Uruguay: en el local, a domicilio u online.',
+    footerTagline: SORA_TAGLINE,
+    notFoundSearch: 'un servicio',
+    blog: {
+      title: 'Novedades',
+      description: 'Notas y guías sobre belleza y cuidado personal en Uruguay.',
+      market: 'el cuidado personal en Uruguay',
+      kicker: 'Novedades',
+      heading: 'Belleza y cuidado personal en Uruguay',
+      intro: 'Guías, ideas y novedades para cuidarte.',
+      og: {
+        alt: `Novedades — ${SORA_NAME}`,
+        eyebrow: 'Novedades',
+        title: 'Belleza y cuidado personal en Uruguay',
+        subtitle: 'Guías, ideas y novedades para cuidarte.',
+      },
+      feedTitle: 'Novedades',
+    },
+    classifieds: {
+      heading: 'Productos',
+      countNoun: 'avisos publicados',
+      publishCta: 'Publicá tu aviso',
+      allLink: 'Todos los productos',
+      title: 'Productos y servicios de cuidado personal',
+      description: 'Productos y servicios de belleza y cuidado personal en Uruguay.',
+      summary: 'productos y servicios de cuidado personal',
+      titlePlaceholder: 'Ej. Kit de cuidado capilar',
+      descriptionPlaceholder: 'Contá qué es, en qué estado está y cómo se entrega.',
+    },
+    cityPlaceholder: 'Ej. Montevideo',
+    events: {
+      title: 'Eventos',
+      description: 'Talleres y eventos de belleza y cuidado personal en Uruguay.',
+      subtitle: 'Talleres y encuentros.',
+      multiDayExample: 'un curso de 3 días',
+      locationPlaceholder: 'Ej. Montevideo',
+    },
+    storefronts: {
+      indexDescription:
+        'Peluquerías, barberías, estudios y profesionales del cuidado personal en Uruguay. Elegí el servicio y reservá tu turno.',
+      perks: `Tu negocio pasa a tener su página en ${SORA_NAME}, con tus servicios, precios y agenda para recibir reservas.`,
+      adminPerks: 'Aprobar le da página propia. Las reservas se activan aparte, en los módulos del negocio.',
+      namePlaceholder: 'Ej. Estudio Lila',
+      nameHint: 'Es el nombre que ven tus clientes, y define la dirección de tu página.',
+      applyCrumb: { href: '/comercios', label: 'Negocios' },
+      addressPlaceholder: 'Ej. Av. Brasil 1234',
+      listingsWord: 'Servicios',
+      emptyHint: 'Si tenés un negocio o estudio, sumalo y empezá a recibir reservas.',
+      descriptionPlaceholder: 'Contá qué servicios ofrecés, dónde y cómo trabajás.',
+      formSectionTitle: 'Datos del negocio',
+      hoursPlaceholder: 'Lun a vie de 9 a 18, sáb de 9 a 13',
+      pendingReviewTitle: 'Tu solicitud está en revisión',
+      pendingReviewBody: 'La revisamos a mano. Cuando esté aprobada vas a poder cargar tus servicios.',
+      noAccountTitle: 'Todavía no tenés un negocio',
+      noAccountBody: 'Sumá tu negocio o estudio y revisamos tu solicitud a mano.',
+      noAccountCta: 'Sumá tu negocio o estudio',
+      panelTitle: 'Mi negocio',
+      viewStorefront: 'Ver mi página',
+      storefrontUrlLabel: 'Dirección de tu página:',
+      coverHint: 'Una foto ancha: tu local, tu trabajo, tu equipo. Se ve en 3:1.',
+      pagePlaceholder: 'Contá quiénes son, qué ofrecen, cómo trabajan… Podés agregar títulos, fotos y videos.',
+      receivedTitle: 'Recibimos tu solicitud',
+      receivedBody:
+        'La revisamos a mano. Cuando esté aprobada vas a poder cargar tus servicios. La página pública queda en /comercios/{slug}.',
+      instagramLabel: 'Instagram',
+      instagramPlaceholder: '@tuusuario o https://instagram.com/tuusuario',
+      inventorySearchPlaceholder: 'Buscá dentro de este negocio…',
+    },
+  },
+  theme: { accent: '#5B3A70', background: '#FAF8FB', icon: '/brand/sora-mark.svg' },
+}
+
+const CONFIGS: Record<TenantId, SiteConfig> = {
+  'todomotor-uy': TODOMOTOR,
+  'nauti-uy': NAUTI,
+  'cuadra-uy': CUADRA,
+  'sora-uy': SORA,
+}
 
 export const SITE_CONFIG: SiteConfig = CONFIGS[TENANT_ID]
 
 export const IS_NAUTI = SITE_CONFIG.brand === 'nauti'
 export const IS_CUADRA = SITE_CONFIG.brand === 'cuadra'
+export const IS_SORA = SITE_CONFIG.brand === 'sora'
 /**
  * TodoMotor is the one site built around the vehicle catalogue: its own home,
  * header, footer and sitemap. Every other site is a portal (news, calendar,

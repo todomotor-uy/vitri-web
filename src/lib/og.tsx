@@ -6,11 +6,13 @@ export const OG_SIZE = { width: 1200, height: 630 }
 export const OG_CONTENT_TYPE = 'image/png'
 
 const ACCENT = SITE_CONFIG.theme.accent
-const INK = SITE_CONFIG.brand === 'cuadra' ? '#2A211D' : '#0E131B'
-const MUTED = SITE_CONFIG.brand === 'cuadra' ? '#7D665D' : '#6B7686'
+const INK = SITE_CONFIG.brand === 'cuadra' ? '#2A211D' : SITE_CONFIG.brand === 'sora' ? '#1F1B24' : '#0E131B'
+const MUTED = SITE_CONFIG.brand === 'cuadra' ? '#7D665D' : SITE_CONFIG.brand === 'sora' ? '#6E6676' : '#6B7686'
 const PAPER = SITE_CONFIG.theme.background
 /** The faint glow in the top right corner. */
-const GLOW = SITE_CONFIG.brand === 'cuadra' ? '#FDE6DD' : '#EDF2FF'
+const GLOW = SITE_CONFIG.brand === 'cuadra' ? '#FDE6DD' : SITE_CONFIG.brand === 'sora' ? '#F1EBF5' : '#EDF2FF'
+/** Under the name. Sora has no domain to show yet. */
+const HOST_LINE = SITE_CONFIG.brand === 'sora' ? 'Uruguay' : new URL(SITE_CONFIG.defaultUrl).host
 
 /**
  * The brand mark, inlined as a data URI. It must not be fetched over the
@@ -43,10 +45,20 @@ const CUADRA_MARK_SVG = `<svg width="120" height="120" viewBox="0 0 32 32" fill=
   <circle cx="19.5" cy="12.5" r="2.5" fill="${CUADRA_SALMON}"/>
 </svg>`
 
+/** public/brand/sora-mark.svg, in the theme's accent. */
+const SORA_MARK_SVG = `<svg width="120" height="120" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect x="1" y="1" width="46" height="46" rx="14" fill="${ACCENT}"/>
+  <path d="M24 10 C29 16 29 22 24 27 C19 22 19 16 24 10 Z" fill="#fff"/>
+  <path d="M11 20 C19 20 23 24 24 32 C16 32 12 28 11 20 Z" fill="#fff" opacity="0.75"/>
+  <path d="M37 20 C29 20 25 24 24 32 C32 32 36 28 37 20 Z" fill="#fff" opacity="0.75"/>
+  <path d="M15 37 H33" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/>
+</svg>`
+
 const MARKS: Record<typeof SITE_CONFIG.brand, string> = {
   todomotor: MARK_SVG,
   nauti: NAUTI_MARK_SVG,
   cuadra: CUADRA_MARK_SVG,
+  sora: SORA_MARK_SVG,
 }
 
 const MARK_DATA_URI = `data:image/svg+xml;base64,${Buffer.from(MARKS[SITE_CONFIG.brand]).toString('base64')}`
@@ -84,7 +96,7 @@ export function renderOgImage({ eyebrow, title, subtitle }: OgImageOptions) {
             <span style={{ fontSize: 40, fontWeight: 700, color: INK, letterSpacing: '-0.02em' }}>
               {SITE_NAME}
             </span>
-            <span style={{ fontSize: 24, color: MUTED }}>{new URL(SITE_CONFIG.defaultUrl).host}</span>
+            <span style={{ fontSize: 24, color: MUTED }}>{HOST_LINE}</span>
           </div>
         </div>
 

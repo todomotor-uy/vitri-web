@@ -2,7 +2,7 @@
 # Vercel "Ignored Build Step" for the projects built from this repo: the
 # sites, and the super admin panel in superadmin/.
 #
-#   bash scripts/vercel-ignore.sh <todomotor|nauti|cuadra|superadmin>
+#   bash scripts/vercel-ignore.sh <todomotor|nauti|cuadra|sora|superadmin>
 #
 # The superadmin project's Root Directory is superadmin/, so it runs this as
 # `bash ../scripts/vercel-ignore.sh superadmin`; git paths are repo-relative
@@ -24,8 +24,8 @@ set -u
 
 SITE="${1:-}"
 case "$SITE" in
-  todomotor|nauti|cuadra|superadmin) ;;
-  *) echo "usage: $0 <todomotor|nauti|cuadra|superadmin>" >&2; exit 1 ;;
+  todomotor|nauti|cuadra|sora|superadmin) ;;
+  *) echo "usage: $0 <todomotor|nauti|cuadra|sora|superadmin>" >&2; exit 1 ;;
 esac
 
 # Paths that only matter to Nauti.
@@ -43,6 +43,9 @@ case "$SITE" in
   todomotor) OTHER_ONLY="$NAUTI_ONLY|$CUADRA_ONLY|$SUPERADMIN" ;;
   nauti)     OTHER_ONLY="$TODOMOTOR_ONLY|$CUADRA_ONLY|$SUPERADMIN" ;;
   cuadra)    OTHER_ONLY="$TODOMOTOR_ONLY|$NAUTI_ONLY|$SUPERADMIN" ;;
+  # Sora's own files are not listed as exclusive: the other sites still build
+  # when they change.
+  sora)      OTHER_ONLY="$TODOMOTOR_ONLY|$NAUTI_ONLY|$CUADRA_ONLY|$SUPERADMIN" ;;
 esac
 
 BASE="${VERCEL_GIT_PREVIOUS_SHA:-HEAD^}"

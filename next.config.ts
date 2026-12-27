@@ -1,6 +1,7 @@
 import type { NextConfig } from "next";
 
 const IS_CUADRA_BUILD = process.env.NEXT_PUBLIC_TENANT?.trim() === 'cuadra-uy'
+const IS_SORA_BUILD = process.env.NEXT_PUBLIC_TENANT?.trim() === 'sora-uy'
 
 /**
  * Cuadra only: the root app/favicon.ico and app/icon.svg are TodoMotor's, and
@@ -10,6 +11,12 @@ const IS_CUADRA_BUILD = process.env.NEXT_PUBLIC_TENANT?.trim() === 'cuadra-uy'
 const cuadraIconRewrites = [
   { source: '/favicon.ico', destination: '/brand/cuadra-mark.svg' },
   { source: '/icon.svg', destination: '/brand/cuadra-mark.svg' },
+]
+
+/** Sora, for the same reason as Cuadra. */
+const soraIconRewrites = [
+  { source: '/favicon.ico', destination: '/brand/sora-mark.svg' },
+  { source: '/icon.svg', destination: '/brand/sora-mark.svg' },
 ]
 
 /**
@@ -22,16 +29,26 @@ const cuadraIconRewrites = [
  *
  * - Not Cuadra: /terminos is Cuadra's page.
  * - Cuadra: /politica-publicitaria is TodoMotor's text; Cuadra has none yet.
+ * - Sora: both, for the same reasons.
  */
 const notFoundRewrites = IS_CUADRA_BUILD
   ? [{ source: '/politica-publicitaria', destination: '/__no-such-page__/politica-publicitaria' }]
-  : [{ source: '/terminos', destination: '/__no-such-page__/terminos' }]
+  : [
+      { source: '/terminos', destination: '/__no-such-page__/terminos' },
+      ...(IS_SORA_BUILD
+        ? [{ source: '/politica-publicitaria', destination: '/__no-such-page__/politica-publicitaria' }]
+        : []),
+    ]
 
 /**
  * One rewrites() for every build: the per-tenant lists are concatenated here,
  * since spreading two objects that each define rewrites() keeps only the last.
  */
-const beforeFilesRewrites = [...(IS_CUADRA_BUILD ? cuadraIconRewrites : []), ...notFoundRewrites]
+const beforeFilesRewrites = [
+  ...(IS_CUADRA_BUILD ? cuadraIconRewrites : []),
+  ...(IS_SORA_BUILD ? soraIconRewrites : []),
+  ...notFoundRewrites,
+]
 
 const nextConfig: NextConfig = {
   async rewrites() {

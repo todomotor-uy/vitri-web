@@ -39,6 +39,7 @@ import {
   type ResourceKind,
   type Session,
 } from '@/lib/erp'
+import { DEFAULT_MODALITY, MODALITIES, MODALITY_LABELS, type Modality } from '@/lib/modality'
 import { AtOnceField, Card, Checkbox, ExceptionsEditor, HoursEditor, IntervalField, Note, PageTitle, useAction } from '../../ui'
 import { useBiz } from '../BizContext'
 
@@ -61,6 +62,8 @@ function OfferingForm({
   const [name, setName] = useState(initial?.name ?? '')
   const [description, setDescription] = useState(initial?.description ?? '')
   const [category, setCategory] = useState(initial?.category ?? '')
+  const [modality, setModality] = useState<Modality>(initial?.modality ?? DEFAULT_MODALITY)
+  const serviceCategories = biz.bookings?.serviceCategories ?? []
   const [mode, setMode] = useState<BookingMode>(initial?.mode ?? tpl?.mode ?? 'appointment')
   const [resourceKind, setResourceKind] = useState<ResourceKind | ''>(initial?.resourceKind ?? tpl?.resourceKind ?? '')
   const [duration, setDuration] = useState(String(initial?.durationMin ?? tpl?.sampleDuration ?? 30))
@@ -99,6 +102,7 @@ function OfferingForm({
           name: name.trim(),
           description: description.trim(),
           category: category.trim(),
+          modality,
           mode,
           resourceKind: session || !biz.agendas.resources ? '' : resourceKind,
           durationMin: Number(duration) || 30,
@@ -123,7 +127,31 @@ function OfferingForm({
     >
       <div className="grid sm:grid-cols-2 gap-2">
         <Input label="Nombre" required value={name} maxLength={120} onChange={(e) => setName(e.target.value)} />
-        <Input label="Categoría (opcional)" value={category} maxLength={60} onChange={(e) => setCategory(e.target.value)} />
+        {serviceCategories.length > 0 ? (
+          <Select
+            label="Categoría (opcional)"
+            aria-label="Categoría (opcional)"
+            value={category}
+            onChange={(e) => setCategory(e.target.value)}
+            options={[
+              { value: '', label: 'Sin categoría' },
+              ...serviceCategories.map((c) => ({ value: c.label, label: c.label })),
+              // One typed before the list existed: the API keeps it as it is.
+              ...(initial?.category && !serviceCategories.some((c) => c.label === initial.category)
+                ? [{ value: initial.category, label: initial.category }]
+                : []),
+            ]}
+          />
+        ) : (
+          <Input label="Categoría (opcional)" value={category} maxLength={60} onChange={(e) => setCategory(e.target.value)} />
+        )}
+        <Select
+          label="Modalidad"
+          aria-label="Modalidad"
+          value={modality}
+          onChange={(e) => setModality(e.target.value as Modality)}
+          options={MODALITIES.map((m) => ({ value: m, label: MODALITY_LABELS[m] }))}
+        />
       </div>
       <Textarea label="Descripción" rows={2} value={description} onChange={(e) => setDescription(e.target.value)} />
       <div className="grid sm:grid-cols-2 gap-2">
