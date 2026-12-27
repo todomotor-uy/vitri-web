@@ -4,7 +4,7 @@ import { useEffect, useState } from 'react'
 import { fetchDealerships, type PaginatedDealerships } from '@/lib/dealerships-api'
 import { UY_DEPARTMENTS } from '@/lib/location'
 import { localitiesOf } from '@/lib/locations'
-import { BIZ, SITE_CONFIG } from '@/lib/tenant'
+import { BIZ, IS_TODOMOTOR, SITE_CONFIG } from '@/lib/tenant'
 import { ButtonLink } from '../components/ui/Button'
 import { Select } from '../components/ui/Select'
 import { useLocations } from '../components/useLocations'
@@ -117,7 +117,7 @@ export default function DealershipDirectory({ initial }: { initial: PaginatedDea
           <p className="text-sm text-muted mb-6">
             {key ? 'Probá con otra localidad o departamento.' : SITE_CONFIG.copy.storefronts.emptyHint}
           </p>
-          <ButtonLink href="/comercios/solicitar">Registrá tu {BIZ.account}</ButtonLink>
+          {IS_TODOMOTOR ? null : <ButtonLink href="/comercios/solicitar">Registrá tu {BIZ.account}</ButtonLink>}
         </div>
       ) : (
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">

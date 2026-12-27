@@ -27,17 +27,46 @@ const BEFORE = {
 }
 
 describe.each(['todomotor-uy', 'nauti-uy'] as const)('storefront config of %s', (tenant) => {
-  it('keeps the apply flow and Instagram off', async () => {
-    const { SITE_CONFIG } = await load(tenant)
-    expect(SITE_CONFIG.features.openStorefrontApply).toBe(false)
-    expect(SITE_CONFIG.features.instagram).toBe(false)
-  })
-
   it('keeps the text it had', async () => {
     const { SITE_CONFIG, BIZ } = await load(tenant)
     expect(SITE_CONFIG.copy.storefronts).toMatchObject(BEFORE)
     // The panel's map subject was "tu comercio".
     expect(`tu ${BIZ.account}`).toBe('tu comercio')
+  })
+})
+
+describe('storefront config of todomotor-uy', () => {
+  it('opens the apply form and shows Instagram', async () => {
+    const { SITE_CONFIG } = await load('todomotor-uy')
+    expect(SITE_CONFIG.features.openStorefrontApply).toBe(true)
+    expect(SITE_CONFIG.features.instagram).toBe(true)
+  })
+
+  it('has the text both need and promises no email', async () => {
+    const { SITE_CONFIG } = await load('todomotor-uy')
+    const copy = SITE_CONFIG.copy.storefronts
+    expect(copy.receivedTitle).toBe('Recibimos tu solicitud')
+    expect(copy.receivedBody).toContain('a mano')
+    expect(copy.receivedBody).toContain('/comercios/{slug}')
+    expect(copy.receivedBody).not.toMatch(/mail|correo|avisamos/i)
+    expect(copy.instagramLabel).toBe('Instagram')
+    expect(copy.instagramPlaceholder).toBe('@tuusuario o https://instagram.com/tuusuario')
+  })
+})
+
+describe('storefront config of nauti-uy', () => {
+  it('keeps the apply flow and Instagram off', async () => {
+    const { SITE_CONFIG } = await load('nauti-uy')
+    expect(SITE_CONFIG.features.openStorefrontApply).toBe(false)
+    expect(SITE_CONFIG.features.instagram).toBe(false)
+  })
+})
+
+describe('storefront config of sora-uy', () => {
+  it('opens the apply form and shows Instagram', async () => {
+    const { SITE_CONFIG } = await load('sora-uy')
+    expect(SITE_CONFIG.features.openStorefrontApply).toBe(true)
+    expect(SITE_CONFIG.features.instagram).toBe(true)
   })
 })
 

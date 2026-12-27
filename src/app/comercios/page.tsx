@@ -3,12 +3,13 @@ import type { Metadata } from 'next'
 import { fetchDealerships } from '@/lib/dealerships-api'
 import { absoluteUrl } from '@/lib/site'
 import JsonLd from '../components/JsonLd'
-import { BIZ, IS_SORA, SITE_CONFIG } from '@/lib/tenant'
+import { BIZ, IS_SORA, IS_TODOMOTOR, SITE_CONFIG } from '@/lib/tenant'
 import ServicesDirectoryPage from '../components/sora/ServicesDirectoryPage'
 import { getSiteSettings } from '@/lib/site-settings.server'
 import { hasModule } from '@/lib/site-settings'
 import DealershipCard from './DealershipCard'
 import DealershipDirectory from './DealershipDirectory'
+import DealerPitch from './DealerPitch'
 
 export const revalidate = 300
 
@@ -63,6 +64,9 @@ export default async function DealershipsPage() {
         )}
       </div>
 
+      {/* Spread, not `&&`: the other sites' output must not gain even an empty slot. */}
+      {...(IS_TODOMOTOR ? [<DealerPitch key="dealer-pitch" />] : [])}
+
       {filterable ? (
         <DealershipDirectory initial={data} />
       ) : data.data.length === 0 ? (
@@ -71,9 +75,12 @@ export default async function DealershipsPage() {
           <p className="text-sm text-muted mb-6">
             {SITE_CONFIG.copy.storefronts.emptyHint}
           </p>
-          <Link href="/comercios/solicitar" className="tm-btn tm-btn--md">
-            Registrá tu {BIZ.account}
-          </Link>
+          {/* TodoMotor's pitch above already carries the way in. */}
+          {IS_TODOMOTOR ? null : (
+            <Link href="/comercios/solicitar" className="tm-btn tm-btn--md">
+              Registrá tu {BIZ.account}
+            </Link>
+          )}
         </div>
       ) : (
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">

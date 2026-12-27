@@ -214,7 +214,7 @@ const TODOMOTOR: SiteConfig = {
     { href: '/blog', label: 'Blog' },
   ],
   features: { catalog: true, guide: true, compare: true, saved: true, dealerships: true, ads: true, events: false,
-    openStorefrontApply: false, instagram: false },
+    openStorefrontApply: true, instagram: true },
   dealershipLabel: { plural: 'Comercios', singular: 'Comercio' },
   rssTitle: 'Noticias del Motor — TodoMotor Uruguay',
   copy: {
@@ -286,6 +286,11 @@ const TODOMOTOR: SiteConfig = {
       storefrontUrlLabel: 'Dirección de tu vidriera:',
       coverHint: 'Una foto ancha: tu local, tu flota, tu equipo. Se ve en 3:1.',
       pagePlaceholder: 'Contá quiénes son, qué ofrecen, cómo trabajan… Podés agregar títulos, fotos y videos.',
+      receivedTitle: 'Recibimos tu solicitud',
+      receivedBody:
+        'La revisamos a mano. Cuando esté aprobada, la página pública de tu comercio queda en /comercios/{slug}.',
+      instagramLabel: 'Instagram',
+      instagramPlaceholder: '@tuusuario o https://instagram.com/tuusuario',
       inventorySearchPlaceholder: 'Buscá dentro de este comercio…',
     },
   },
