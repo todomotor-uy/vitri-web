@@ -25,6 +25,7 @@ import CommentsSection from '@/app/components/CommentsSection'
 import BlogCard from '@/app/components/BlogCard'
 import { Badge } from '@/app/components/ui/Badge'
 import { blogTagsHref } from '@/lib/blog-tags'
+import { linkPublishToJoin } from '@/lib/blog-links'
 import { getSiteSettings } from '@/lib/site-settings.server'
 import { hasModule } from '@/lib/site-settings'
 import { fetchEvents } from '@/lib/events'
@@ -98,6 +99,9 @@ export default async function BlogPostPage({ params }: { params: Params }) {
   const mentionedVehicles = hasModule(settings, 'catalog')
     ? findMentionedVehicles(post.contentHtml, await getAllVehicles())
     : []
+
+  // Posts are stored with "publish" links that only verified sellers can use.
+  const contentHtml = settings.verifiedSellersOnly ? linkPublishToJoin(post.contentHtml) : post.contentHtml
 
   const articleJsonLd = {
     '@context': 'https://schema.org',
@@ -196,7 +200,7 @@ export default async function BlogPostPage({ params }: { params: Params }) {
 
         <div
           className="blog-content"
-          dangerouslySetInnerHTML={{ __html: post.contentHtml }}
+          dangerouslySetInnerHTML={{ __html: contentHtml }}
         />
 
         {/* The closing slot only on articles long enough to earn it. A daily

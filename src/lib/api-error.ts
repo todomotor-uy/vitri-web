@@ -14,11 +14,14 @@
  */
 export class ApiError extends Error {
   readonly status: number
+  /** The API's stable error code, when it sends one. */
+  readonly code?: string
 
-  constructor(message: string, status: number) {
+  constructor(message: string, status: number, code?: string) {
     super(message)
     this.name = 'ApiError'
     this.status = status
+    this.code = code
   }
 }
 
@@ -48,4 +51,33 @@ export function translateApiError(err: unknown, fallback: string): string {
   }
 
   return fallback
+}
+
+// A 409 on a storefront application is not a concurrent edit: something is
+// already taken. Only the text below ever reaches the screen.
+const APPLICATION_BY_CODE: Record<string, string> = {
+  application_pending: 'Ya tenés una solicitud en revisión.',
+  application_exists: 'Tu cuenta ya tiene una solicitud registrada. Recargá la página para ver su estado.',
+  name_taken: 'Ese nombre ya está en uso. Elegí otro.',
+  slug_taken: 'Ya hay una página con una dirección igual. Probá con otro nombre.',
+}
+
+// An API without codes is recognised by its exact wording.
+const APPLICATION_BY_MESSAGE: Record<string, string> = {
+  'Ese nombre está reservado, elegí otro': 'Ese nombre está reservado. Elegí otro.',
+  'Ya existe una solicitud para esta cuenta, o ese nombre está en uso':
+    'Tu cuenta ya tiene una solicitud, o ese nombre está en uso. Si todavía no enviaste ninguna, probá con otro nombre.',
+}
+
+const APPLICATION_CONFLICT =
+  'No pudimos registrar tu solicitud: puede que ya tengas una o que ese nombre esté en uso. Recargá la página o probá con otro nombre.'
+
+const own = (map: Record<string, string>, key: string) => (Object.hasOwn(map, key) ? map[key] : undefined)
+
+/** translateApiError for POST /api/dealerships. */
+export function translateApplicationError(err: unknown, fallback: string): string {
+  if (err instanceof ApiError && err.status === 409) {
+    return own(APPLICATION_BY_CODE, err.code ?? '') ?? own(APPLICATION_BY_MESSAGE, err.message) ?? APPLICATION_CONFLICT
+  }
+  return translateApiError(err, fallback)
 }

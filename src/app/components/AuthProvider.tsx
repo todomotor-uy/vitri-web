@@ -50,6 +50,9 @@ export function useAuth() {
 
 const GOOGLE_CLIENT_ID = process.env.NEXT_PUBLIC_GOOGLE_CLIENT_ID || ''
 
+// Fixed wording on purpose: whatever the exchange failed with stays in the console.
+const LOGIN_ERROR = 'No pudimos iniciar sesión con Google. Probá de nuevo en un momento.'
+
 export default function AuthProvider({ children }: { children: React.ReactNode }) {
     const [user, setUser] = useState<User | null>(null)
     const [token, setToken] = useState<string | null>(null)
@@ -58,22 +61,32 @@ export default function AuthProvider({ children }: { children: React.ReactNode }
     const [showLoginModal, setShowLoginModal] = useState(false)
     const googleBtnRef = useRef<HTMLDivElement | null>(null)
     const [loginDismissals, setLoginDismissals] = useState(0)
+    const [loginError, setLoginError] = useState<string | null>(null)
+    // Moves on with every new attempt and every close or reopen of the modal,
+    // so a late failure cannot put its error on a later one.
+    const loginAttempt = useRef(0)
     const dismissLogin = useCallback(() => {
+        loginAttempt.current += 1
+        setLoginError(null)
         setShowLoginModal(false)
         setLoginDismissals((n) => n + 1)
     }, [])
 
     // Handle Google credential response
     const handleCredentialResponse = useCallback(async (response: { credential: string }) => {
+        const attempt = ++loginAttempt.current
+        setLoginError(null)
         try {
             const data = await loginWithGoogle(response.credential)
             storeToken(data.token)
             setToken(data.token)
             setUser(data.user)
+            setLoginError(null)
             setShowLoginModal(false)
         } catch (err) {
             console.error('Login failed:', err)
             removeToken()
+            if (attempt === loginAttempt.current) setLoginError(LOGIN_ERROR)
         }
     }, [])
 
@@ -184,6 +197,8 @@ export default function AuthProvider({ children }: { children: React.ReactNode }
     }, [])
 
     const login = useCallback(() => {
+        loginAttempt.current += 1
+        setLoginError(null)
         setShowLoginModal(true)
     }, [])
 
@@ -231,6 +246,11 @@ export default function AuthProvider({ children }: { children: React.ReactNode }
                         <div className="flex justify-center mb-4">
                             <div ref={googleBtnRef} />
                         </div>
+                        {loginError && (
+                            <p role="alert" className="mb-4 p-3 rounded-[var(--radius-md)] bg-danger-soft text-danger-ink text-sm">
+                                {loginError}
+                            </p>
+                        )}
                         <button
                             onClick={dismissLogin}
                             className="text-xs text-muted hover:text-ink transition-colors mt-2 cursor-pointer"
