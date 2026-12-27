@@ -196,7 +196,13 @@ export interface PublicOffering {
   /** Absent from an API older than modalities. */
   modality?: Modality
   mode: BookingMode
+  /** The whole appointment, or its first working part with processing time. */
   durationMin: number
+  /** Processing time: a gap with the resource free, then more work. Both set or both 0. */
+  processingMin?: number
+  finishMin?: number
+  /** Read-only: durationMin + processingMin + finishMin. */
+  totalDurationMin?: number
   /** Other lengths the customer may pick. */
   durationOptions: number[]
   price?: number | null
@@ -304,9 +310,19 @@ export interface Booking {
   price?: number | null
   currency: string
   notes?: string | null
-  resources: { resourceId: string; startsAt: string; endsAt: string }[]
+  /** The time held on each resource, earliest first; two stretches around a processing gap. */
+  resources: { id?: string; resourceId: string; startsAt: string; endsAt: string }[]
   createdAt: string
-  offering?: { id: string; name: string; mode: BookingMode; durationMin: number }
+  /** The offering as it is now, not as it was when booked. */
+  offering?: {
+    id: string
+    name: string
+    mode: BookingMode
+    durationMin: number
+    processingMin?: number
+    finishMin?: number
+    totalDurationMin?: number
+  }
   business?: { id: string; slug: string; name: string; phone?: string | null; whatsapp?: string | null; logoUrl?: string | null }
   location?: { id: string; name: string; address?: string | null; city?: string | null }
   assigned: { id: string; name: string; kind: ResourceKind }[]
@@ -459,6 +475,10 @@ export interface Offering {
   mode: BookingMode
   resourceKind: ResourceKind | ''
   durationMin: number
+  processingMin?: number
+  finishMin?: number
+  /** Read-only: durationMin + processingMin + finishMin. */
+  totalDurationMin?: number
   bufferBeforeMin: number
   bufferAfterMin: number
   price?: number | null
@@ -530,7 +550,7 @@ export const updateResource = (id: string, resourceId: string, input: ResourceIn
 export const deleteResource = (id: string, resourceId: string) =>
   call<void>(biz(id, `/resources/${resourceId}`), { ...authed, method: 'DELETE' })
 
-export type OfferingInput = Partial<Omit<Offering, 'id' | 'providers' | 'policy' | 'price'>> & {
+export type OfferingInput = Partial<Omit<Offering, 'id' | 'providers' | 'policy' | 'price' | 'totalDurationMin'>> & {
   price?: number
   clearPrice?: boolean
   policy?: BookingPolicy
@@ -658,6 +678,75 @@ export function formatDuration(min: number): string {
 export function durationChoices(usual: number, options: number[] | null | undefined): number[] {
   const rest = (options ?? []).filter((m) => m !== usual).sort((x, y) => x - y)
   return rest.length ? [usual, ...rest] : [usual]
+}
+
+// --- Processing time -----------------------------------------------------------
+
+type Timed = { durationMin: number; processingMin?: number; finishMin?: number; totalDurationMin?: number }
+
+/** How long the appointment lasts for the customer. */
+export function offeringTotalDurationMin(o: Timed): number {
+  if (o.totalDurationMin && o.totalDurationMin > 0) return o.totalDurationMin
+  return o.durationMin + (o.processingMin ?? 0) + (o.finishMin ?? 0)
+}
+
+export function hasProcessingTime(o: { processingMin?: number; finishMin?: number }): boolean {
+  return (o.processingMin ?? 0) > 0 && (o.finishMin ?? 0) > 0
+}
+
+/** The lengths to show for a service. With processing time there is one: the total. */
+export function offeringDurations(o: Timed & { mode: BookingMode; durationOptions?: number[] | null }): number[] {
+  if (hasProcessingTime(o)) return [offeringTotalDurationMin(o)]
+  return o.mode === 'session' ? [o.durationMin] : durationChoices(o.durationMin, o.durationOptions)
+}
+
+export interface TimeStretch {
+  startsAt: string
+  endsAt: string
+}
+
+export interface BookingSegments {
+  blocks: [TimeStretch, TimeStretch]
+  gap: TimeStretch
+}
+
+/**
+ * The two working blocks of a booking with processing time and the gap between
+ * them, or null for a booking in one piece. Stretches include buffers, so the
+ * blocks are clipped to the times the customer sees. With `resourceId`, only
+ * that resource's stretches count.
+ */
+export function bookingSegments(
+  b: { startsAt: string; endsAt: string; resources?: Booking['resources'] },
+  resourceId?: string
+): BookingSegments | null {
+  const ms = (iso: string) => new Date(iso).getTime()
+  const rows = [...(b.resources ?? [])]
+    .filter((r) => !resourceId || r.resourceId === resourceId)
+    .sort((x, y) => ms(x.startsAt) - ms(y.startsAt))
+  for (const [i, first] of rows.entries()) {
+    const second = rows.slice(i + 1).find((r) => r.resourceId === first.resourceId)
+    if (!second || ms(second.startsAt) <= ms(first.endsAt)) continue
+    return {
+      blocks: [
+        { startsAt: ms(first.startsAt) < ms(b.startsAt) ? b.startsAt : first.startsAt, endsAt: first.endsAt },
+        { startsAt: second.startsAt, endsAt: ms(second.endsAt) > ms(b.endsAt) ? b.endsAt : second.endsAt },
+      ],
+      gap: { startsAt: first.endsAt, endsAt: second.startsAt },
+    }
+  }
+  return null
+}
+
+/**
+ * The length the customer picked, when it is not the service's usual one:
+ * moving the booking keeps it. A service with processing time has no choice of
+ * length, and its span is not its durationMin.
+ */
+export function chosenLength(b: Booking): number | undefined {
+  if (!b.offering || hasProcessingTime(b.offering) || bookingSegments(b)) return undefined
+  const min = Math.round((new Date(b.endsAt).getTime() - new Date(b.startsAt).getTime()) / 60000)
+  return min !== b.offering.durationMin ? min : undefined
 }
 
 /** "Lunes a viernes 9:00–18:00" style lines for a set of weekly rules. */

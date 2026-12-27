@@ -23,7 +23,7 @@ import {
 import { STATUS_TONE } from '../../../reservas/BookingSummary'
 import { Note, PageTitle } from '../../ui'
 import { useBiz } from '../BizContext'
-import { BookingDetail, Drawer } from '../BookingPanels'
+import { BookingDetail, Drawer, ProcessingStretches } from '../BookingPanels'
 
 const FILTERS: { value: string; label: string }[] = [
   { value: 'upcoming', label: 'Próximas' },
@@ -134,6 +134,7 @@ export default function BookingsListPage() {
                   <td className="p-3 whitespace-nowrap">
                     {longDateCap(b.startsAt, tz)}
                     <span className="block text-muted">{timeInZone(b.startsAt, tz)}</span>
+                    <ProcessingStretches booking={b} tz={tz} className="text-xs" />
                   </td>
                   <td className="p-3">
                     <button type="button" className="font-semibold text-ink hover:text-accent text-left" onClick={() => setSelected(b)}>

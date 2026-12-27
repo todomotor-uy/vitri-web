@@ -8,6 +8,7 @@ import {
   addDays,
   bookingErrorMessage,
   cancelBooking,
+  chosenLength,
   dateInZone,
   fetchAvailability,
   fetchBooking,
@@ -23,12 +24,6 @@ import { Button, ButtonLink } from '../../components/ui/Button'
 import BookingSummary from '../BookingSummary'
 
 const WINDOW = 7
-
-/** The length the customer picked, when it is not the service's usual one: moving keeps it. */
-function chosenLength(b: Booking): number | undefined {
-  const min = Math.round((new Date(b.endsAt).getTime() - new Date(b.startsAt).getTime()) / 60000)
-  return b.offering && min !== b.offering.durationMin ? min : undefined
-}
 
 function Note({ tone, children }: { tone: 'error' | 'ok'; children: React.ReactNode }) {
   const Icon = tone === 'error' ? AlertCircle : CheckCircle
