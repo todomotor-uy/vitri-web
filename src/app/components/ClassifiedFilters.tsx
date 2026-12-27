@@ -310,9 +310,10 @@ export default function ClassifiedFilters({
             <Select
               size="sm"
               aria-label="Moneda"
-              value={current('currency')}
-              onChange={(e) => update({ currency: e.target.value || null })}
-              placeholder="USD"
+              // No placeholder: it would add an empty option labelled "USD"
+              // next to the USD option. No currency chosen means USD.
+              value={current('currency') || 'USD'}
+              onChange={(e) => update({ currency: e.target.value === 'USD' ? null : e.target.value || null })}
               options={CURRENCIES}
             />
             <p className="text-xs text-muted mt-1">El precio se compara dentro de una moneda.</p>
