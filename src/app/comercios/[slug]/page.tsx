@@ -12,7 +12,7 @@ import ClassifiedList from '../../components/ClassifiedList'
 import { Avatar } from '../../components/ui/Avatar'
 import DealershipInventory from './DealershipInventory'
 import { pinOf, placeLabel } from '@/lib/location'
-import { getSiteSettings } from '@/lib/site-settings.server'
+import { getSiteSettings, requireModule } from '@/lib/site-settings.server'
 import { hasModule } from '@/lib/site-settings'
 import MapView from '../../components/map/MapView'
 import { BIZ, IS_SORA, IS_TODOMOTOR, SITE_CONFIG } from '@/lib/tenant'
@@ -34,6 +34,7 @@ export async function generateStaticParams() {
 }
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
+  await requireModule('storefronts')
   const { slug } = await params
   const dealership = await getDealership(slug)
   if (!dealership) return { title: 'Comercio no encontrado' }
@@ -53,6 +54,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 }
 
 export default async function DealershipPage({ params }: PageProps) {
+  await requireModule('storefronts')
   const { slug } = await params
   const stored = await getDealership(slug)
   // A suspended or rejected storefront stops resolving, so it 404s rather than

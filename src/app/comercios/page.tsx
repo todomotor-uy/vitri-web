@@ -5,7 +5,7 @@ import { absoluteUrl } from '@/lib/site'
 import JsonLd from '../components/JsonLd'
 import { BIZ, IS_SORA, IS_TODOMOTOR, SITE_CONFIG } from '@/lib/tenant'
 import ServicesDirectoryPage from '../components/sora/ServicesDirectoryPage'
-import { getSiteSettings } from '@/lib/site-settings.server'
+import { getSiteSettings, requireModule } from '@/lib/site-settings.server'
 import { hasModule } from '@/lib/site-settings'
 import DealershipCard from './DealershipCard'
 import DealershipDirectory from './DealershipDirectory'
@@ -24,6 +24,7 @@ export const metadata: Metadata = {
 }
 
 export default async function DealershipsPage() {
+  await requireModule('storefronts')
   // Sora with bookings on: the directory of services takes this route.
   if (IS_SORA) {
     const settings = await getSiteSettings()

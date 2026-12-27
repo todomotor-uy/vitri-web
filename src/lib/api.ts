@@ -240,7 +240,9 @@ export async function fetchVehicles(params: FetchVehiclesParams = {}): Promise<{
     })
 
     if (!response.ok) {
-        throw new Error(`Failed to fetch vehicles: ${response.statusText}`)
+        // The code tells a switched-off module apart (see notFoundWhenModuleOff).
+        const body = await response.json().catch(() => null)
+        throw Object.assign(new Error(`Failed to fetch vehicles: ${response.statusText}`), { code: body?.code })
     }
 
     const data: VehiclesResponse = await response.json()

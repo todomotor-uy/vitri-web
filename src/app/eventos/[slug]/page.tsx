@@ -17,12 +17,14 @@ import { absoluteUrl, SITE_NAME } from '@/lib/site'
 import { IS_CUADRA, SITE_CONFIG } from '@/lib/tenant'
 import { blogTagsHref } from '@/lib/blog-tags'
 import JsonLd from '../../components/JsonLd'
+import { requireModule } from '@/lib/site-settings.server'
 
 interface PageProps {
   params: Promise<{ slug: string }>
 }
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
+  await requireModule('events')
   const { slug } = await params
   const event = await fetchEventBySlug(slug).catch(() => null)
   if (!event) return { title: 'Evento no encontrado' }
@@ -42,6 +44,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 }
 
 export default async function EventPage({ params }: PageProps) {
+  await requireModule('events')
   const { slug } = await params
   const event = await fetchEventBySlug(slug).catch(() => null)
   if (!event) notFound()

@@ -10,7 +10,7 @@ import {
   type Classified,
 } from '@/types/classified'
 import { formatNumber, formatPrice, normalizeCurrency } from '@/lib/format'
-import { getSiteSettings } from '@/lib/site-settings.server'
+import { getSiteSettings, requireModule } from '@/lib/site-settings.server'
 import { categoryLabel, hasModule } from '@/lib/site-settings'
 import { loadListingAttributes } from '@/lib/listing-attributes'
 import ListingAttributeValues from '../../components/ListingAttributeValues'
@@ -58,6 +58,7 @@ const AVAILABILITY: Record<Classified['status'], string> = {
 }
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
+  await requireModule('classifieds')
   const { id } = await params
   const classified = await getClassified(id)
   if (!classified) return { title: 'Aviso no encontrado' }
@@ -101,6 +102,7 @@ function formatFullDate(iso: string) {
 }
 
 export default async function ClassifiedDetailPage({ params }: PageProps) {
+  await requireModule('classifieds')
   const { id } = await params
   const stored = await getClassified(id)
   if (!stored) notFound()

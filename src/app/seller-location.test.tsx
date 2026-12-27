@@ -29,7 +29,7 @@ vi.mock('@/lib/locations', async (original) => ({
   fetchLocations: mocks.locations,
 }))
 vi.mock('@/lib/site-settings.server', () => ({
-  getSiteSettings: async () => ({ modules: mocks.modules, categories: [], verifiedSellersOnly: false }),
+  requireModule: async () => {}, getSiteSettings: async () => ({ modules: mocks.modules, categories: [], verifiedSellersOnly: false }),
 }))
 vi.mock('@/lib/dealerships-api', () => ({
   applyForDealership: mocks.apply,

@@ -13,7 +13,7 @@ const mocks = vi.hoisted(() => ({
   settings: { modules: [], categories: [], verifiedSellersOnly: false } as SiteSettings,
 }))
 
-vi.mock('@/lib/site-settings.server', () => ({ getSiteSettings: async () => mocks.settings }))
+vi.mock('@/lib/site-settings.server', () => ({ requireModule: async () => {}, getSiteSettings: async () => mocks.settings }))
 vi.mock('next/navigation', () => ({
   useSearchParams: () => new URLSearchParams(),
   useRouter: () => ({ push: vi.fn(), back: vi.fn() }),

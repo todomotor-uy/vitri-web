@@ -7,6 +7,7 @@ import { GUIDE_PATH } from '@/lib/buying-guide/url-state'
 import { absoluteUrl, SITE_URL } from '@/lib/site'
 import JsonLd from '@/app/components/JsonLd'
 import GuideWizard from '@/app/components/guide/GuideWizard'
+import { requireModule } from '@/lib/site-settings.server'
 
 type SearchParams = Promise<Record<string, string | string[] | undefined>>
 
@@ -32,6 +33,7 @@ export async function generateMetadata({ searchParams }: { searchParams: SearchP
 }
 
 export default async function GuiaDeCompraPage() {
+  await requireModule('catalog')
   const index = await getGuideIndex()
   const curated = getResolvedCurated(index)
 

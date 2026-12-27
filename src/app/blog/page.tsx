@@ -7,6 +7,7 @@ import BlogTagFilter from '@/app/components/BlogTagFilter'
 import InfiniteBlogList from '@/app/components/InfiniteBlogList'
 import JsonLd from '@/app/components/JsonLd'
 import { SITE_CONFIG } from '@/lib/tenant'
+import { notFoundWhenModuleOff, requireModule } from '@/lib/site-settings.server'
 
 const BLOG = SITE_CONFIG.copy.blog
 const BLOG_TITLE = BLOG.title
@@ -18,6 +19,7 @@ interface PageProps {
 }
 
 export async function generateMetadata({ searchParams }: PageProps): Promise<Metadata> {
+  await requireModule('news')
   const selected = parseTagParams(await searchParams)
 
   if (selected.length > 0) {
@@ -62,10 +64,11 @@ export async function generateMetadata({ searchParams }: PageProps): Promise<Met
 }
 
 export default async function BlogPage({ searchParams }: PageProps) {
+  await requireModule('news')
   const selected = parseTagParams(await searchParams)
 
   const [{ posts, meta }, tags] = await Promise.all([
-    fetchBlogPosts({ page: 1, limit: 12, tags: selected }),
+    notFoundWhenModuleOff(fetchBlogPosts({ page: 1, limit: 12, tags: selected })),
     fetchBlogTagCounts().catch(() => []),
   ])
 

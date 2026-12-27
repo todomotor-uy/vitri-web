@@ -26,7 +26,7 @@ import BlogCard from '@/app/components/BlogCard'
 import { Badge } from '@/app/components/ui/Badge'
 import { blogTagsHref } from '@/lib/blog-tags'
 import { linkPublishToJoin } from '@/lib/blog-links'
-import { getSiteSettings } from '@/lib/site-settings.server'
+import { getSiteSettings, requireModule } from '@/lib/site-settings.server'
 import { hasModule } from '@/lib/site-settings'
 import { fetchEvents } from '@/lib/events'
 import type { SiteEvent } from '@/types/event'
@@ -37,6 +37,7 @@ import { IS_TODOMOTOR } from '@/lib/tenant'
 type Params = Promise<{ slug: string }>
 
 export async function generateMetadata({ params }: { params: Params }) {
+  await requireModule('news')
   const { slug } = await params
   const post = await fetchBlogPostBySlug(slug)
   if (!post) return { title: 'Artículo no encontrado' }
@@ -67,11 +68,13 @@ export async function generateMetadata({ params }: { params: Params }) {
 }
 
 export async function generateStaticParams() {
+  if (!hasModule(await getSiteSettings(), 'news')) return []
   const posts = await getAllBlogPosts()
   return posts.map(p => ({ slug: p.slug }))
 }
 
 export default async function BlogPostPage({ params }: { params: Params }) {
+  await requireModule('news')
   const { slug } = await params
   const post = await fetchBlogPostBySlug(slug)
 

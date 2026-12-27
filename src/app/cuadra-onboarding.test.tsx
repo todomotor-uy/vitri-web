@@ -17,7 +17,7 @@ const mocks = vi.hoisted(() => ({
   loginWithGoogle: vi.fn(),
 }))
 
-vi.mock('@/lib/site-settings.server', () => ({ getSiteSettings: async () => mocks.settings }))
+vi.mock('@/lib/site-settings.server', () => ({ requireModule: async () => {}, getSiteSettings: async () => mocks.settings }))
 vi.mock('@/lib/auth', () => ({
   getStoredToken: () => null,
   storeToken: vi.fn(),

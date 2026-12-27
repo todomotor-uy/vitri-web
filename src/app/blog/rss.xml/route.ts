@@ -1,6 +1,8 @@
 import { getAllBlogPosts } from '@/lib/blog'
 import { absoluteUrl, SITE_NAME } from '@/lib/site'
 import { SITE_CONFIG } from '@/lib/tenant'
+import { getSiteSettings } from '@/lib/site-settings.server'
+import { hasModule } from '@/lib/site-settings'
 
 export const revalidate = 3600
 
@@ -23,6 +25,8 @@ function toRfc822(iso: string): string {
 }
 
 export async function GET() {
+  if (!hasModule(await getSiteSettings(), 'news')) return new Response(null, { status: 404 })
+
   const posts = (await getAllBlogPosts())
     .slice()
     .sort((a, b) => new Date(b.publishedAt).getTime() - new Date(a.publishedAt).getTime())

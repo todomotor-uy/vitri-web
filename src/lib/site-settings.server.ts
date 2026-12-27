@@ -33,3 +33,32 @@ export async function requireModule(module: ModuleName): Promise<SiteSettings> {
   if (!hasModule(settings, module)) notFound()
   return settings
 }
+
+const isModuleOff = (error: unknown) => (error as { code?: string } | null)?.code === 'module_disabled'
+
+/**
+ * 404s the page when the API answers that the module is off, which covers the
+ * cached settings lagging behind that switch. Every other failure (5xx,
+ * network, any other 404) is rethrown.
+ */
+export async function notFoundWhenModuleOff<T>(request: Promise<T>): Promise<T> {
+  try {
+    return await request
+  } catch (error) {
+    if (isModuleOff(error)) notFound()
+    throw error
+  }
+}
+
+const moduleOff = () => Response.json({ error: 'Not found' }, { status: 404 })
+
+/** requireModule for route handlers: a JSON 404 instead of a thrown error. */
+export async function moduleRoute(module: ModuleName, handler: () => Promise<Response>): Promise<Response> {
+  if (!hasModule(await getSiteSettings(), module)) return moduleOff()
+  try {
+    return await handler()
+  } catch (error) {
+    if (isModuleOff(error)) return moduleOff()
+    throw error
+  }
+}

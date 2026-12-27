@@ -13,6 +13,7 @@ import { absoluteUrl, SITE_URL } from '@/lib/site'
 import VehicleList from '@/app/components/VehicleList'
 import JsonLd from '@/app/components/JsonLd'
 import { SITE_CONFIG } from '@/lib/tenant'
+import { requireModule } from '@/lib/site-settings.server'
 
 /**
  * One page per brand.
@@ -38,6 +39,7 @@ export async function generateStaticParams() {
 }
 
 export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {
+  await requireModule('catalog')
   const { slug } = await params
   const brand = await findBrand(slug)
   if (!brand) return { title: 'Marca no encontrada' }
@@ -60,6 +62,7 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
 }
 
 export default async function BrandPage({ params }: { params: Params }) {
+  await requireModule('catalog')
   const { slug } = await params
   const brand = await findBrand(slug)
   if (!brand) notFound()

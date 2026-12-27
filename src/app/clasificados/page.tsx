@@ -2,7 +2,7 @@ import { Suspense } from 'react'
 import type { Metadata } from 'next'
 import { Plus } from 'lucide-react'
 import { fetchClassifieds, fetchClassifiedFacets } from '@/lib/classifieds-api'
-import { getSiteSettings } from '@/lib/site-settings.server'
+import { getSiteSettings, requireModule } from '@/lib/site-settings.server'
 import { categoryLabel, hasModule, isCategory } from '@/lib/site-settings'
 import { attributeQueryForApi, loadListingAttributes, readAttributeQuery } from '@/lib/listing-attributes'
 import { absoluteUrl } from '@/lib/site'
@@ -43,6 +43,7 @@ const BASE_TITLE = SITE_CONFIG.copy.classifieds.title
 const BASE_DESCRIPTION = SITE_CONFIG.copy.classifieds.description
 
 export async function generateMetadata({ searchParams }: PageProps): Promise<Metadata> {
+  await requireModule('classifieds')
   const params = await searchParams
   const { category, city, department, page } = params
   // Attribute params only count as filters on a site that actually runs the
@@ -86,6 +87,7 @@ export async function generateMetadata({ searchParams }: PageProps): Promise<Met
 }
 
 export default async function ClassifiedsPage({ searchParams }: PageProps) {
+  await requireModule('classifieds')
   const params = await searchParams
   const settings = await getSiteSettings()
   const attributesOn = hasModule(settings, 'listing_attributes')

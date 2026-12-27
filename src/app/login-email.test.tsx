@@ -1,5 +1,6 @@
 /** Email and password sign-in: the login modal, the reset page and the settings. */
 import { act, cleanup, fireEvent, render, screen } from '@testing-library/react'
+import { StrictMode } from 'react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { ApiError } from '@/lib/api-error'
 import { authMethodsOf, FALLBACK_SETTINGS, settingsFromTenant, type AuthMethod } from '@/lib/site-settings'
@@ -37,6 +38,7 @@ const session = { token: 'jwt', user: { id: 'u1', name: 'Ana', email: 'ana@examp
 beforeEach(() => {
   vi.clearAllMocks()
   mocks.query = 'token=abc'
+  window.history.replaceState(null, '', '/')
   window.google = { accounts: { id: { initialize: vi.fn(), renderButton, prompt: vi.fn(), revoke: vi.fn() } } }
   document.head.replaceChildren()
 })
@@ -274,6 +276,43 @@ describe('/restablecer-contrasena', () => {
     await mount(['email'], <ResetPasswordForm />)
     await send()
     expect(alertText()).toBe(message)
+  })
+
+  it.each([
+    ['#token=', '#token=from-hash', '', 'from-hash'],
+    ['?token=', '', 'token=from-query', 'from-query'],
+    ['both, the fragment winning', '#token=from-hash', 'token=from-query', 'from-hash'],
+  ])('reads the token from %s and cleans the address', async (_, hash, query, token) => {
+    window.history.replaceState(null, '', `/restablecer-contrasena${query && `?${query}`}${hash}`)
+    mocks.query = query
+    mocks.confirmPasswordReset.mockResolvedValue({ ok: true })
+    const replace = vi.spyOn(window.history, 'replaceState')
+    await mount(['email'], <ResetPasswordForm />)
+    expect(replace).toHaveBeenCalledWith(null, '', '/restablecer-contrasena')
+    expect(window.location.href).not.toContain('token')
+    await send()
+    expect(mocks.confirmPasswordReset).toHaveBeenCalledWith(token, 'secreto123')
+  })
+
+  it('keeps the token under Strict Mode, which runs effects twice', async () => {
+    window.history.replaceState(null, '', '/restablecer-contrasena#token=once')
+    mocks.query = ''
+    mocks.confirmPasswordReset.mockResolvedValue({ ok: true })
+    await mount(['email'], <StrictMode><ResetPasswordForm /></StrictMode>)
+    await send()
+    expect(mocks.confirmPasswordReset).toHaveBeenCalledWith('once', 'secreto123')
+  })
+
+  it('takes a second link opened in the same tab', async () => {
+    mocks.confirmPasswordReset.mockResolvedValue({ ok: true })
+    await mount(['email'], <ResetPasswordForm />)
+    await act(async () => {
+      window.history.replaceState(null, '', '/restablecer-contrasena#token=newer')
+      window.dispatchEvent(new HashChangeEvent('hashchange'))
+    })
+    expect(window.location.hash).toBe('')
+    await send()
+    expect(mocks.confirmPasswordReset).toHaveBeenCalledWith('newer', 'secreto123')
   })
 
   it('says so when the link has no token', async () => {
