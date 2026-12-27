@@ -8,7 +8,11 @@ import {
     removeToken,
     loginWithGoogle,
     fetchCurrentUser,
+    type LoginResponse,
 } from '@/lib/auth'
+import { authMethodsOf } from '@/lib/site-settings'
+import { useSiteSettings } from './SiteSettingsProvider'
+import EmailLogin from './EmailLogin'
 import { IS_CUADRA, IS_SORA } from '@/lib/tenant'
 
 declare global {
@@ -65,6 +69,11 @@ export default function AuthProvider({ children }: { children: React.ReactNode }
     // Moves on with every new attempt and every close or reopen of the modal,
     // so a late failure cannot put its error on a later one.
     const loginAttempt = useRef(0)
+    const authMethods = authMethodsOf(useSiteSettings())
+    const emailEnabled = authMethods.includes('email')
+    const googleEnabled = authMethods.includes('google')
+    // Stable, unlike an inline ref: the email form must keep focus across renders.
+    const focusOnMount = useCallback((node: HTMLDivElement | null) => node?.focus(), [])
     const dismissLogin = useCallback(() => {
         loginAttempt.current += 1
         setLoginError(null)
@@ -72,27 +81,31 @@ export default function AuthProvider({ children }: { children: React.ReactNode }
         setLoginDismissals((n) => n + 1)
     }, [])
 
+    /** What every successful sign-in does, whichever the method. */
+    const completeLogin = useCallback((data: LoginResponse) => {
+        storeToken(data.token)
+        setToken(data.token)
+        setUser(data.user)
+        setLoginError(null)
+        setShowLoginModal(false)
+    }, [])
+
     // Handle Google credential response
     const handleCredentialResponse = useCallback(async (response: { credential: string }) => {
         const attempt = ++loginAttempt.current
         setLoginError(null)
         try {
-            const data = await loginWithGoogle(response.credential)
-            storeToken(data.token)
-            setToken(data.token)
-            setUser(data.user)
-            setLoginError(null)
-            setShowLoginModal(false)
+            completeLogin(await loginWithGoogle(response.credential))
         } catch (err) {
             console.error('Login failed:', err)
             removeToken()
             if (attempt === loginAttempt.current) setLoginError(LOGIN_ERROR)
         }
-    }, [])
+    }, [completeLogin])
 
     // Load Google Identity Services script
     useEffect(() => {
-        if (typeof window === 'undefined' || !GOOGLE_CLIENT_ID) return
+        if (typeof window === 'undefined' || !GOOGLE_CLIENT_ID || !googleEnabled) return
 
         const existing = document.querySelector('script[src="https://accounts.google.com/gsi/client"]')
         if (existing) {
@@ -115,7 +128,7 @@ export default function AuthProvider({ children }: { children: React.ReactNode }
         script.defer = true
         script.onload = () => setGsiReady(true)
         document.head.appendChild(script)
-    }, [])
+    }, [googleEnabled])
 
     /**
      * Initialize GSI and render the button in one effect, in that order.
@@ -135,7 +148,7 @@ export default function AuthProvider({ children }: { children: React.ReactNode }
      * (One Tap is off: auto_select is false and prompt() is never called).
      */
     useEffect(() => {
-        if (!gsiReady || !showLoginModal || !window.google || !GOOGLE_CLIENT_ID) return
+        if (!gsiReady || !showLoginModal || !window.google || !GOOGLE_CLIENT_ID || !googleEnabled) return
         const node = googleBtnRef.current
         if (!node) return
 
@@ -158,7 +171,7 @@ export default function AuthProvider({ children }: { children: React.ReactNode }
             width: 280,
             locale: 'es',
         })
-    }, [gsiReady, showLoginModal, handleCredentialResponse])
+    }, [gsiReady, showLoginModal, handleCredentialResponse, googleEnabled])
 
     // Escape closes the modal, and focus moves into it on open so keyboard
     // users are not stranded behind the backdrop.
@@ -213,7 +226,7 @@ export default function AuthProvider({ children }: { children: React.ReactNode }
             {children}
 
             {/* Login modal with real Google button */}
-            {showLoginModal && (
+            {showLoginModal && !emailEnabled && (
                 <div
                     className="fixed inset-0 z-[1100] flex items-center justify-center bg-[rgba(8,21,46,0.45)] backdrop-blur-sm"
                     onClick={(e) => {
@@ -257,6 +270,36 @@ export default function AuthProvider({ children }: { children: React.ReactNode }
                         >
                             Cancelar
                         </button>
+                    </div>
+                </div>
+            )}
+
+            {/* Sites with email sign-in; the modal above is the Google-only one. */}
+            {showLoginModal && emailEnabled && (
+                <div
+                    className="fixed inset-0 z-[1100] flex items-center justify-center bg-[rgba(8,21,46,0.45)] backdrop-blur-sm"
+                    onClick={(e) => {
+                        if (e.target === e.currentTarget) dismissLogin()
+                    }}
+                >
+                    <div
+                        role="dialog"
+                        aria-modal="true"
+                        aria-labelledby="login-modal-title"
+                        tabIndex={-1}
+                        ref={focusOnMount}
+                        className="bg-surface border border-line rounded-[var(--radius-xl)] p-8 mx-4 max-w-sm w-full max-h-[calc(100dvh-2rem)] overflow-y-auto shadow-pop text-center outline-none"
+                    >
+                        <EmailLogin
+                            // The ref node the GIS effect draws into; it stays mounted
+                            // across tabs and views, so the button is never lost.
+                            google={googleEnabled && GOOGLE_CLIENT_ID ? <div ref={googleBtnRef} /> : null}
+                            attempt={loginAttempt}
+                            error={loginError}
+                            setError={setLoginError}
+                            onSignedIn={completeLogin}
+                            onCancel={dismissLogin}
+                        />
                     </div>
                 </div>
             )}
