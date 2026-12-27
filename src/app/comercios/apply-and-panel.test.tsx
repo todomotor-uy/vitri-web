@@ -123,7 +123,26 @@ describe('apply page with openStorefrontApply (Cuadra)', () => {
   })
 })
 
-describe.each(['todomotor-uy', 'nauti-uy'] as const)('apply page of %s', (tenant) => {
+describe('apply page of todomotor-uy', () => {
+  it('shows the form to a visitor, then signs in, sends Instagram and confirms', async () => {
+    const { rerender } = await load('todomotor-uy', 'solicitar')
+    expect(screen.getByText('Datos del negocio')).toBeInTheDocument()
+    expect(mocks.auth.login).not.toHaveBeenCalled()
+    type(/^Nombre/, 'Autos del Sur')
+    type(/^Instagram/, '@autosdelsur')
+    submit()
+    expect(mocks.auth.login).toHaveBeenCalledTimes(1)
+
+    mocks.auth.user = user()
+    await act(async () => rerender())
+    await waitFor(() => expect(screen.getByText('Recibimos tu solicitud')).toBeInTheDocument())
+    expect(mocks.apply.mock.calls[0][0]).toMatchObject({ name: 'Autos del Sur', instagram: '@autosdelsur' })
+    expect(screen.getByText(/\/comercios\/taller-mar\./)).toBeInTheDocument()
+    expect(mocks.push).not.toHaveBeenCalled()
+  })
+})
+
+describe.each(['nauti-uy'] as const)('apply page of %s', (tenant) => {
   it('stays behind RequireAuth', async () => {
     await load(tenant, 'solicitar')
     expect(screen.getByText('Necesitás una cuenta para seguir')).toBeInTheDocument()
@@ -162,7 +181,18 @@ describe('panel', () => {
     expect(mocks.update.mock.calls[0][0]).toMatchObject({ instagram: '' })
   })
 
-  it.each(['todomotor-uy', 'nauti-uy'] as const)('neither shows nor sends Instagram on %s', async (tenant) => {
+  it('edits Instagram on TodoMotor', async () => {
+    mocks.auth.user = user({ dealership })
+    await load('todomotor-uy', 'panel')
+    expect(screen.getByText('Mi comercio')).toBeInTheDocument()
+    expect(field(/^Instagram/).value).toBe('taller.mar')
+    expect(field(/^Instagram/).placeholder).toBe('@tuusuario o https://instagram.com/tuusuario')
+    save()
+    await waitFor(() => expect(mocks.update).toHaveBeenCalled())
+    expect(mocks.update.mock.calls[0][0]).toMatchObject({ instagram: 'taller.mar' })
+  })
+
+  it.each(['nauti-uy'] as const)('neither shows nor sends Instagram on %s', async (tenant) => {
     mocks.auth.user = user({ dealership })
     await load(tenant, 'panel')
     expect(screen.getByText('Mi comercio')).toBeInTheDocument()

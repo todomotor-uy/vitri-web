@@ -6,7 +6,6 @@ import { getGuideIndex, getResolvedCurated, salesMeta } from '@/lib/buying-guide
 import { GUIDE_PATH } from '@/lib/buying-guide/url-state'
 import { absoluteUrl, SITE_URL } from '@/lib/site'
 import JsonLd from '@/app/components/JsonLd'
-import RequireAuth from '@/app/components/RequireAuth'
 import GuideWizard from '@/app/components/guide/GuideWizard'
 
 type SearchParams = Promise<Record<string, string | string[] | undefined>>
@@ -71,16 +70,9 @@ export default async function GuiaDeCompraPage() {
         </div>
       ) : (
         <Suspense fallback={<div className="gd__wizard" aria-busy="true" />}>
-          {/* The wizard needs an account; the heading and lead above stay open
-              so the page still says what it is — to someone deciding whether
-              to sign up, and to a crawler. */}
-          <RequireAuth
-            headingLevel={2}
-            title="Creá tu cuenta gratis para usar la guía"
-            description="Registrarte no tiene costo. Iniciá sesión con Google, respondé las seis preguntas y volvés justo a esta página."
-          >
-            <GuideWizard index={index} curated={curated} salesMeta={salesMeta} />
-          </RequireAuth>
+          {/* Open to everyone: questions and results need no account. Saving a
+              result is kept in the browser, so it needs none either. */}
+          <GuideWizard index={index} curated={curated} salesMeta={salesMeta} />
         </Suspense>
       )}
     </div>

@@ -31,6 +31,8 @@ import { hasModule } from '@/lib/site-settings'
 import { fetchEvents } from '@/lib/events'
 import type { SiteEvent } from '@/types/event'
 import EventListItem from '@/app/components/EventListItem'
+import ContextCtas from '@/app/components/ContextCtas'
+import { IS_TODOMOTOR } from '@/lib/tenant'
 
 type Params = Promise<{ slug: string }>
 
@@ -239,6 +241,8 @@ export default async function BlogPostPage({ params }: { params: Params }) {
             ))}
           </div>
         )}
+
+        {...(IS_TODOMOTOR ? [<div key="ctas" className="mt-8"><ContextCtas /></div>] : [])}
 
         <CommentsSection resourceId={slug} />
       </article>

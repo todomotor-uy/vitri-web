@@ -31,9 +31,9 @@ afterEach(() => {
 })
 
 describe('public profile Instagram link', () => {
-  it('links the handle on Cuadra', async () => {
+  it.each(['cuadra-uy', 'todomotor-uy'] as const)('links the handle on %s', async (tenant) => {
     mocks.instagram = 'taller.mar'
-    await renderProfile('cuadra-uy')
+    await renderProfile(tenant)
     expect(link()).toHaveAttribute('href', 'https://instagram.com/taller.mar')
   })
 
@@ -42,7 +42,7 @@ describe('public profile Instagram link', () => {
     expect(link()).not.toBeInTheDocument()
   })
 
-  it.each(['todomotor-uy', 'nauti-uy'] as const)('is absent on %s even with a handle', async (tenant) => {
+  it.each(['nauti-uy'] as const)('is absent on %s even with a handle', async (tenant) => {
     mocks.instagram = 'taller.mar'
     await renderProfile(tenant)
     expect(link()).not.toBeInTheDocument()

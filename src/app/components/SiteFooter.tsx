@@ -42,6 +42,14 @@ export default async function SiteFooter() {
             {on('classifieds') && <Link href="/clasificados">Clasificados</Link>}
             {on('storefronts') && <Link href="/comercios">Comercios</Link>}
             <a href="mailto:contacto@todomotor.uy">Escribinos</a>
+            <a
+              href="https://www.instagram.com/todomotoruy/"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="@todomotoruy en Instagram (se abre en otra pestaña)"
+            >
+              @todomotoruy
+            </a>
             <FeedbackButton className="k-footer__btn" />
           </div>
           {/* The advertising policy lives in the footer rather than buried in a

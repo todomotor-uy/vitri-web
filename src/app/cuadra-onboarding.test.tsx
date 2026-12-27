@@ -38,6 +38,8 @@ vi.mock('@/lib/blog', () => ({
   getAllBlogPosts: async () => [],
 }))
 vi.mock('./components/CommentsSection', () => ({ default: () => null }))
+// TodoMotor's async block under articles; covered in todomotor-funnel.test.tsx.
+vi.mock('./components/ContextCtas', () => ({ default: () => null }))
 vi.mock('./components/ads/AdSlot', () => ({ default: () => null }))
 vi.mock('./components/ClassifiedFilters', () => ({ default: () => null }))
 vi.mock('./components/ClassifiedToolbar', () => ({ default: () => null }))

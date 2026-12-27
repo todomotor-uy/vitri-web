@@ -19,7 +19,8 @@ import { hasBattery, isElectric, showsDisplacement, showsFuelTank, showsGearCoun
 import { absoluteUrl, SITE_URL } from "@/lib/site";
 import { brandSlug } from "@/lib/catalog";
 import type { Vehicle } from "@/types/vehicle";
-import { SITE_CONFIG } from '@/lib/tenant';
+import { IS_TODOMOTOR, SITE_CONFIG } from '@/lib/tenant';
+import ContextCtas from '@/app/components/ContextCtas';
 
 type Params = Promise<{ slug: string }>
 
@@ -369,6 +370,10 @@ export default async function VehiclePage({ params }: { params: Params }) {
           </ul>
         </section>
       )}
+
+      {...(IS_TODOMOTOR
+        ? [<div key="ctas" className="dt__specs"><ContextCtas vehicleSlug={vehicle.slug} /></div>]
+        : [])}
 
       <div className="dt__specs">
         <CommentsSection resourceId={slug} />
