@@ -1,6 +1,10 @@
+import { createHash, timingSafeEqual } from 'node:crypto'
 import { NextResponse } from 'next/server'
 import { revalidatePath, revalidateTag } from 'next/cache'
 import { CONTENT_TAGS } from '@/lib/content-cache'
+
+/** Digests are of equal length, which timingSafeEqual requires. */
+const digest = (value: string) => createHash('sha256').update(value).digest()
 
 /**
  * On-demand ISR invalidation, called by the API after it writes a vehicle.
@@ -21,11 +25,9 @@ import { CONTENT_TAGS } from '@/lib/content-cache'
 export async function POST(request: Request) {
   const validSecret = process.env.REVALIDATE_SECRET
 
-  if (!validSecret) {
-    return NextResponse.json({ error: 'Server misconfiguration' }, { status: 500 })
-  }
-
-  if (request.headers.get('x-api-key') !== validSecret) {
+  // An unset secret answers like a wrong key, so callers cannot probe for it.
+  const key = request.headers.get('x-api-key') ?? ''
+  if (!validSecret || !timingSafeEqual(digest(key), digest(validSecret))) {
     return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
   }
 

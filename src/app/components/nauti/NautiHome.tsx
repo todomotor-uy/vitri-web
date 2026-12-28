@@ -58,7 +58,9 @@ export default async function NautiHome() {
     name: SITE_NAME,
     url: SITE_URL,
     logo: { '@type': 'ImageObject', url: SITE_LOGO },
-    contactPoint: { '@type': 'ContactPoint', email: SITE_CONFIG.contactEmail, contactType: 'customer service' },
+    ...(SITE_CONFIG.contactEmail && {
+      contactPoint: { '@type': 'ContactPoint', email: SITE_CONFIG.contactEmail, contactType: 'customer service' },
+    }),
   }
 
   return (

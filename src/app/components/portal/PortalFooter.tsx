@@ -51,7 +51,7 @@ export default async function PortalFooter() {
               <PublishLink join={`Sumate como ${BIZ.one}`}>{SITE_CONFIG.copy.classifieds.publishCta}</PublishLink>
             )}
             {on('storefronts') && <Link href="/comercios">{BIZ.Many}</Link>}
-            <a href={`mailto:${email}`}>Escribinos</a>
+            {email && <a href={`mailto:${email}`}>Escribinos</a>}
             <FeedbackButton className="k-footer__btn" />
           </div>
           <div className="k-footer__col">

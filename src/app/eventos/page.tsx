@@ -34,6 +34,7 @@ const WEEKDAYS = ['Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb', 'Dom']
  * and say whether they want it promoted.
  */
 const PROPOSE_HREF = (() => {
+  if (!SITE_CONFIG.contactEmail) return null
   const subject = `Propuesta de evento para ${SITE_CONFIG.name}`
   const body = [
     `Hola, quiero proponer un evento para el calendario de ${SITE_CONFIG.name}.`,
@@ -115,9 +116,11 @@ export default async function EventsPage({ searchParams }: PageProps) {
           <h1 className="bl__title">{COPY.title}</h1>
           <p className="bl__sub">{COPY.subtitle}</p>
         </div>
-        <a href={PROPOSE_HREF} className="tm-btn tm-btn--secondary ev__propose">
-          <Send size={16} aria-hidden="true" /> Proponer un evento
-        </a>
+        {PROPOSE_HREF && (
+          <a href={PROPOSE_HREF} className="tm-btn tm-btn--secondary ev__propose">
+            <Send size={16} aria-hidden="true" /> Proponer un evento
+          </a>
+        )}
       </div>
 
       {IS_CUADRA ? (

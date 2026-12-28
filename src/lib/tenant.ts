@@ -178,7 +178,8 @@ export interface SiteConfig {
   description: string
   keywords: string
   defaultUrl: string
-  contactEmail: string
+  /** Absent while a site has no mailbox of its own: every mailto is then left out. */
+  contactEmail?: string
   /** Logo text split in two so the second half can take the accent colour. */
   logo: [string, string]
   nav: NavLink[]
@@ -537,8 +538,8 @@ const SORA: SiteConfig = {
     'Encontrá y reservá peluquería, barbería, masajes, uñas, estética, depilación y cejas y pestañas en Uruguay. En el local, a domicilio u online.',
   keywords: 'turnos uruguay, peluquería, barbería, masajes, uñas, estética, depilación, cejas y pestañas',
   defaultUrl: SORA_URL,
-  // Placeholder until the brand has a domain and a mailbox of its own.
-  contactEmail: process.env.NEXT_PUBLIC_CONTACT_EMAIL || 'contacto@todomotor.uy',
+  // None until the brand has a domain and a mailbox of its own.
+  contactEmail: process.env.NEXT_PUBLIC_CONTACT_EMAIL || undefined,
   logo: ['sora', '.'],
   nav: [
     { href: '/comercios', label: 'Explorar' },

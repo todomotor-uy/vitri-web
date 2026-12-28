@@ -21,7 +21,7 @@ bullets, and the photo. Text sits *below* the photo, never over it — a vehicle
 hero can be light or dark and overlaid type breaks on half of them.
 
 Brand values mirror fullmotor/src/lib/og.tsx (ACCENT, INK, MUTED, PAPER and the
-gauge mark). Zones are documented in public/instagram/README.md.
+gauge mark). Zones are documented in docs/instagram-README.md.
 """
 import sys
 from PIL import Image, ImageDraw, ImageFont, ImageFilter

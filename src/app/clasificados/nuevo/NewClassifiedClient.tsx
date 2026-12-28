@@ -97,11 +97,18 @@ function Gate({ verifiedSellersOnly, children }: { verifiedSellersOnly: boolean;
   if (status === 'suspended') {
     return (
       <Notice icon={<Clock size={22} aria-hidden="true" />} title={`Tu ${BIZ.account} está suspendido`}>
-        Si creés que es un error, escribinos a{' '}
-        <a className="text-accent underline" href={`mailto:${SITE_CONFIG.contactEmail}`}>
-          {SITE_CONFIG.contactEmail}
-        </a>
-        .
+        Si creés que es un error,{' '}
+        {SITE_CONFIG.contactEmail ? (
+          <>
+            escribinos a{' '}
+            <a className="text-accent underline" href={`mailto:${SITE_CONFIG.contactEmail}`}>
+              {SITE_CONFIG.contactEmail}
+            </a>
+            .
+          </>
+        ) : (
+          'escribinos con «Enviar comentario», al pie de la página.'
+        )}
       </Notice>
     )
   }
