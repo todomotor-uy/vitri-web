@@ -6,11 +6,11 @@ export const OG_SIZE = { width: 1200, height: 630 }
 export const OG_CONTENT_TYPE = 'image/png'
 
 const ACCENT = SITE_CONFIG.theme.accent
-const INK = SITE_CONFIG.brand === 'cuadra' ? '#2A211D' : SITE_CONFIG.brand === 'sora' ? '#1F1B24' : '#0E131B'
-const MUTED = SITE_CONFIG.brand === 'cuadra' ? '#7D665D' : SITE_CONFIG.brand === 'sora' ? '#6E6676' : '#6B7686'
+const INK = SITE_CONFIG.brand === 'kasat' ? '#1A1F1C' : SITE_CONFIG.brand === 'cuadra' ? '#2A211D' : SITE_CONFIG.brand === 'sora' ? '#1F1B24' : '#0E131B'
+const MUTED = SITE_CONFIG.brand === 'kasat' ? '#5A645D' : SITE_CONFIG.brand === 'cuadra' ? '#7D665D' : SITE_CONFIG.brand === 'sora' ? '#6E6676' : '#6B7686'
 const PAPER = SITE_CONFIG.theme.background
 /** The faint glow in the top right corner. */
-const GLOW = SITE_CONFIG.brand === 'cuadra' ? '#FDE6DD' : SITE_CONFIG.brand === 'sora' ? '#F1EBF5' : '#EDF2FF'
+const GLOW = SITE_CONFIG.brand === 'kasat' ? '#E1EAE5' : SITE_CONFIG.brand === 'cuadra' ? '#FDE6DD' : SITE_CONFIG.brand === 'sora' ? '#F1EBF5' : '#EDF2FF'
 /** Under the name. Sora has no domain to show yet. */
 const HOST_LINE = SITE_CONFIG.brand === 'sora' ? 'Uruguay' : new URL(SITE_CONFIG.defaultUrl).host
 
@@ -54,11 +54,18 @@ const SORA_MARK_SVG = `<svg width="120" height="120" viewBox="0 0 48 48" fill="n
   <path d="M15 37 H33" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/>
 </svg>`
 
+/** public/brand/kasat-mark-positive.svg. */
+const KASAT_MARK_SVG = `<svg width="120" height="120" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+  <path fill="#1F4D3A" d="M0 0H34L48 14V48H0Z"/>
+  <path fill="#E4E4DE" d="M13.13 34.30L13.13 15.30L17.92 15.30L17.92 25.12L27.73 15.30L34.18 15.30L26.30 23.18L35.39 34.30L29.37 34.30L23.06 26.41L17.92 31.56L17.92 34.30Z"/>
+</svg>`
+
 const MARKS: Record<typeof SITE_CONFIG.brand, string> = {
   todomotor: MARK_SVG,
   nauti: NAUTI_MARK_SVG,
   cuadra: CUADRA_MARK_SVG,
   sora: SORA_MARK_SVG,
+  kasat: KASAT_MARK_SVG,
 }
 
 const MARK_DATA_URI = `data:image/svg+xml;base64,${Buffer.from(MARKS[SITE_CONFIG.brand]).toString('base64')}`

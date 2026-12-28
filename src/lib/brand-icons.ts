@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import { IS_CUADRA, IS_SORA, SITE_CONFIG } from '@/lib/tenant'
+import { IS_CUADRA, IS_KASAT, IS_SORA, SITE_CONFIG } from '@/lib/tenant'
 
 /**
  * Cuadra's tab, shortcut and home-screen icon (root layout metadata).
@@ -21,11 +21,19 @@ const SORA_ICONS = {
   apple: '/brand/sora-mark.svg',
 }
 
+const KASAT_ICONS = {
+  icon: '/brand/kasat-mark-positive.svg',
+  shortcut: '/brand/kasat-mark-positive.svg',
+  apple: '/brand/kasat-mark-positive.svg',
+}
+
 /**
  * The root layout's metadata.icons. Each portal's own mark; TodoMotor
  * (no theme.icon) keeps the file-based app/icon.svg and gets undefined.
  */
-export const SITE_ICONS: Metadata['icons'] | undefined = IS_CUADRA
+export const SITE_ICONS: Metadata['icons'] | undefined = IS_KASAT
+  ? KASAT_ICONS
+  : IS_CUADRA
   ? CUADRA_ICONS
   : IS_SORA
     ? SORA_ICONS

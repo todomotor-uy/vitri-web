@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import "./globals.css";
 import { SITE_NAME, SITE_URL } from "@/lib/site";
-import { IS_TODOMOTOR, SITE_CONFIG } from "@/lib/tenant";
+import { IS_KASAT, IS_TODOMOTOR, SITE_CONFIG } from "@/lib/tenant";
 import { spaceGrotesk, hankenGrotesk, jetbrainsMono } from "./fonts";
 import AuthProvider from "./components/AuthProvider";
 import SavedProvider from "./components/SavedProvider";
@@ -52,11 +52,14 @@ export const metadata: Metadata = {
   },
   alternates: {
     canonical: "/",
-    types: {
-      'application/rss+xml': [
-        { url: '/blog/rss.xml', title: SITE_CONFIG.rssTitle },
-      ],
-    },
+    // Kasat has no news section, so no feed to announce.
+    ...(IS_KASAT
+      ? {}
+      : {
+          types: {
+            'application/rss+xml': [{ url: '/blog/rss.xml', title: SITE_CONFIG.rssTitle }],
+          },
+        }),
   },
 };
 

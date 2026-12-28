@@ -6,12 +6,14 @@ import HeaderSearch from './HeaderSearch'
 import SavedHeaderButton from './SavedHeaderButton'
 import UserMenu from './UserMenu'
 import MobileNav from './MobileNav'
-import { IS_TODOMOTOR } from '@/lib/tenant'
+import { IS_KASAT, IS_TODOMOTOR } from '@/lib/tenant'
 import { getSiteSettings } from '@/lib/site-settings.server'
 import { hasModule, siteNav } from '@/lib/site-settings'
 import PortalHeader from './portal/PortalHeader'
+import KasatHeader from './kasat/KasatHeader'
 
 export default async function SiteHeader() {
+  if (IS_KASAT) return <KasatHeader />
   if (!IS_TODOMOTOR) return <PortalHeader />
   const settings = await getSiteSettings()
   const catalog = hasModule(settings, 'catalog')

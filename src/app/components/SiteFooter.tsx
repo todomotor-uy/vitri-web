@@ -1,12 +1,14 @@
 import Link from 'next/link'
 import FeedbackButton from './FeedbackButton'
 import { Logo } from './ui/Logo'
-import { IS_TODOMOTOR } from '@/lib/tenant'
+import { IS_KASAT, IS_TODOMOTOR } from '@/lib/tenant'
 import PortalFooter from './portal/PortalFooter'
+import KasatFooter from './kasat/KasatFooter'
 import { getSiteSettings } from '@/lib/site-settings.server'
 import { hasModule } from '@/lib/site-settings'
 
 export default async function SiteFooter() {
+  if (IS_KASAT) return <KasatFooter />
   if (!IS_TODOMOTOR) return <PortalFooter />
   const settings = await getSiteSettings()
   const on = (m: Parameters<typeof hasModule>[1]) => hasModule(settings, m)

@@ -11,11 +11,11 @@
  * call down with it. So the header is only sent when the tenant is explicit.
  */
 
-export type TenantId = 'todomotor-uy' | 'nauti-uy' | 'cuadra-uy' | 'sora-uy'
+export type TenantId = 'todomotor-uy' | 'nauti-uy' | 'cuadra-uy' | 'sora-uy' | 'kasat-uy'
 
 const RAW_TENANT = process.env.NEXT_PUBLIC_TENANT?.trim() || ''
 
-const TENANT_IDS: TenantId[] = ['todomotor-uy', 'nauti-uy', 'cuadra-uy', 'sora-uy']
+const TENANT_IDS: TenantId[] = ['todomotor-uy', 'nauti-uy', 'cuadra-uy', 'sora-uy', 'kasat-uy']
 
 export const TENANT_ID: TenantId = TENANT_IDS.find((t) => t === RAW_TENANT) ?? 'todomotor-uy'
 
@@ -169,7 +169,7 @@ export interface SiteTheme {
 
 export interface SiteConfig {
   id: TenantId
-  brand: 'todomotor' | 'nauti' | 'cuadra' | 'sora'
+  brand: 'todomotor' | 'nauti' | 'cuadra' | 'sora' | 'kasat'
   name: string
   /** The brand on its own, for running text ("con vidriera en TodoMotor"). */
   shortName: string
@@ -632,11 +632,109 @@ const SORA: SiteConfig = {
   theme: { accent: '#5B3A70', background: '#FAF8FB', icon: '/brand/sora-mark.svg' },
 }
 
+/**
+ * Kasat: real estate. Step 1 is a preview shell with one section,
+ * /oportunidades, served from its own components (components/kasat/) and data
+ * layer (lib/kasat/). It runs none of the portal's modules, so most of `copy`
+ * below is never shown; it is filled in because SiteConfig requires it.
+ */
+const KASAT: SiteConfig = {
+  id: 'kasat-uy',
+  brand: 'kasat',
+  name: 'Kasat',
+  shortName: 'Kasat',
+  title: 'Kasat — Comprá o vendé tu próximo hogar',
+  description:
+    'Casas y apartamentos en Uruguay. Mirá las oportunidades publicadas por debajo de su valor estimado.',
+  keywords: 'inmuebles uruguay, casas en venta, apartamentos en venta, alquiler, oportunidades inmobiliarias',
+  defaultUrl: process.env.NEXT_PUBLIC_SITE_URL || 'https://kasat.uy',
+  contactEmail: 'hola@kasat.uy',
+  logo: ['kasat', ''],
+  nav: [{ href: '/oportunidades', label: 'Oportunidades' }],
+  features: {
+    catalog: false, guide: false, compare: false, saved: false, dealerships: false, ads: false, events: false,
+    openStorefrontApply: false, instagram: false,
+  },
+  dealershipLabel: { plural: 'Inmobiliarias', singular: 'Inmobiliaria' },
+  rssTitle: 'Novedades — Kasat',
+  copy: {
+    ogDescription: 'Oportunidades inmobiliarias en Uruguay',
+    homeOg: {
+      alt: 'Kasat — Oportunidades inmobiliarias en Uruguay',
+      eyebrow: 'Uruguay',
+      title: 'Encontrá la propiedad que buscás',
+      subtitle: 'Casas y apartamentos publicados por debajo de su valor estimado.',
+    },
+    footerBlurb: 'Encontrá la propiedad que buscás.',
+    footerTagline: 'Montevideo, Uruguay',
+    notFoundSearch: 'en las oportunidades',
+    blog: {
+      title: 'Novedades',
+      description: 'Novedades del mercado inmobiliario uruguayo.',
+      market: 'el mercado inmobiliario uruguayo',
+      kicker: 'Novedades',
+      heading: 'Novedades inmobiliarias de Uruguay',
+      intro: 'Mercado, barrios y guías.',
+      og: {
+        alt: 'Novedades — Kasat',
+        eyebrow: 'Novedades',
+        title: 'Novedades inmobiliarias de Uruguay',
+        subtitle: 'Mercado, barrios y guías.',
+      },
+      feedTitle: 'Novedades',
+    },
+    classifieds: {
+      heading: 'Propiedades',
+      countNoun: 'avisos publicados',
+      publishCta: 'Publicá tu propiedad',
+      allLink: 'Todas las propiedades',
+      title: 'Propiedades en venta y alquiler',
+      description: 'Casas y apartamentos en venta y alquiler en Uruguay.',
+      summary: 'casas y apartamentos',
+      titlePlaceholder: 'Ej. Apartamento de 2 dormitorios',
+      descriptionPlaceholder: 'Contá cómo es la propiedad.',
+    },
+    cityPlaceholder: 'Ej. Montevideo',
+    events: {
+      title: 'Eventos',
+      description: 'Eventos inmobiliarios en Uruguay.',
+      subtitle: 'Eventos.',
+      multiDayExample: 'una feria de 3 días',
+      locationPlaceholder: 'Ej. Montevideo',
+    },
+    storefronts: {
+      indexDescription: 'Inmobiliarias en Kasat.',
+      perks: 'Tu inmobiliaria pasa a tener su página.',
+      adminPerks: 'Aprobar le da página propia.',
+      namePlaceholder: 'Ej. Inmobiliaria del Puerto',
+      addressPlaceholder: 'Ej. Av. Italia 1234',
+      listingsWord: 'Propiedades',
+      emptyHint: 'Todavía no hay inmobiliarias.',
+      descriptionPlaceholder: 'Contá a qué se dedica tu inmobiliaria.',
+      formSectionTitle: 'Datos del negocio',
+      hoursPlaceholder: 'Lun a vie de 9 a 18',
+      pendingReviewTitle: 'Tu solicitud está en revisión',
+      pendingReviewBody: 'Te avisamos en cuanto la revisemos.',
+      noAccountTitle: 'Todavía no tenés una inmobiliaria',
+      noAccountBody: 'Registrate y revisamos tu solicitud a mano.',
+      noAccountCta: 'Registrá tu inmobiliaria',
+      panelTitle: 'Mi inmobiliaria',
+      viewStorefront: 'Ver mi página',
+      storefrontUrlLabel: 'Dirección de tu página:',
+      coverHint: 'Una foto ancha. Se ve en 3:1.',
+      pagePlaceholder: 'Contá quiénes son y cómo trabajan…',
+      inventorySearchPlaceholder: 'Buscá dentro de esta inmobiliaria…',
+    },
+  },
+  theme: { accent: '#1F4D3A', background: '#F4F4F0', icon: '/brand/kasat-mark-positive.svg' },
+}
+
 const CONFIGS: Record<TenantId, SiteConfig> = {
   'todomotor-uy': TODOMOTOR,
   'nauti-uy': NAUTI,
   'cuadra-uy': CUADRA,
   'sora-uy': SORA,
+  'kasat-uy': KASAT,
 }
 
 export const SITE_CONFIG: SiteConfig = CONFIGS[TENANT_ID]
@@ -644,6 +742,7 @@ export const SITE_CONFIG: SiteConfig = CONFIGS[TENANT_ID]
 export const IS_NAUTI = SITE_CONFIG.brand === 'nauti'
 export const IS_CUADRA = SITE_CONFIG.brand === 'cuadra'
 export const IS_SORA = SITE_CONFIG.brand === 'sora'
+export const IS_KASAT = SITE_CONFIG.brand === 'kasat'
 /**
  * TodoMotor is the one site built around the vehicle catalogue: its own home,
  * header, footer and sitemap. Every other site is a portal (news, calendar,

@@ -2,7 +2,7 @@
 # Vercel "Ignored Build Step" for the projects built from this repo: the
 # sites, and the super admin panel in superadmin/.
 #
-#   bash scripts/vercel-ignore.sh <todomotor|nauti|cuadra|sora|superadmin>
+#   bash scripts/vercel-ignore.sh <todomotor|nauti|cuadra|sora|kasat|superadmin>
 #
 # The superadmin project's Root Directory is superadmin/, so it runs this as
 # `bash ../scripts/vercel-ignore.sh superadmin`; git paths are repo-relative
@@ -24,8 +24,8 @@ set -u
 
 SITE="${1:-}"
 case "$SITE" in
-  todomotor|nauti|cuadra|sora|superadmin) ;;
-  *) echo "usage: $0 <todomotor|nauti|cuadra|sora|superadmin>" >&2; exit 1 ;;
+  todomotor|nauti|cuadra|sora|kasat|superadmin) ;;
+  *) echo "usage: $0 <todomotor|nauti|cuadra|sora|kasat|superadmin>" >&2; exit 1 ;;
 esac
 
 # Paths that only matter to Nauti.
@@ -34,6 +34,12 @@ NAUTI_ONLY='^(src/app/components/nauti/|src/app/styles/nauti\.css$|public/brand/
 CUADRA_ONLY='^(src/app/components/cuadra/|src/app/styles/cuadra\.css$|public/brand/cuadra-)'
 # Paths that only matter to TodoMotor.
 TODOMOTOR_ONLY='^(src/app/(vehiculo|vehiculos|marcas|compare|guia-de-compra|guardados)/|src/lib/buying-guide/|src/data/|src/app/components/(guide|ads)/|public/brand/todomotor-|scripts/(acau-import|ads-check|guide-check|guide-images)\.ts$)'
+# Paths that only matter to Kasat. Deliberately not part of any other site's
+# OTHER_ONLY below: their decisions stay what they were before Kasat existed, so
+# they still build on a Kasat-only change.
+KASAT_ONLY='^(src/app/components/kasat/|src/app/styles/kasat\.css$|src/app/oportunidades/|src/app/api/kasat/|src/lib/kasat/|public/brand/kasat)'
+# Sora's own files, used only to let Kasat skip them.
+SORA_ONLY='^(src/app/components/sora/|src/app/styles/sora\.css$|public/brand/sora-)'
 # The super admin panel: its own app, its own project.
 SUPERADMIN='^superadmin/'
 # Paths that never affect any build.
@@ -46,6 +52,8 @@ case "$SITE" in
   # Sora's own files are not listed as exclusive: the other sites still build
   # when they change.
   sora)      OTHER_ONLY="$TODOMOTOR_ONLY|$NAUTI_ONLY|$CUADRA_ONLY|$SUPERADMIN" ;;
+  # Skips what only other sites own; shared files and KASAT_ONLY paths build.
+  kasat)     OTHER_ONLY="$TODOMOTOR_ONLY|$NAUTI_ONLY|$CUADRA_ONLY|$SORA_ONLY|$SUPERADMIN" ;;
 esac
 
 BASE="${VERCEL_GIT_PREVIOUS_SHA:-HEAD^}"

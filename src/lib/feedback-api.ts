@@ -1,6 +1,6 @@
 import { ApiError } from './api-error'
 import { getStoredToken } from './auth'
-import { tenantHeader } from '@/lib/tenant'
+import { IS_KASAT, tenantHeader } from '@/lib/tenant'
 
 /**
  * What any visitor can send the people running the site: a comment, and the
@@ -42,6 +42,8 @@ export interface ErrorReport {
  * is already failing, and a reporter that fails too only makes it worse.
  */
 export async function reportError(report: ErrorReport): Promise<void> {
+  // The Kasat preview writes nothing to the API.
+  if (IS_KASAT) return
   try {
     const controller = new AbortController()
     const timer = setTimeout(() => controller.abort(), 3000)

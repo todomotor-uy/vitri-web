@@ -1,0 +1,265 @@
+/* ============================================================
+   Kasat — tenant theme. Every rule is scoped to
+   <html data-tenant="kasat">. Tokens and component styles are
+   Kasat's design system, ported.
+   ============================================================ */
+
+/* Headings. Self-hosted (OFL, public/brand/kasat-archivo-OFL.txt), so no other
+   site's HTML changes; browsers only download it where a rule below uses it. */
+@font-face {
+  font-family: 'KasatArchivo';
+  src: url('/brand/kasat-archivo-latin.woff2') format('woff2');
+  font-weight: 100 900;
+  font-stretch: 62% 125%;
+  font-display: swap;
+}
+
+[data-tenant="kasat"] {
+  /* ---- Brand ---- */
+  --terra-100: #E1EAE5;
+  --terra-200: #BFD2C8;
+  --terra-500: #1F4D3A;  /* Verde zaguán */
+  --terra-600: #183D2E;
+  --terra-700: #122F23;
+  --green-100: #F1E7D4;
+  --green-500: #A57A3A;  /* Bronce: rules and large graphics only */
+  --green-600: #7A5626;  /* Bronce oscuro: links and small accent text */
+  --green-700: #634520;
+  --brand-primary: var(--terra-500);
+  --brand-primary-hover: var(--terra-600);
+  --brand-secondary: var(--green-600);
+  --brand-secondary-hover: var(--green-700);
+  --brand-link: var(--green-600);
+
+  /* ---- Neutrals ---- */
+  --ink-900: #1A1F1C;  /* Tinta */
+  --ink-800: #2A312D;
+  --ink-700: #38413B;
+  --ink-600: #56605A;
+  --ink-500: #5A645D;
+  --ink-400: #5A645D;
+  --surface: #FFFFFF;
+  --surface-2: #F4F4F0;
+  --surface-3: #E4E4DE;  /* Granito */
+
+  /* ---- Status ---- */
+  --success-100: #E1F0E7;
+  --warning-100: #F6ECD6;
+  --danger-500: #B83C32;
+  --danger-100: #F7E3E1;
+  --info-500: #3E6C9E;
+  --info-100: #E4EDF6;
+
+  /* ---- The roles the shared chrome reads ---- */
+  --bg-app: var(--surface-2);
+  --bg-alt: var(--surface-3);
+  --surface-sunken: var(--surface-3);
+  --surface-inverse: #1F4D3A;
+  --text-strong: var(--ink-900);
+  --text-body: var(--ink-700);
+  --text-muted: var(--ink-500);
+  --text-faint: var(--ink-500);
+  --text-on-inverse: #FFFFFF;
+  --text-inverse-muted: #D5DBD6;
+  --border: #DCDCD5;
+  --border-strong: #C4C6BE;
+  --hairline: #E9E9E4;
+  --accent: var(--terra-500);
+  --accent-hover: var(--terra-600);
+  --accent-press: var(--terra-700);
+  --accent-soft: var(--terra-100);
+  --accent-faint: #F0F4F2;
+  --accent-ink: var(--terra-700);
+  --accent-ring: rgba(31, 77, 58, 0.30);
+  --brand-deep: #1F4D3A;
+  --brand-deep-2: #183D2E;
+
+  /* ---- Type ---- */
+  --font-display: 'KasatArchivo', var(--font-hanken), system-ui, sans-serif;
+  --text-sm: 14px;
+  --text-base: 16px;
+  --text-lg: 20px;
+  --text-xl: 24px;
+  --text-2xl: 30px;
+  --text-4xl: 48px;
+
+  /* ---- Spacing and shape ---- */
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --radius-xs: 2px;
+  --radius-sm: 2px;
+  --radius-md: 3px;
+  --radius-lg: 4px;
+  --radius-xl: 4px;
+  --chamfer: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 0 100%);
+  --chamfer-sm: polygon(0 0, calc(100% - 7px) 0, 100% 7px, 100% 100%, 0 100%);
+  --kst-shadow: 0 1px 3px rgba(26, 31, 28, 0.07), 0 1px 2px rgba(26, 31, 28, 0.04);
+  --kst-container: 1080px;
+}
+
+@media (max-width: 640px) {
+  [data-tenant="kasat"] {
+    --text-lg: 18px;
+    --text-xl: 19px;
+    --text-2xl: 21px;
+    --text-4xl: 30px;
+  }
+}
+
+[data-tenant="kasat"] h1,
+[data-tenant="kasat"] h2,
+[data-tenant="kasat"] h3 { font-stretch: 112%; text-wrap: balance; }
+
+/* ---- Logo ---- */
+[data-tenant="kasat"] .kst-logo { display: inline-flex; flex-shrink: 0; }
+[data-tenant="kasat"] .kst-logo img { display: block; min-height: 32px; width: auto; max-width: none; }
+
+/* ---- Layout ---- */
+[data-tenant="kasat"] .kst-container { max-width: var(--kst-container); margin: 0 auto; padding: var(--space-8) var(--space-6); }
+[data-tenant="kasat"] .kst-container a { color: var(--brand-link); }
+[data-tenant="kasat"] .kst-container a:hover { color: var(--brand-primary); }
+[data-tenant="kasat"] .ds-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-6); }
+[data-tenant="kasat"] .ds-grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--space-3); }
+/* A grid item defaults to min-width: auto and a wide input would stretch its column. */
+[data-tenant="kasat"] .ds-grid-4 > * { min-width: 0; }
+[data-tenant="kasat"] .ds-table-scroll { width: 100%; max-width: 100%; overflow-x: auto; }
+@media (max-width: 860px) {
+  [data-tenant="kasat"] .ds-grid-2 { grid-template-columns: 1fr; }
+  [data-tenant="kasat"] .ds-grid-4 { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 640px) {
+  [data-tenant="kasat"] .kst-container { padding: var(--space-6) var(--space-4); }
+  [data-tenant="kasat"] .ds-grid-2 { grid-template-columns: 1fr; }
+}
+@media (max-width: 560px) {
+  [data-tenant="kasat"] .ds-grid-4 { grid-template-columns: 1fr; }
+}
+
+/* The panel: a table on desktop, stacked cards on a phone. */
+[data-tenant="kasat"] .opps-cards { display: none; }
+@media (max-width: 720px) {
+  [data-tenant="kasat"] .opps-table { display: none; }
+  [data-tenant="kasat"] .opps-cards { display: flex; flex-direction: column; gap: var(--space-3); }
+}
+[data-tenant="kasat"] .opps-table table { width: 100%; border-collapse: collapse; }
+[data-tenant="kasat"] .opps-table th,
+[data-tenant="kasat"] .opps-table td { text-align: left; padding: var(--space-3); vertical-align: middle; }
+[data-tenant="kasat"] .opps-table th { font-size: 12px; font-weight: 500; color: var(--ink-500); white-space: nowrap; border-bottom: 1px solid var(--border); }
+[data-tenant="kasat"] .opps-table td { font-size: var(--text-sm); color: var(--ink-800); border-bottom: 1px solid var(--hairline); }
+
+/* ---- Card and badge ---- */
+[data-tenant="kasat"] .kst-card {
+  position: relative; background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius-xl); box-shadow: var(--kst-shadow);
+}
+/* Clipped by hand, not with overflow: hidden on the card, which would cut the multi-selects. */
+[data-tenant="kasat"] .kst-card__accent { position: absolute; top: -1px; left: -1px; right: -1px; height: 3px; border-radius: var(--radius-xl) var(--radius-xl) 0 0; }
+[data-tenant="kasat"] .kst-card__accent--terra { background: var(--brand-primary); }
+[data-tenant="kasat"] .kst-card__accent--green { background: var(--brand-secondary); }
+[data-tenant="kasat"] .kst-card__body--sm { padding: var(--space-4); }
+[data-tenant="kasat"] .kst-card__body--md { padding: var(--space-6); }
+[data-tenant="kasat"] .kst-badge {
+  display: inline-flex; align-items: center; padding: 5px 12px; font-size: 12px; font-weight: 700; line-height: 1;
+  letter-spacing: 0.08em; text-transform: uppercase; border-radius: 999px; white-space: nowrap;
+}
+
+/* ---- Buttons: solid ones carry the chamfered top-right corner ---- */
+[data-tenant="kasat"] .kst-btn {
+  display: inline-flex; align-items: center; justify-content: center; white-space: nowrap; cursor: pointer;
+  font-family: var(--font-sans); font-weight: 600; line-height: 1; border: 1px solid transparent;
+}
+[data-tenant="kasat"] .kst-btn--md { padding: 12px 20px; font-size: var(--text-base); border-radius: var(--radius-md); }
+[data-tenant="kasat"] .kst-btn--sm { padding: 8px 14px; font-size: var(--text-sm); border-radius: var(--radius-sm); }
+[data-tenant="kasat"] .kst-btn--primary { background: var(--brand-primary); color: #fff; clip-path: var(--chamfer); }
+[data-tenant="kasat"] .kst-btn--secondary { background: var(--brand-secondary); color: #fff; clip-path: var(--chamfer); }
+[data-tenant="kasat"] .kst-btn--primary.kst-btn--sm,
+[data-tenant="kasat"] .kst-btn--secondary.kst-btn--sm { clip-path: var(--chamfer-sm); }
+[data-tenant="kasat"] .kst-btn--outline { background: transparent; color: var(--ink-800); border-color: var(--border-strong); }
+[data-tenant="kasat"] .kst-btn--ghost { background: transparent; color: var(--ink-700); }
+[data-tenant="kasat"] .kst-btn--primary:hover:enabled { background: var(--brand-primary-hover); }
+[data-tenant="kasat"] .kst-btn--secondary:hover:enabled { background: var(--brand-secondary-hover); }
+[data-tenant="kasat"] .kst-btn--outline:hover:enabled { background: var(--surface-2); }
+[data-tenant="kasat"] .kst-btn--ghost:hover:enabled { background: var(--surface-3); }
+[data-tenant="kasat"] .kst-btn:disabled { background: var(--surface-3); color: var(--ink-600); opacity: 0.55; cursor: not-allowed; }
+
+/* ---- Form controls ---- */
+[data-tenant="kasat"] .kst-field { display: flex; flex-direction: column; gap: 6px; width: 100%; min-width: 0; }
+[data-tenant="kasat"] .kst-label { font-size: var(--text-sm); font-weight: 600; color: var(--ink-800); }
+[data-tenant="kasat"] .kst-control {
+  width: 100%; height: 48px; min-width: 0; background: var(--surface); border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md); font-family: var(--font-sans); font-size: var(--text-base); color: var(--ink-900);
+}
+[data-tenant="kasat"] .kst-control[data-empty] { color: var(--ink-500); }
+[data-tenant="kasat"] .kst-input { display: flex; align-items: center; gap: 10px; padding: 0 14px; overflow: hidden; }
+[data-tenant="kasat"] .kst-input input { flex: 1; width: 100%; min-width: 0; border: 0; outline: none; background: transparent; }
+[data-tenant="kasat"] .kst-input:focus-within { border-color: var(--brand-primary); box-shadow: 0 0 0 3px var(--terra-200); }
+[data-tenant="kasat"] .kst-input.is-invalid { border-color: var(--danger-500); }
+[data-tenant="kasat"] .kst-input.is-disabled { background: var(--surface-3); }
+[data-tenant="kasat"] .kst-input__suffix { font-size: var(--text-sm); color: var(--ink-500); white-space: nowrap; }
+[data-tenant="kasat"] .kst-select {
+  padding: 0 40px 0 14px; appearance: none; cursor: pointer; text-overflow: ellipsis;
+  background-image: linear-gradient(45deg, transparent 50%, var(--ink-500) 50%), linear-gradient(135deg, var(--ink-500) 50%, transparent 50%);
+  background-position: calc(100% - 20px) 50%, calc(100% - 14px) 50%; background-size: 6px 6px; background-repeat: no-repeat;
+}
+[data-tenant="kasat"] .kst-hint { font-size: 12px; color: var(--ink-500); }
+[data-tenant="kasat"] .kst-field .kst-error { font-size: 12px; }
+[data-tenant="kasat"] .kst-error { color: var(--danger-500); }
+[data-tenant="kasat"] .kst-multi { position: relative; }
+[data-tenant="kasat"] .kst-multi__button { padding: 0 14px; text-align: left; cursor: pointer; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+[data-tenant="kasat"] .kst-multi__panel {
+  position: absolute; top: calc(100% + 4px); left: 0; right: 0; z-index: 30; max-height: 280px; overflow-y: auto;
+  background: var(--surface); border: 1px solid var(--border-strong); border-radius: var(--radius-md);
+  box-shadow: 0 12px 28px rgba(26, 31, 28, 0.10); padding: var(--space-2);
+}
+[data-tenant="kasat"] .kst-multi__search { width: 100%; height: 36px; padding: 0 10px; margin-bottom: var(--space-2); border: 1px solid var(--border-strong); border-radius: var(--radius-sm); font-size: var(--text-sm); }
+[data-tenant="kasat"] .kst-multi__clear { display: block; width: 100%; text-align: left; padding: var(--space-2); border: 0; background: transparent; font-size: var(--text-sm); color: var(--brand-primary); cursor: pointer; }
+[data-tenant="kasat"] .kst-multi__none { font-size: var(--text-sm); color: var(--ink-500); padding: var(--space-2); }
+[data-tenant="kasat"] .kst-multi__option { display: flex; align-items: center; gap: var(--space-2); padding: var(--space-2); font-size: var(--text-sm); color: var(--ink-800); cursor: pointer; }
+[data-tenant="kasat"] .kst-multi__option input { width: 18px; height: 18px; flex-shrink: 0; accent-color: var(--brand-primary); }
+[data-tenant="kasat"] .kst-check { display: inline-flex; align-items: center; gap: 10px; color: var(--ink-800); cursor: pointer; }
+[data-tenant="kasat"] .kst-check input { width: 20px; height: 20px; flex: none; accent-color: var(--brand-primary); }
+
+/* ---- /oportunidades text ---- */
+[data-tenant="kasat"] .kst-h1 { font-size: var(--text-4xl); font-weight: 700; line-height: 1.2; color: var(--ink-900); margin: 0 0 var(--space-3); }
+[data-tenant="kasat"] .kst-lead { font-size: var(--text-lg); line-height: 1.65; color: var(--ink-500); max-width: 680px; margin: 0 0 var(--space-5); }
+[data-tenant="kasat"] .kst-empty { color: var(--ink-500); }
+[data-tenant="kasat"] .kst-state { color: var(--ink-700); }
+[data-tenant="kasat"] .kst-item__title { font-family: var(--font-sans); font-stretch: normal; font-size: var(--text-xl); font-weight: 600; line-height: 1.2; color: var(--ink-900); margin: 0 0 var(--space-1); }
+[data-tenant="kasat"] .kst-item__meta { font-size: 12px; font-weight: 500; color: var(--ink-500); margin: 0 0 var(--space-3); }
+[data-tenant="kasat"] .kst-item__price { font-size: var(--text-2xl); font-weight: 600; line-height: 1.2; color: var(--ink-900); }
+[data-tenant="kasat"] .kst-item__estimate { font-size: var(--text-sm); color: var(--ink-500); margin: var(--space-1) 0 var(--space-3); }
+[data-tenant="kasat"] .kst-cta__text { font-size: var(--text-sm); color: var(--ink-500); margin: 0 0 var(--space-3); }
+[data-tenant="kasat"] .kst-legal { font-size: 12px; font-weight: 500; line-height: 1.4; color: var(--ink-500); max-width: 760px; margin-top: var(--space-5); }
+[data-tenant="kasat"] .kst-banner { font-size: 12px; color: var(--ink-600); background: var(--surface-3); border-left: 3px solid var(--green-500); padding: var(--space-2) var(--space-3); margin-bottom: var(--space-4); }
+[data-tenant="kasat"] .kst-toggle { display: flex; gap: var(--space-2); margin-bottom: var(--space-5); }
+[data-tenant="kasat"] .kst-pages { display: flex; flex-wrap: wrap; gap: var(--space-3); align-items: center; margin-bottom: var(--space-6); }
+[data-tenant="kasat"] .kst-pages--split { justify-content: space-between; margin-top: var(--space-4); font-size: var(--text-sm); color: var(--ink-500); }
+[data-tenant="kasat"] .kst-notice { display: flex; gap: var(--space-2); font-size: var(--text-sm); color: var(--ink-700); }
+[data-tenant="kasat"] .kst-notice svg { flex: none; }
+[data-tenant="kasat"] .kst-filters { align-items: end; margin-bottom: var(--space-3); }
+[data-tenant="kasat"] .kst-checks { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); flex-wrap: wrap; margin-bottom: var(--space-5); }
+[data-tenant="kasat"] .kst-alerts__note { font-size: 12px; color: var(--ink-500); margin-top: var(--space-2); }
+[data-tenant="kasat"] .kst-note { display: block; font-size: 12px; font-weight: 500; line-height: 1.3; color: var(--ink-500); }
+[data-tenant="kasat"] .kst-row__title { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; font-weight: 600; color: var(--ink-900); }
+[data-tenant="kasat"] .kst-row__title--card { font-size: var(--text-base); }
+[data-tenant="kasat"] .kst-clamp-3 { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+[data-tenant="kasat"] .kst-row__prices { display: flex; justify-content: space-between; gap: var(--space-2); margin-top: var(--space-2); font-size: var(--text-sm); color: var(--ink-800); }
+[data-tenant="kasat"] .kst-source { display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; font-size: var(--text-sm); margin-bottom: var(--space-1); }
+
+/* ---- Preview view switcher ---- */
+[data-tenant="kasat"] .kst-views { display: flex; flex-wrap: wrap; gap: var(--space-2); max-width: var(--kst-container); margin: 0 auto; padding: var(--space-4) var(--space-6) 0; }
+[data-tenant="kasat"] .kst-views a { font-size: var(--text-sm); font-weight: 600; color: var(--ink-700); background: var(--surface); border: 1px dashed var(--border-strong); border-radius: var(--radius-md); padding: 6px 12px; }
+[data-tenant="kasat"] .kst-views a[aria-current="page"] { color: #fff; background: var(--brand-primary); border: 1px solid var(--brand-primary); }
+@media (max-width: 640px) {
+  [data-tenant="kasat"] .kst-views { padding: var(--space-3) var(--space-4) 0; }
+}
+
+/* ---- Home ---- */
+[data-tenant="kasat"] .kst-home { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-4); max-width: var(--kst-container); margin: 0 auto; padding: var(--space-16) var(--space-6); }
+[data-tenant="kasat"] .kst-home__badge { font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--green-700); background: var(--green-100); border-radius: 999px; padding: 4px 12px; }
+[data-tenant="kasat"] .kst-home h1 { font-size: var(--text-4xl); line-height: 1.1; max-width: 18ch; }
+[data-tenant="kasat"] .kst-home p { max-width: 52ch; font-size: var(--text-lg); line-height: 1.65; color: var(--ink-500); }
+[data-tenant="kasat"] .kst-home__cta { font-weight: 600; color: #fff; background: var(--brand-primary); padding: 15px 26px; clip-path: var(--chamfer); }
+[data-tenant="kasat"] .kst-home__cta:hover { color: #fff; background: var(--brand-primary-hover); }
