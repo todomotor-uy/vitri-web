@@ -23,6 +23,7 @@
 @import "./styles/nauti.css";
 @import "./styles/cuadra.css";
 @import "./styles/sora.css";
+@import "./styles/kasat.css";
 
 /* Map design-system tokens to Tailwind utilities
    (bg-surface, text-muted, border-line, font-display, …) */

@@ -11,10 +11,11 @@ import AdSlot from "./components/ads/AdSlot";
 import BrandStrip from "./components/BrandStrip";
 import BlogPreviewSection from "./components/BlogPreviewSection";
 import { getLatestBlogPosts } from "@/lib/blog";
-import { IS_CUADRA, IS_NAUTI, IS_SORA } from "@/lib/tenant";
+import { IS_CUADRA, IS_KASAT, IS_NAUTI, IS_SORA } from "@/lib/tenant";
 import NautiHome from "./components/nauti/NautiHome";
 import CuadraHome from "./components/cuadra/CuadraHome";
 import SoraHome from "./components/sora/SoraHome";
+import KasatHome from "./components/kasat/KasatHome";
 
 /**
  * The home page, and nothing else.
@@ -83,6 +84,7 @@ export default async function Home() {
   if (IS_NAUTI) return <NautiHome />;
   if (IS_CUADRA) return <CuadraHome />;
   if (IS_SORA) return <SoraHome />;
+  if (IS_KASAT) return <KasatHome />;
 
   const [{ meta }, filters, latestVehicles, categoryCounts, latestBlogPosts] = await Promise.all([
     fetchVehicles({ page: 1, limit: 1 }),

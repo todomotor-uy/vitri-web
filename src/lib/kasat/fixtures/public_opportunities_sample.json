@@ -1,0 +1,61 @@
+{
+  "as_of": "2026-12-25",
+  "items": [
+    {
+      "operation": "sale",
+      "property_type": "Apartamento",
+      "zone": "Ciudad Vieja",
+      "department": "Montevideo",
+      "area_covered_m2": 90.0,
+      "bedrooms": 2,
+      "currency": "USD",
+      "asking_price": 120000.0,
+      "estimated_price": 164543.13,
+      "discount_pct": 27.07,
+      "level": "medio",
+      "url": "https://www.infocasas.com.uy/apartamento-de-2-dormitorios-con-patio-en-ciudad-vieja/194784165"
+    },
+    {
+      "operation": "sale",
+      "property_type": "Apartamento",
+      "zone": "Maroñas",
+      "department": "Montevideo",
+      "area_covered_m2": 102.0,
+      "bedrooms": 3,
+      "currency": "USD",
+      "asking_price": 79000.0,
+      "estimated_price": 111001.58,
+      "discount_pct": 28.83,
+      "level": "medio",
+      "url": "https://www.infocasas.com.uy/vende-maronas-casa-3-dormitorios-patio-y-cochera/194784139"
+    },
+    {
+      "operation": "sale",
+      "property_type": "Apartamento",
+      "zone": "Pocitos",
+      "department": "Montevideo",
+      "area_covered_m2": 229.0,
+      "bedrooms": 3,
+      "currency": "USD",
+      "asking_price": 450000.0,
+      "estimated_price": 573811.44,
+      "discount_pct": 21.58,
+      "level": "medio",
+      "url": "https://www.infocasas.com.uy/venta-apartamento-3-dormitorios-servicio-gge/194781575"
+    },
+    {
+      "operation": "sale",
+      "property_type": "Apartamento",
+      "zone": "Punta Carretas",
+      "department": "Montevideo",
+      "area_covered_m2": 49.0,
+      "bedrooms": 2,
+      "currency": "USD",
+      "asking_price": 185000.0,
+      "estimated_price": 225586.21,
+      "discount_pct": 17.99,
+      "level": "medio",
+      "url": "https://www.infocasas.com.uy/venta-apartamento-punta-carretas-2-dormitorios/194781585"
+    }
+  ]
+}

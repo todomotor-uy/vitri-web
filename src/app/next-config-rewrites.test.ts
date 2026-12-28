@@ -1,6 +1,12 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import type { TenantId } from '@/lib/tenant'
 
+/** Every build but Kasat's hides Kasat's page and route handler. */
+const KASAT_HIDDEN = [
+  { source: '/oportunidades', destination: '/__no-such-page__/oportunidades' },
+  { source: '/api/kasat/:path*', destination: '/__no-such-page__/api-kasat' },
+]
+
 async function rewritesFor(tenant: TenantId) {
   vi.stubEnv('NEXT_PUBLIC_TENANT', tenant)
   vi.resetModules()
@@ -20,6 +26,7 @@ describe('next.config rewrites', () => {
         { source: '/favicon.ico', destination: '/brand/cuadra-mark.svg' },
         { source: '/icon.svg', destination: '/brand/cuadra-mark.svg' },
         { source: '/politica-publicitaria', destination: '/__no-such-page__/politica-publicitaria' },
+        ...KASAT_HIDDEN,
       ],
       afterFiles: [],
       fallback: [],
@@ -33,6 +40,7 @@ describe('next.config rewrites', () => {
         { source: '/icon.svg', destination: '/brand/sora-mark.svg' },
         { source: '/terminos', destination: '/__no-such-page__/terminos' },
         { source: '/politica-publicitaria', destination: '/__no-such-page__/politica-publicitaria' },
+        ...KASAT_HIDDEN,
       ],
       afterFiles: [],
       fallback: [],
@@ -43,7 +51,7 @@ describe('next.config rewrites', () => {
     'only rewrites /terminos on %s (no icon or politica rewrite)',
     async (tenant) => {
       expect(await rewritesFor(tenant)).toEqual({
-        beforeFiles: [{ source: '/terminos', destination: '/__no-such-page__/terminos' }],
+        beforeFiles: [{ source: '/terminos', destination: '/__no-such-page__/terminos' }, ...KASAT_HIDDEN],
         afterFiles: [],
         fallback: [],
       })

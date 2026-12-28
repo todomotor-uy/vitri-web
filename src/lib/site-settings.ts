@@ -151,12 +151,17 @@ const FALLBACK_CATEGORIES: Record<typeof SITE_CONFIG.brand, CategoryOption[]> = 
   nauti: NAUTICAL_CATEGORIES,
   cuadra: ART_CATEGORIES,
   sora: SERVICES_CATEGORIES,
+  // Kasat has no listing categories: it runs no classifieds.
+  kasat: [],
 }
 
 function fallbackModules(): ModuleName[] {
   // Sora is its bookings directory: without an answer from the API it still
   // shows it (and its empty state), with no news or classifieds.
   if (SITE_CONFIG.brand === 'sora') return ['storefronts', 'bookings']
+  // Kasat runs no portal module: without a tenant row, /blog, /clasificados and
+  // the rest are 404s.
+  if (SITE_CONFIG.brand === 'kasat') return []
   const f = SITE_CONFIG.features
   const m: ModuleName[] = ['news']
   if (f.events) m.push('events')

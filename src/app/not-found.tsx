@@ -2,7 +2,7 @@ import Link from 'next/link'
 import { CATEGORIES } from '@/types/vehicle'
 import { Mark } from './components/ui/Logo'
 import { ButtonLink } from './components/ui/Button'
-import { IS_TODOMOTOR, SITE_CONFIG } from '@/lib/tenant'
+import { IS_KASAT, IS_TODOMOTOR, SITE_CONFIG } from '@/lib/tenant'
 import { getSiteSettings } from '@/lib/site-settings.server'
 import { BrandMark } from './components/portal/BrandLogo'
 
@@ -20,22 +20,25 @@ export default async function NotFound() {
 
       <ButtonLink href="/" size="lg">Ir al inicio</ButtonLink>
 
-      <div className="mt-12 pt-8 border-t border-hairline">
-        <p className="text-sm text-muted mb-4">O explorá por categoría:</p>
-        <div className="flex flex-wrap justify-center gap-3">
-          {!IS_TODOMOTOR
-            ? settings.categories.map((cat) => (
-                <Link key={cat.key} href={`/clasificados?category=${cat.key}`} className="tm-chip">
-                  {cat.label}
-                </Link>
-              ))
-            : CATEGORIES.map((cat) => (
-                <Link key={cat.id} href={`/vehiculos?category=${cat.id}`} className="tm-chip">
-                  {cat.name}
-                </Link>
-              ))}
+      {/* Kasat has no categories to explore. */}
+      {!IS_KASAT && (
+        <div className="mt-12 pt-8 border-t border-hairline">
+          <p className="text-sm text-muted mb-4">O explorá por categoría:</p>
+          <div className="flex flex-wrap justify-center gap-3">
+            {!IS_TODOMOTOR
+              ? settings.categories.map((cat) => (
+                  <Link key={cat.key} href={`/clasificados?category=${cat.key}`} className="tm-chip">
+                    {cat.label}
+                  </Link>
+                ))
+              : CATEGORIES.map((cat) => (
+                  <Link key={cat.id} href={`/vehiculos?category=${cat.id}`} className="tm-chip">
+                    {cat.name}
+                  </Link>
+                ))}
+          </div>
         </div>
-      </div>
+      )}
     </div>
   )
 }

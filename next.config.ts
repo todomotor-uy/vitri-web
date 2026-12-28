@@ -2,6 +2,7 @@ import type { NextConfig } from "next";
 
 const IS_CUADRA_BUILD = process.env.NEXT_PUBLIC_TENANT?.trim() === 'cuadra-uy'
 const IS_SORA_BUILD = process.env.NEXT_PUBLIC_TENANT?.trim() === 'sora-uy'
+const IS_KASAT_BUILD = process.env.NEXT_PUBLIC_TENANT?.trim() === 'kasat-uy'
 
 /**
  * Cuadra only: the root app/favicon.ico and app/icon.svg are TodoMotor's, and
@@ -19,6 +20,12 @@ const soraIconRewrites = [
   { source: '/icon.svg', destination: '/brand/sora-mark.svg' },
 ]
 
+/** Kasat, for the same reason as Cuadra. */
+const kasatIconRewrites = [
+  { source: '/favicon.ico', destination: '/brand/kasat-mark-positive.svg' },
+  { source: '/icon.svg', destination: '/brand/kasat-mark-positive.svg' },
+]
+
 /**
  * A page that throws notFound() from a route that exists answers 404 with
  * Next's bare error shell instead of the site's not-found page. So a page that
@@ -30,14 +37,26 @@ const soraIconRewrites = [
  * - Not Cuadra: /terminos is Cuadra's page.
  * - Cuadra: /politica-publicitaria is TodoMotor's text; Cuadra has none yet.
  * - Sora: both, for the same reasons.
+ * - Kasat: both, and /privacidad, whose text describes the other sites.
+ * - Not Kasat: /oportunidades and /api/kasat are Kasat's.
  */
 const notFoundRewrites = IS_CUADRA_BUILD
   ? [{ source: '/politica-publicitaria', destination: '/__no-such-page__/politica-publicitaria' }]
   : [
       { source: '/terminos', destination: '/__no-such-page__/terminos' },
-      ...(IS_SORA_BUILD
+      ...(IS_SORA_BUILD || IS_KASAT_BUILD
         ? [{ source: '/politica-publicitaria', destination: '/__no-such-page__/politica-publicitaria' }]
         : []),
+      ...(IS_KASAT_BUILD
+        ? [{ source: '/privacidad', destination: '/__no-such-page__/privacidad' }]
+        : []),
+    ]
+
+const kasatOnlyRewrites = IS_KASAT_BUILD
+  ? []
+  : [
+      { source: '/oportunidades', destination: '/__no-such-page__/oportunidades' },
+      { source: '/api/kasat/:path*', destination: '/__no-such-page__/api-kasat' },
     ]
 
 /**
@@ -47,7 +66,9 @@ const notFoundRewrites = IS_CUADRA_BUILD
 const beforeFilesRewrites = [
   ...(IS_CUADRA_BUILD ? cuadraIconRewrites : []),
   ...(IS_SORA_BUILD ? soraIconRewrites : []),
+  ...(IS_KASAT_BUILD ? kasatIconRewrites : []),
   ...notFoundRewrites,
+  ...kasatOnlyRewrites,
 ]
 
 const nextConfig: NextConfig = {
