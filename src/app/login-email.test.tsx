@@ -323,7 +323,8 @@ describe('/restablecer-contrasena', () => {
     await mount(['email'], <StrictMode><ResetPasswordForm /></StrictMode>)
     await send()
     expect(mocks.confirmPasswordReset).toHaveBeenCalledWith('early', 'secreto123')
-    delete (window as Window & { __vitriResetToken?: string }).__vitriResetToken
+    // Read once, then removed: the token does not linger as a global.
+    expect('__vitriResetToken' in window).toBe(false)
   })
 
   it('ships an inline script that clears the token from the address while parsing', async () => {

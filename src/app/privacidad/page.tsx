@@ -33,7 +33,11 @@ export default async function PrivacidadPage() {
         <h2>Quién es responsable</h2>
         <p>
           {SITE_CONFIG.name}, Montevideo, Uruguay. Consultas sobre datos personales:{' '}
-          <a href={`mailto:${SITE_CONFIG.contactEmail}`}>{SITE_CONFIG.contactEmail}</a>.
+          {SITE_CONFIG.contactEmail ? (
+            <><a href={`mailto:${SITE_CONFIG.contactEmail}`}>{SITE_CONFIG.contactEmail}</a>.</>
+          ) : (
+            'con «Enviar comentario», al pie de la página.'
+          )}
         </p>
 
         <h2>Qué datos recogemos</h2>
@@ -161,9 +165,15 @@ export default async function PrivacidadPage() {
         <h2>Tus derechos</h2>
         <p>
           Podés pedirnos acceder a tus datos, rectificarlos, actualizarlos o eliminarlos, y podés revocar tu
-          consentimiento en cualquier momento. Escribinos a{' '}
-          <a href={`mailto:${SITE_CONFIG.contactEmail}`}>{SITE_CONFIG.contactEmail}</a> y te respondemos dentro de los
-          plazos que fija la ley. También podés presentar un reclamo ante la Unidad Reguladora y de Control de
+          consentimiento en cualquier momento.{' '}
+          {SITE_CONFIG.contactEmail ? (
+            <>
+              Escribinos a <a href={`mailto:${SITE_CONFIG.contactEmail}`}>{SITE_CONFIG.contactEmail}</a>
+            </>
+          ) : (
+            'Escribinos con «Enviar comentario», al pie de la página, dejando cómo contactarte,'
+          )}{' '}
+          y te respondemos dentro de los plazos que fija la ley. También podés presentar un reclamo ante la Unidad Reguladora y de Control de
           Datos Personales (URCDP).
         </p>
         <p>

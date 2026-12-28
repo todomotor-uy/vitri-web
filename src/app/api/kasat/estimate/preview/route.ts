@@ -18,6 +18,13 @@ const TOO_LARGE = 'El pedido es demasiado grande.'
 const ENCODED = 'No se admiten pedidos comprimidos.'
 const NOT_JSON = 'El pedido debe ser JSON.'
 
+/** All that reaches the browser: the model's range, source and version stay here. */
+const OK_KEYS = ['point', 'point_label', 'period', 'note', 'detail']
+const ERROR_KEYS = ['detail']
+
+const pick = (answer: object, keys: string[]) =>
+  Object.fromEntries(Object.entries(answer).filter(([key]) => keys.includes(key)))
+
 const noStore = { 'Cache-Control': 'no-store' }
 const detail = (status: number, text: string, headers: Record<string, string> = {}) =>
   NextResponse.json({ detail: text }, { status, headers: { ...noStore, ...headers } })
@@ -77,7 +84,11 @@ export async function POST(request: NextRequest) {
     } catch {
       return detail(upstream.ok ? 502 : upstream.status, FAILED)
     }
-    return NextResponse.json(answer, { status: upstream.status, headers: noStore })
+    if (!answer || typeof answer !== 'object' || Array.isArray(answer)) return detail(upstream.ok ? 502 : upstream.status, FAILED)
+    return NextResponse.json(pick(answer, upstream.ok ? OK_KEYS : ERROR_KEYS), {
+      status: upstream.status,
+      headers: noStore,
+    })
   } catch {
     return detail(502, FAILED)
   }

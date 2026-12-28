@@ -72,7 +72,20 @@ const beforeFilesRewrites = [
   ...kasatOnlyRewrites,
 ]
 
+/** Sent on every response. No CSP yet. */
+const securityHeaders = [
+  { key: 'X-Content-Type-Options', value: 'nosniff' },
+  { key: 'X-Frame-Options', value: 'SAMEORIGIN' },
+  { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
+  // geolocation stays on for the map picker.
+  { key: 'Permissions-Policy', value: 'camera=(), microphone=(), geolocation=(self)' },
+]
+
 const nextConfig: NextConfig = {
+  poweredByHeader: false,
+  async headers() {
+    return [{ source: '/:path*', headers: securityHeaders }]
+  },
   async rewrites() {
     return { beforeFiles: beforeFilesRewrites, afterFiles: [], fallback: [] }
   },

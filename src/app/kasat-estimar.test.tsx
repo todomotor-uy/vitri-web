@@ -65,7 +65,11 @@ describe('page', () => {
     screen.getByText('Más datos (opcional)')
     screen.getByText('¿En qué moneda?')
     expect(screen.getByRole('button', { name: 'USD' })).toHaveClass('kst-btn--secondary')
+    // A sale is the default, and sales are priced in USD only.
+    expect(screen.queryByRole('button', { name: 'UYU' })).toBeNull()
+    fireEvent.click(screen.getByRole('radio', { name: 'Alquilar' }))
     expect(screen.getByRole('button', { name: 'UYU' })).toHaveClass('kst-btn--outline')
+    fireEvent.click(screen.getByRole('radio', { name: 'Vender' }))
     expect([...screen.getByLabelText<HTMLSelectElement>('Tipo').options].map((o) => [o.value, o.text])).toEqual([
       ['apartment', 'Apartamento'],
       ['house', 'Casa'],
@@ -139,6 +143,23 @@ describe('submit', () => {
       property_type: 'apartment', operation: 'sale', currency: 'USD', location_id: null,
       area_total_m2: 60, area_covered_m2: null, bedrooms: null,
     })
+  })
+
+  it('sends USD for a sale after UYU was picked for a rent, and keeps the pick for rents', async () => {
+    respond(answer)
+    await open()
+    fireEvent.click(screen.getByRole('radio', { name: 'Alquilar' }))
+    click('UYU')
+    fireEvent.click(screen.getByRole('radio', { name: 'Vender' }))
+    expect(screen.queryByRole('button', { name: 'UYU' })).toBeNull()
+    expect(screen.getByRole('button', { name: 'USD' })).toHaveAttribute('aria-pressed', 'true')
+    fireEvent.click(screen.getByRole('radio', { name: 'Alquilar' }))
+    expect(screen.getByRole('button', { name: 'UYU' })).toHaveAttribute('aria-pressed', 'true')
+    fireEvent.click(screen.getByRole('radio', { name: 'Vender' }))
+    type('Superficie', '60')
+    submit()
+    await screen.findByRole('heading', { name: 'Tu estimación' })
+    expect(JSON.parse(String(api.mock.calls[0][1]!.body))).toMatchObject({ operation: 'sale', currency: 'USD' })
   })
 
   it('sends the chosen options and adds /mes to a rent', async () => {
@@ -233,6 +254,33 @@ describe('proxy', () => {
   it.each(['', '   '])('is 401 while the token is unset (%j)', async (configured) => {
     vi.stubEnv('KASAT_PREVIEW_TOKEN', configured)
     await expectRefused(await post({ ...authorized, authorization: `Bearer ${TOKEN}` }), 401)
+  })
+
+  it('strips every upstream key the form does not show', async () => {
+    const shown = { point: 178000, point_label: 'U$S 178.000', period: null, note: 'Una nota.', detail: null }
+    api.mockImplementation(async () =>
+      Response.json({ ...shown, source: 'ml', model_version: 'v1', range_min: 1, range_max: 2, low: 3, high: 4 }),
+    )
+    const res = await post(authorized)
+    expect(res.status).toBe(200)
+    expect(await res.json()).toEqual(shown)
+  })
+
+  it.each([413, 415, 422, 429, 500])('forwards only detail on a %i', async (status) => {
+    api.mockImplementation(async () =>
+      Response.json({ detail: 'Motivo.', point: 1, source: 'ml', model_version: 'v1', trace: 'x' }, { status }),
+    )
+    const res = await post(authorized)
+    expect(res.status).toBe(status)
+    expect(res.headers.get('cache-control')).toBe('no-store')
+    expect(await res.json()).toEqual({ detail: 'Motivo.' })
+  })
+
+  it.each([null, [1], 'text'])('does not pass through an answer that is not an object (%j)', async (answer) => {
+    api.mockImplementation(async () => Response.json(answer))
+    const res = await post(authorized)
+    expect(res.status).toBe(502)
+    expect(await res.json()).toEqual({ detail: 'No pudimos calcular la estimación.' })
   })
 
   it.each(['cookie', 'bearer', 'header'])('forwards with the server’s own headers (%s)', async (how) => {

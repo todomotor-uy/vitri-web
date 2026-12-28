@@ -65,6 +65,10 @@ export default function EstimarForm({
   const [error, setError] = useState<{ text: string; limited?: boolean } | null>(null)
   const [result, setResult] = useState<Estimate | null>(null)
 
+  // The sale model predicts USD only; the choice made for a rent is kept for it.
+  const currencies: Currency[] = operation === 'sale' ? ['USD'] : ['USD', 'UYU']
+  const sentCurrency: Currency = operation === 'sale' ? 'USD' : currency
+
   async function onSubmit(e: FormEvent) {
     e.preventDefault()
     setError(null)
@@ -81,7 +85,7 @@ export default function EstimarForm({
         body: JSON.stringify({
           property_type: propertyType,
           operation,
-          currency,
+          currency: sentCurrency,
           location_id: num(locationId),
           area_total_m2: num(areaTotal),
           area_covered_m2: num(areaCovered),
@@ -163,12 +167,12 @@ export default function EstimarForm({
             <div>
               <div className="kst-estimar__question">¿En qué moneda?</div>
               <div className="kst-estimar__currencies">
-                {(['USD', 'UYU'] as const).map((c) => (
+                {currencies.map((c) => (
                   <Button
                     key={c}
-                    variant={currency === c ? 'secondary' : 'outline'}
+                    variant={sentCurrency === c ? 'secondary' : 'outline'}
                     size="sm"
-                    aria-pressed={currency === c}
+                    aria-pressed={sentCurrency === c}
                     onClick={() => setCurrency(c)}
                   >
                     {c}
