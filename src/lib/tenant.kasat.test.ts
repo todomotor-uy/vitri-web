@@ -37,6 +37,7 @@ describe('kasat-uy', () => {
     expect(settings.siteNav(settings.FALLBACK_SETTINGS)).toEqual([
       { href: '/oportunidades', label: 'Oportunidades' },
       { href: '/estimar', label: 'Estimar precio' },
+      { href: '/padrones', label: 'Buscador de padrones' },
     ])
   })
 
@@ -70,6 +71,17 @@ describe('kasat-uy', () => {
     expect(kasat).toEqual(expect.arrayContaining(['/terminos', '/privacidad', '/politica-publicitaria']))
     expect(kasat).not.toContain('/oportunidades')
     expect(kasat).not.toContain('/estimar')
+    const pages = [
+      '/padrones', '/padrones/:path*', '/barrios', '/barrios/:path*', '/propiedades', '/propiedades/:path*',
+      '/inmobiliaria/:path*', '/sitemap-padrones-w1.xml',
+    ]
+    for (const id of ['todomotor-uy', 'nauti-uy', 'cuadra-uy', 'sora-uy']) {
+      expect(await rewrites(id)).toEqual(expect.arrayContaining([...pages, '/sitemap-padrones-w1-:chunk.xml']))
+    }
+    for (const page of pages.filter((p) => p !== '/sitemap-padrones-w1.xml')) expect(kasat).not.toContain(page)
+    // Kasat's one rewrite of a sitemap path serves it; it does not hide it.
+    expect(kasat).not.toContain('/sitemap-padrones-w1.xml')
+    expect(kasat).toContain('/sitemap-padrones-w1-:chunk.xml')
   })
 })
 
@@ -83,6 +95,12 @@ describe('copy guardrails', () => {
     'src/app/oportunidades',
     'src/app/estimar',
     'src/app/api/kasat',
+    'src/app/padrones',
+    'src/app/barrios',
+    'src/app/propiedades',
+    'src/app/inmobiliaria',
+    'src/app/sitemap-padrones-w1.xml',
+    'src/app/kasat-sitemap-w1',
     'src/app/styles/kasat.css',
     'src/lib/tenant.ts',
     ...readdirSync(path.join(root, 'public/brand'))

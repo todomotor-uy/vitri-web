@@ -1,10 +1,7 @@
-import { createHash, timingSafeEqual } from 'node:crypto'
 import { NextResponse } from 'next/server'
 import { revalidatePath, revalidateTag } from 'next/cache'
 import { CONTENT_TAGS } from '@/lib/content-cache'
-
-/** Digests are of equal length, which timingSafeEqual requires. */
-const digest = (value: string) => createHash('sha256').update(value).digest()
+import { apiKeyMatches, NO_STORE, unauthorized } from '@/lib/api-key'
 
 /**
  * On-demand ISR invalidation, called by the API after it writes a vehicle.
@@ -23,19 +20,13 @@ const digest = (value: string) => createHash('sha256').update(value).digest()
  * when a scheduled post or event goes live with nobody in the panel to do it.
  */
 export async function POST(request: Request) {
-  const validSecret = process.env.REVALIDATE_SECRET
-
-  // An unset secret answers like a wrong key, so callers cannot probe for it.
-  const key = request.headers.get('x-api-key') ?? ''
-  if (!validSecret || !timingSafeEqual(digest(key), digest(validSecret))) {
-    return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
-  }
+  if (!apiKeyMatches(request, process.env.REVALIDATE_SECRET)) return unauthorized()
 
   let body: { slugs?: unknown; paths?: unknown; tags?: unknown }
   try {
     body = await request.json()
   } catch {
-    return NextResponse.json({ error: 'Invalid JSON body' }, { status: 400 })
+    return NextResponse.json({ error: 'Invalid JSON body' }, { status: 400, headers: NO_STORE })
   }
 
   const slugs = Array.isArray(body.slugs)
@@ -55,7 +46,7 @@ export async function POST(request: Request) {
   // A tags-only call is about editorial content; the vehicle pages below
   // have nothing to do with it.
   if (tags.length > 0 && slugs.length === 0 && extraPaths.length === 0) {
-    return NextResponse.json({ revalidated: tags.map((t) => `tag:${t}`) })
+    return NextResponse.json({ revalidated: tags.map((t) => `tag:${t}`) }, { headers: NO_STORE })
   }
 
   const paths = [
@@ -80,6 +71,6 @@ export async function POST(request: Request) {
 
   return NextResponse.json(
     { revalidated, ...(failed.length > 0 && { failed }) },
-    { status: failed.length > 0 ? 207 : 200 }
+    { status: failed.length > 0 ? 207 : 200, headers: NO_STORE }
   )
 }

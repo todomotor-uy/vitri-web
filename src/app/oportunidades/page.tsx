@@ -9,6 +9,7 @@ import { parseView } from '@/app/components/kasat/oportunidades/views'
 import { getMarketList, getPublicTeaser, getSampleTeaser, getScope } from '@/lib/kasat/oportunidades'
 import { DEFAULT_FILTERS, listQuery, REGISTERED_PAGE_SIZE } from '@/lib/kasat/panel'
 import { isPreviewAuthorized, PREVIEW_QUERY_PARAM } from '@/lib/kasat/previewAuth'
+import { kasatUrl } from '@/lib/kasat/seo'
 import { IS_KASAT } from '@/lib/tenant'
 
 // The preview gate is decided per request, never at build time.
@@ -18,7 +19,7 @@ export const metadata: Metadata = {
   title: { absolute: 'Oportunidades inmobiliarias de hoy en Uruguay — Kasat' },
   description:
     'Cada día, 3 o 4 propiedades publicadas por debajo de su valor estimado, seleccionadas por Kasat. Información orientativa.',
-  alternates: { canonical: '/oportunidades' },
+  alternates: { canonical: kasatUrl('/oportunidades') },
   robots: { index: false, follow: true },
 }
 

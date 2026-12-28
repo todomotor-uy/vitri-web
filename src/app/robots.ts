@@ -1,6 +1,7 @@
 import type { MetadataRoute } from 'next'
 import { absoluteUrl, SITE_URL } from '@/lib/site'
-import { IS_TODOMOTOR } from '@/lib/tenant'
+import { IS_KASAT, IS_TODOMOTOR } from '@/lib/tenant'
+import { kasatUrl } from '@/lib/kasat/seo'
 
 export default function robots(): MetadataRoute.Robots {
   // A new site is on a temporary preview domain until launch: keep it out of the
@@ -43,7 +44,9 @@ export default function robots(): MetadataRoute.Robots {
         ],
       },
     ],
-    sitemap: absoluteUrl('/sitemap.xml'),
+    sitemap: IS_KASAT
+      ? [kasatUrl('/sitemap.xml'), kasatUrl('/sitemap-padrones-w1.xml')]
+      : absoluteUrl('/sitemap.xml'),
     host: SITE_URL,
   }
 }

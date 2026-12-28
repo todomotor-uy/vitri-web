@@ -634,8 +634,8 @@ const SORA: SiteConfig = {
 }
 
 /**
- * Kasat: real estate. A preview shell with two sections, /oportunidades and
- * /estimar, served from its own components (components/kasat/) and data
+ * Kasat: real estate. A preview shell (/oportunidades, /estimar, padrones,
+ * barrios, propiedades), served from its own components (components/kasat/) and data
  * layer (lib/kasat/). It runs none of the portal's modules, so most of `copy`
  * below is never shown; it is filled in because SiteConfig requires it.
  */
@@ -654,6 +654,7 @@ const KASAT: SiteConfig = {
   nav: [
     { href: '/oportunidades', label: 'Oportunidades' },
     { href: '/estimar', label: 'Estimar precio' },
+    { href: '/padrones', label: 'Buscador de padrones' },
   ],
   features: {
     catalog: false, guide: false, compare: false, saved: false, dealerships: false, ads: false, events: false,

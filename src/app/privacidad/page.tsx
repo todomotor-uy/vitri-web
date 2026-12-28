@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import { IS_CUADRA, SITE_CONFIG } from '@/lib/tenant'
+import { IS_CUADRA, SITE_CONFIG, IS_NAUTI } from '@/lib/tenant'
 import { getSiteSettings } from '@/lib/site-settings.server'
 
 const SITE_HOST = new URL(SITE_CONFIG.defaultUrl).host
@@ -132,8 +132,14 @@ export default async function PrivacidadPage() {
         </p>
         <p>
           Si en algún momento una campaña usa etiquetas de un anunciante externo, esas etiquetas solo se
-          cargan si aceptaste las cookies, y lo aclaramos en la{' '}
-          <Link href="/politica-publicitaria">política publicitaria</Link>.
+          cargan si aceptaste las cookies
+          {/* The policy page is TodoMotor's; Cardinal Sur has none. */}
+          {IS_NAUTI ? '.' : (
+            <>
+              , y lo aclaramos en la{' '}
+              <Link href="/politica-publicitaria">política publicitaria</Link>.
+            </>
+          )}
         </p>
           </>
         )}

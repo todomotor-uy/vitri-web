@@ -5,6 +5,7 @@
  * form posts to our own route handler, which lets only the preview session
  * through, and the answer is shown right away. Nothing is stored or sent.
  */
+import Link from 'next/link'
 import { useState } from 'react'
 import type { FormEvent } from 'react'
 import type { BarrioGroup } from '@/lib/kasat/barrios'
@@ -50,12 +51,14 @@ function errorText(status: number, body: unknown): string {
 export default function EstimarForm({
   groups,
   initialLocationId = '',
+  initialArea = '',
 }: {
   groups: BarrioGroup[]
   initialLocationId?: string
+  initialArea?: string
 }) {
   const [locationId, setLocationId] = useState(initialLocationId)
-  const [areaTotal, setAreaTotal] = useState('')
+  const [areaTotal, setAreaTotal] = useState(initialArea)
   const [operation, setOperation] = useState<Operation>('sale')
   const [currency, setCurrency] = useState<Currency>('USD')
   const [propertyType, setPropertyType] = useState('apartment')
@@ -212,6 +215,9 @@ export default function EstimarForm({
           {busy ? 'Un momento…' : 'Ver mi estimación'}
         </Button>
       </form>
+      <p className="kst-estimar__lookup">
+        <Link href="/padrones">¿Conocés el número de padrón? Consultá sus datos en el buscador</Link>
+      </p>
     </div>
   )
 }

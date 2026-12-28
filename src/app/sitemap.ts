@@ -7,6 +7,7 @@ import { CATEGORIES } from '@/types/vehicle'
 import { absoluteUrl, SITE_URL } from '@/lib/site'
 import { IS_CUADRA, IS_KASAT, IS_SORA, IS_TODOMOTOR } from '@/lib/tenant'
 import { fetchEvents } from '@/lib/events'
+import { KASAT_ORIGIN, kasatUrl } from '@/lib/kasat/seo'
 import type { SiteEvent } from '@/types/event'
 import { CATALOG_PER_PAGE, catalogHref, groupByBrand } from '@/lib/catalog'
 
@@ -21,8 +22,15 @@ function warnIfEmpty(label: string, count: number) {
 }
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  // Kasat: only the home; /oportunidades is noindex. Nothing to ask the API.
-  if (IS_KASAT) return [{ url: SITE_URL, lastModified: new Date(), changeFrequency: 'daily', priority: 1.0 }]
+  // Kasat: /oportunidades is noindex. Nothing to ask the API.
+  if (IS_KASAT) {
+    const now = new Date()
+    return [
+      { url: KASAT_ORIGIN, lastModified: now, changeFrequency: 'daily', priority: 1.0 },
+      { url: kasatUrl('/padrones'), lastModified: now, priority: 0.9 },
+      { url: kasatUrl('/barrios'), lastModified: now, changeFrequency: 'daily', priority: 0.7 },
+    ]
+  }
   if (IS_SORA) return soraSitemap()
   if (!IS_TODOMOTOR) return portalSitemap()
 

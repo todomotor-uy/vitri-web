@@ -6,6 +6,18 @@ const KASAT_HIDDEN = [
   { source: '/oportunidades', destination: '/__no-such-page__/oportunidades' },
   { source: '/estimar', destination: '/__no-such-page__/estimar' },
   { source: '/api/kasat/:path*', destination: '/__no-such-page__/api-kasat' },
+  ...[
+    '/padrones',
+    '/padrones/:path*',
+    '/barrios',
+    '/barrios/:path*',
+    '/propiedades',
+    '/propiedades/:path*',
+    '/inmobiliaria/:path*',
+    '/sitemap-padrones-w1.xml',
+    '/sitemap-padrones-w1-:chunk.xml',
+    '/kasat-sitemap-w1/:path*',
+  ].map((source) => ({ source, destination: '/__no-such-page__/kasat' })),
 ]
 
 async function rewritesFor(tenant: TenantId) {
@@ -48,14 +60,23 @@ describe('next.config rewrites', () => {
     })
   })
 
-  it.each(['todomotor-uy', 'nauti-uy'] as TenantId[])(
-    'only rewrites /terminos on %s (no icon or politica rewrite)',
-    async (tenant) => {
-      expect(await rewritesFor(tenant)).toEqual({
-        beforeFiles: [{ source: '/terminos', destination: '/__no-such-page__/terminos' }, ...KASAT_HIDDEN],
-        afterFiles: [],
-        fallback: [],
-      })
-    },
-  )
+  it('only rewrites /terminos on todomotor-uy (no icon or politica rewrite)', async () => {
+    expect(await rewritesFor('todomotor-uy')).toEqual({
+      beforeFiles: [{ source: '/terminos', destination: '/__no-such-page__/terminos' }, ...KASAT_HIDDEN],
+      afterFiles: [],
+      fallback: [],
+    })
+  })
+
+  it('hides TodoMotor’s advertising policy on Nauti too', async () => {
+    expect(await rewritesFor('nauti-uy')).toEqual({
+      beforeFiles: [
+        { source: '/terminos', destination: '/__no-such-page__/terminos' },
+        { source: '/politica-publicitaria', destination: '/__no-such-page__/politica-publicitaria' },
+        ...KASAT_HIDDEN,
+      ],
+      afterFiles: [],
+      fallback: [],
+    })
+  })
 })

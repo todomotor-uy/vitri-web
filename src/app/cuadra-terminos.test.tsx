@@ -150,16 +150,9 @@ describe('next.config /terminos rewrite', () => {
 
   it.each(OTHERS)('sends /terminos to a path with no route on %s, before the filesystem', async (tenant) => {
     const rules = await (await config(tenant)).rewrites!()
-    expect(rules).toEqual({
-      beforeFiles: [
-        { source: '/terminos', destination: '/__no-such-page__/terminos' },
-        // Kasat's pages and route handlers, hidden on every other build.
-        { source: '/oportunidades', destination: '/__no-such-page__/oportunidades' },
-        { source: '/estimar', destination: '/__no-such-page__/estimar' },
-        { source: '/api/kasat/:path*', destination: '/__no-such-page__/api-kasat' },
-      ],
-      afterFiles: [],
-      fallback: [],
+    // The rest of each list is pinned in next-config-rewrites.test.ts.
+    expect(rules).toMatchObject({
+      beforeFiles: expect.arrayContaining([{ source: '/terminos', destination: '/__no-such-page__/terminos' }]),
     })
   })
 
