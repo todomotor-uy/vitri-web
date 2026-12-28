@@ -1,0 +1,1532 @@
+[
+ {
+  "id": 1,
+  "parent_id": null,
+  "kind": "country",
+  "name": "Uruguay",
+  "slug": "uruguay",
+  "country_code": "UY",
+  "path": "uruguay",
+  "display_name": "Uruguay"
+ },
+ {
+  "id": 98,
+  "parent_id": 1,
+  "kind": "admin_area",
+  "name": "Canelones",
+  "slug": "canelones",
+  "country_code": "UY",
+  "path": "uruguay/canelones",
+  "display_name": "Canelones"
+ },
+ {
+  "id": 139,
+  "parent_id": 98,
+  "kind": "city",
+  "name": "Aguas Corrientes",
+  "slug": "aguas-corrientes",
+  "country_code": "UY",
+  "path": "uruguay/canelones/aguas-corrientes",
+  "display_name": "Aguas Corrientes, Canelones"
+ },
+ {
+  "id": 127,
+  "parent_id": 98,
+  "kind": "city",
+  "name": "Araminda",
+  "slug": "araminda",
+  "country_code": "UY",
+  "path": "uruguay/canelones/araminda",
+  "display_name": "Araminda, Canelones"
+ },
+ {
+  "id": 116,
+  "parent_id": 98,
+  "kind": "city",
+  "name": "Atlántida",
+  "slug": "atlantida",
+  "country_code": "UY",
+  "path": "uruguay/canelones/atlantida",
+  "display_name": "Atlántida, Canelones"
+ },
+ {
+  "id": 126,
+  "parent_id": 98,
+  "kind": "city",
+  "name": "Barros Blancos",
+  "slug": "barros-blancos",
+  "country_code": "UY",
+  "path": "uruguay/canelones/barros-blancos",
+  "display_name": "Barros Blancos, Canelones"
+ },
+ {
+  "id": 115,
+  "parent_id": 98,
+  "kind": "city",
+  "name": "Canelones",
+  "slug": "canelones",
+  "country_code": "UY",
+  "path": "uruguay/canelones/canelones",
+  "display_name": "Canelones, Canelones"
+ },
+ {
+  "id": 129,
+  "parent_id": 98,
+  "kind": "city",
+  "name": "Carmel",
+  "slug": "carmel",
+  "country_code": "UY",
+  "path": "uruguay/canelones/carmel",
+  "display_name": "Carmel, Canelones"
+ },
+ {
+  "id": 99,
+  "parent_id": 98,
+  "kind": "city",
+  "name": "Ciudad de la Costa",
+  "slug": "ciudad-de-la-costa",
+  "country_code": "UY",
+  "path": "uruguay/canelones/ciudad-de-la-costa",
+  "display_name": "Ciudad de la Costa, Canelones"
+ },
+ {
+  "id": 103,
+  "parent_id": 99,
+  "kind": "neighborhood",
+  "name": "Barra de Carrasco",
+  "slug": "barra-de-carrasco",
+  "country_code": "UY",
+  "path": "uruguay/canelones/ciudad-de-la-costa/barra-de-carrasco",
+  "display_name": "Barra de Carrasco, Ciudad de la Costa"
+ },
+ {
+  "id": 110,
+  "parent_id": 99,
+  "kind": "neighborhood",
+  "name": "Carrasco Este",
+  "slug": "carrasco-este",
+  "country_code": "UY",
+  "path": "uruguay/canelones/ciudad-de-la-costa/carrasco-este",
+  "display_name": "Carrasco Este, Ciudad de la Costa"
+ },
+ {
+  "id": 107,
+  "parent_id": 99,
+  "kind": "neighborhood",
+  "name": "Colinas de Solymar",
+  "slug": "colinas-de-solymar",
+  "country_code": "UY",
+  "path": "uruguay/canelones/ciudad-de-la-costa/colinas-de-solymar",
+  "display_name": "Colinas de Solymar, Ciudad de la Costa"
+ },
+ {
+  "id": 102,
+  "parent_id": 99,
+  "kind": "neighborhood",
+  "name": "El Pinar",
+  "slug": "el-pinar",
+  "country_code": "UY",
+  "path": "uruguay/canelones/ciudad-de-la-costa/el-pinar",
+  "display_name": "El Pinar, Ciudad de la Costa"
+ },
+ {
+  "id": 101,
+  "parent_id": 99,
+  "kind": "neighborhood",
+  "name": "Lagomar",
+  "slug": "lagomar",
+  "country_code": "UY",
+  "path": "uruguay/canelones/ciudad-de-la-costa/lagomar",
+  "display_name": "Lagomar, Ciudad de la Costa"
+ },
+ {
+  "id": 105,
+  "parent_id": 99,
+  "kind": "neighborhood",
+  "name": "Lomas de Solymar",
+  "slug": "lomas-de-solymar",
+  "country_code": "UY",
+  "path": "uruguay/canelones/ciudad-de-la-costa/lomas-de-solymar",
+  "display_name": "Lomas de Solymar, Ciudad de la Costa"
+ },
+ {
+  "id": 108,
+  "parent_id": 99,
+  "kind": "neighborhood",
+  "name": "Médanos de Solymar",
+  "slug": "medanos-de-solymar",
+  "country_code": "UY",
+  "path": "uruguay/canelones/ciudad-de-la-costa/medanos-de-solymar",
+  "display_name": "Médanos de Solymar, Ciudad de la Costa"
+ },
+ {
+  "id": 112,
+  "parent_id": 99,
+  "kind": "neighborhood",
+  "name": "Parque Carrasco",
+  "slug": "parque-carrasco",
+  "country_code": "UY",
+  "path": "uruguay/canelones/ciudad-de-la-costa/parque-carrasco",
+  "display_name": "Parque Carrasco, Ciudad de la Costa"
+ },
+ {
+  "id": 109,
+  "parent_id": 99,
+  "kind": "neighborhood",
+  "name": "Parque de Solymar",
+  "slug": "parque-de-solymar",
+  "country_code": "UY",
+  "path": "uruguay/canelones/ciudad-de-la-costa/parque-de-solymar",
+  "display_name": "Parque de Solymar, Ciudad de la Costa"
+ },
+ {
+  "id": 111,
+  "parent_id": 99,
+  "kind": "neighborhood",
+  "name": "Parque Miramar",
+  "slug": "parque-miramar",
+  "country_code": "UY",
+  "path": "uruguay/canelones/ciudad-de-la-costa/parque-miramar",
+  "display_name": "Parque Miramar, Ciudad de la Costa"
+ },
+ {
+  "id": 106,
+  "parent_id": 99,
+  "kind": "neighborhood",
+  "name": "San José de Carrasco",
+  "slug": "san-jose-de-carrasco",
+  "country_code": "UY",
+  "path": "uruguay/canelones/ciudad-de-la-costa/san-jose-de-carrasco",
+  "display_name": "San José de Carrasco, Ciudad de la Costa"
+ },
+ {
+  "id": 104,
+  "parent_id": 99,
+  "kind": "neighborhood",
+  "name": "Shangrilá",
+  "slug": "shangrila",
+  "country_code": "UY",
+  "path": "uruguay/canelones/ciudad-de-la-costa/shangrila",
+  "display_name": "Shangrilá, Ciudad de la Costa"
+ },
+ {
+  "id": 100,
+  "parent_id": 99,
+  "kind": "neighborhood",
+  "name": "Solymar",
+  "slug": "solymar",
+  "country_code": "UY",
+  "path": "uruguay/canelones/ciudad-de-la-costa/solymar",
+  "display_name": "Solymar, Ciudad de la Costa"
+ },
+ {
+  "id": 128,
+  "parent_id": 98,
+  "kind": "city",
+  "name": "Cuchilla Alta",
+  "slug": "cuchilla-alta",
+  "country_code": "UY",
+  "path": "uruguay/canelones/cuchilla-alta",
+  "display_name": "Cuchilla Alta, Canelones"
+ },
+ {
+  "id": 133,
+  "parent_id": 98,
+  "kind": "city",
+  "name": "Empalme Olmos",
+  "slug": "empalme-olmos",
+  "country_code": "UY",
+  "path": "uruguay/canelones/empalme-olmos",
+  "display_name": "Empalme Olmos, Canelones"
+ },
+ {
+  "id": 130,
+  "parent_id": 98,
+  "kind": "city",
+  "name": "Haras del Lago",
+  "slug": "haras-del-lago",
+  "country_code": "UY",
+  "path": "uruguay/canelones/haras-del-lago",
+  "display_name": "Haras del Lago, Canelones"
+ },
+ {
+  "id": 118,
+  "parent_id": 98,
+  "kind": "city",
+  "name": "La Floresta",
+  "slug": "la-floresta",
+  "country_code": "UY",
+  "path": "uruguay/canelones/la-floresta",
+  "display_name": "La Floresta, Canelones"
+ },
+ {
+  "id": 114,
+  "parent_id": 98,
+  "kind": "city",
+  "name": "Las Piedras",
+  "slug": "las-piedras",
+  "country_code": "UY",
+  "path": "uruguay/canelones/las-piedras",
+  "display_name": "Las Piedras, Canelones"
+ },
+ {
+  "id": 119,
+  "parent_id": 98,
+  "kind": "city",
+  "name": "Las Toscas",
+  "slug": "las-toscas",
+  "country_code": "UY",
+  "path": "uruguay/canelones/las-toscas",
+  "display_name": "Las Toscas, Canelones"
+ },
+ {
+  "id": 120,
+  "parent_id": 98,
+  "kind": "city",
+  "name": "Neptunia",
+  "slug": "neptunia",
+  "country_code": "UY",
+  "path": "uruguay/canelones/neptunia",
+  "display_name": "Neptunia, Canelones"
+ },
+ {
+  "id": 113,
+  "parent_id": 98,
+  "kind": "city",
+  "name": "Pando",
+  "slug": "pando",
+  "country_code": "UY",
+  "path": "uruguay/canelones/pando",
+  "display_name": "Pando, Canelones"
+ },
+ {
+  "id": 132,
+  "parent_id": 98,
+  "kind": "city",
+  "name": "Parque del Plata",
+  "slug": "parque-del-plata",
+  "country_code": "UY",
+  "path": "uruguay/canelones/parque-del-plata",
+  "display_name": "Parque del Plata, Canelones"
+ },
+ {
+  "id": 117,
+  "parent_id": 98,
+  "kind": "city",
+  "name": "Pinamar",
+  "slug": "pinamar",
+  "country_code": "UY",
+  "path": "uruguay/canelones/pinamar",
+  "display_name": "Pinamar, Canelones"
+ },
+ {
+  "id": 123,
+  "parent_id": 98,
+  "kind": "city",
+  "name": "Progreso",
+  "slug": "progreso",
+  "country_code": "UY",
+  "path": "uruguay/canelones/progreso",
+  "display_name": "Progreso, Canelones"
+ },
+ {
+  "id": 121,
+  "parent_id": 98,
+  "kind": "city",
+  "name": "Salinas",
+  "slug": "salinas",
+  "country_code": "UY",
+  "path": "uruguay/canelones/salinas",
+  "display_name": "Salinas, Canelones"
+ },
+ {
+  "id": 124,
+  "parent_id": 98,
+  "kind": "city",
+  "name": "San Jacinto",
+  "slug": "san-jacinto",
+  "country_code": "UY",
+  "path": "uruguay/canelones/san-jacinto",
+  "display_name": "San Jacinto, Canelones"
+ },
+ {
+  "id": 125,
+  "parent_id": 98,
+  "kind": "city",
+  "name": "San Luis",
+  "slug": "san-luis",
+  "country_code": "UY",
+  "path": "uruguay/canelones/san-luis",
+  "display_name": "San Luis, Canelones"
+ },
+ {
+  "id": 136,
+  "parent_id": 98,
+  "kind": "city",
+  "name": "Santa Lucía",
+  "slug": "santa-lucia",
+  "country_code": "UY",
+  "path": "uruguay/canelones/santa-lucia",
+  "display_name": "Santa Lucía, Canelones"
+ },
+ {
+  "id": 138,
+  "parent_id": 98,
+  "kind": "city",
+  "name": "Santa Rosa",
+  "slug": "santa-rosa",
+  "country_code": "UY",
+  "path": "uruguay/canelones/santa-rosa",
+  "display_name": "Santa Rosa, Canelones"
+ },
+ {
+  "id": 135,
+  "parent_id": 98,
+  "kind": "city",
+  "name": "Sauce",
+  "slug": "sauce",
+  "country_code": "UY",
+  "path": "uruguay/canelones/sauce",
+  "display_name": "Sauce, Canelones"
+ },
+ {
+  "id": 137,
+  "parent_id": 98,
+  "kind": "city",
+  "name": "Tala",
+  "slug": "tala",
+  "country_code": "UY",
+  "path": "uruguay/canelones/tala",
+  "display_name": "Tala, Canelones"
+ },
+ {
+  "id": 134,
+  "parent_id": 98,
+  "kind": "city",
+  "name": "Toledo",
+  "slug": "toledo",
+  "country_code": "UY",
+  "path": "uruguay/canelones/toledo",
+  "display_name": "Toledo, Canelones"
+ },
+ {
+  "id": 122,
+  "parent_id": 98,
+  "kind": "city",
+  "name": "Villa Argentina",
+  "slug": "villa-argentina",
+  "country_code": "UY",
+  "path": "uruguay/canelones/villa-argentina",
+  "display_name": "Villa Argentina, Canelones"
+ },
+ {
+  "id": 131,
+  "parent_id": 98,
+  "kind": "city",
+  "name": "Viñedos de La Tahona",
+  "slug": "vinedos-de-la-tahona",
+  "country_code": "UY",
+  "path": "uruguay/canelones/vinedos-de-la-tahona",
+  "display_name": "Viñedos de La Tahona, Canelones"
+ },
+ {
+  "id": 57,
+  "parent_id": 1,
+  "kind": "admin_area",
+  "name": "Maldonado",
+  "slug": "maldonado",
+  "country_code": "UY",
+  "path": "uruguay/maldonado",
+  "display_name": "Maldonado"
+ },
+ {
+  "id": 90,
+  "parent_id": 57,
+  "kind": "city",
+  "name": "Aiguá",
+  "slug": "aigua",
+  "country_code": "UY",
+  "path": "uruguay/maldonado/aigua",
+  "display_name": "Aiguá, Maldonado"
+ },
+ {
+  "id": 42,
+  "parent_id": 57,
+  "kind": "city",
+  "name": "José Ignacio",
+  "slug": "jose-ignacio",
+  "country_code": "UY",
+  "path": "uruguay/maldonado/jose-ignacio",
+  "display_name": "José Ignacio, Maldonado"
+ },
+ {
+  "id": 38,
+  "parent_id": 57,
+  "kind": "city",
+  "name": "Maldonado",
+  "slug": "maldonado",
+  "country_code": "UY",
+  "path": "uruguay/maldonado/maldonado",
+  "display_name": "Maldonado, Maldonado"
+ },
+ {
+  "id": 151,
+  "parent_id": 38,
+  "kind": "neighborhood",
+  "name": "Bella Vista",
+  "slug": "bella-vista",
+  "country_code": "UY",
+  "path": "uruguay/maldonado/maldonado/bella-vista",
+  "display_name": "Bella Vista, Maldonado"
+ },
+ {
+  "id": 91,
+  "parent_id": 38,
+  "kind": "neighborhood",
+  "name": "Hipódromo",
+  "slug": "hipodromo",
+  "country_code": "UY",
+  "path": "uruguay/maldonado/maldonado/hipodromo",
+  "display_name": "Hipódromo, Maldonado"
+ },
+ {
+  "id": 152,
+  "parent_id": 38,
+  "kind": "neighborhood",
+  "name": "San Francisco",
+  "slug": "san-francisco",
+  "country_code": "UY",
+  "path": "uruguay/maldonado/maldonado/san-francisco",
+  "display_name": "San Francisco, Maldonado"
+ },
+ {
+  "id": 89,
+  "parent_id": 57,
+  "kind": "city",
+  "name": "Pan de Azúcar",
+  "slug": "pan-de-azucar",
+  "country_code": "UY",
+  "path": "uruguay/maldonado/pan-de-azucar",
+  "display_name": "Pan de Azúcar, Maldonado"
+ },
+ {
+  "id": 45,
+  "parent_id": 57,
+  "kind": "city",
+  "name": "Piriápolis",
+  "slug": "piriapolis",
+  "country_code": "UY",
+  "path": "uruguay/maldonado/piriapolis",
+  "display_name": "Piriápolis, Maldonado"
+ },
+ {
+  "id": 96,
+  "parent_id": 45,
+  "kind": "neighborhood",
+  "name": "Playa Grande",
+  "slug": "playa-grande",
+  "country_code": "UY",
+  "path": "uruguay/maldonado/piriapolis/playa-grande",
+  "display_name": "Playa Grande, Piriápolis"
+ },
+ {
+  "id": 97,
+  "parent_id": 45,
+  "kind": "neighborhood",
+  "name": "Playa Hermosa",
+  "slug": "playa-hermosa",
+  "country_code": "UY",
+  "path": "uruguay/maldonado/piriapolis/playa-hermosa",
+  "display_name": "Playa Hermosa, Piriápolis"
+ },
+ {
+  "id": 155,
+  "parent_id": 57,
+  "kind": "city",
+  "name": "Portezuelo",
+  "slug": "portezuelo",
+  "country_code": "UY",
+  "path": "uruguay/maldonado/portezuelo",
+  "display_name": "Portezuelo, Maldonado"
+ },
+ {
+  "id": 43,
+  "parent_id": 57,
+  "kind": "city",
+  "name": "Punta Ballena",
+  "slug": "punta-ballena",
+  "country_code": "UY",
+  "path": "uruguay/maldonado/punta-ballena",
+  "display_name": "Punta Ballena, Maldonado"
+ },
+ {
+  "id": 153,
+  "parent_id": 57,
+  "kind": "city",
+  "name": "Punta Colorada",
+  "slug": "punta-colorada",
+  "country_code": "UY",
+  "path": "uruguay/maldonado/punta-colorada",
+  "display_name": "Punta Colorada, Maldonado"
+ },
+ {
+  "id": 39,
+  "parent_id": 57,
+  "kind": "city",
+  "name": "Punta del Este",
+  "slug": "punta-del-este",
+  "country_code": "UY",
+  "path": "uruguay/maldonado/punta-del-este",
+  "display_name": "Punta del Este, Maldonado"
+ },
+ {
+  "id": 141,
+  "parent_id": 39,
+  "kind": "neighborhood",
+  "name": "Aidy Grill",
+  "slug": "aidy-grill",
+  "country_code": "UY",
+  "path": "uruguay/maldonado/punta-del-este/aidy-grill",
+  "display_name": "Aidy Grill, Punta del Este"
+ },
+ {
+  "id": 149,
+  "parent_id": 39,
+  "kind": "neighborhood",
+  "name": "Beverly Hills",
+  "slug": "beverly-hills",
+  "country_code": "UY",
+  "path": "uruguay/maldonado/punta-del-este/beverly-hills",
+  "display_name": "Beverly Hills, Punta del Este"
+ },
+ {
+  "id": 145,
+  "parent_id": 39,
+  "kind": "neighborhood",
+  "name": "Cantegril",
+  "slug": "cantegril",
+  "country_code": "UY",
+  "path": "uruguay/maldonado/punta-del-este/cantegril",
+  "display_name": "Cantegril, Punta del Este"
+ },
+ {
+  "id": 150,
+  "parent_id": 39,
+  "kind": "neighborhood",
+  "name": "El Golf",
+  "slug": "el-golf",
+  "country_code": "UY",
+  "path": "uruguay/maldonado/punta-del-este/el-golf",
+  "display_name": "El Golf, Punta del Este"
+ },
+ {
+  "id": 146,
+  "parent_id": 39,
+  "kind": "neighborhood",
+  "name": "El Quijote",
+  "slug": "el-quijote",
+  "country_code": "UY",
+  "path": "uruguay/maldonado/punta-del-este/el-quijote",
+  "display_name": "El Quijote, Punta del Este"
+ },
+ {
+  "id": 40,
+  "parent_id": 39,
+  "kind": "neighborhood",
+  "name": "La Barra",
+  "slug": "la-barra",
+  "country_code": "UY",
+  "path": "uruguay/maldonado/punta-del-este/la-barra",
+  "display_name": "La Barra, Punta del Este"
+ },
+ {
+  "id": 148,
+  "parent_id": 39,
+  "kind": "neighborhood",
+  "name": "Las Delicias",
+  "slug": "las-delicias",
+  "country_code": "UY",
+  "path": "uruguay/maldonado/punta-del-este/las-delicias",
+  "display_name": "Las Delicias, Punta del Este"
+ },
+ {
+  "id": 147,
+  "parent_id": 39,
+  "kind": "neighborhood",
+  "name": "Lugano",
+  "slug": "lugano",
+  "country_code": "UY",
+  "path": "uruguay/maldonado/punta-del-este/lugano",
+  "display_name": "Lugano, Punta del Este"
+ },
+ {
+  "id": 41,
+  "parent_id": 39,
+  "kind": "neighborhood",
+  "name": "Manantiales",
+  "slug": "manantiales",
+  "country_code": "UY",
+  "path": "uruguay/maldonado/punta-del-este/manantiales",
+  "display_name": "Manantiales, Punta del Este"
+ },
+ {
+  "id": 144,
+  "parent_id": 39,
+  "kind": "neighborhood",
+  "name": "Montoya",
+  "slug": "montoya",
+  "country_code": "UY",
+  "path": "uruguay/maldonado/punta-del-este/montoya",
+  "display_name": "Montoya, Punta del Este"
+ },
+ {
+  "id": 52,
+  "parent_id": 39,
+  "kind": "neighborhood",
+  "name": "Península",
+  "slug": "peninsula",
+  "country_code": "UY",
+  "path": "uruguay/maldonado/punta-del-este/peninsula",
+  "display_name": "Península, Punta del Este"
+ },
+ {
+  "id": 55,
+  "parent_id": 39,
+  "kind": "neighborhood",
+  "name": "Pinares",
+  "slug": "pinares",
+  "country_code": "UY",
+  "path": "uruguay/maldonado/punta-del-este/pinares",
+  "display_name": "Pinares, Punta del Este"
+ },
+ {
+  "id": 53,
+  "parent_id": 39,
+  "kind": "neighborhood",
+  "name": "Playa Brava",
+  "slug": "playa-brava",
+  "country_code": "UY",
+  "path": "uruguay/maldonado/punta-del-este/playa-brava",
+  "display_name": "Playa Brava, Punta del Este"
+ },
+ {
+  "id": 54,
+  "parent_id": 39,
+  "kind": "neighborhood",
+  "name": "Playa Mansa",
+  "slug": "playa-mansa",
+  "country_code": "UY",
+  "path": "uruguay/maldonado/punta-del-este/playa-mansa",
+  "display_name": "Playa Mansa, Punta del Este"
+ },
+ {
+  "id": 142,
+  "parent_id": 39,
+  "kind": "neighborhood",
+  "name": "Rincón del Indio",
+  "slug": "rincon-del-indio",
+  "country_code": "UY",
+  "path": "uruguay/maldonado/punta-del-este/rincon-del-indio",
+  "display_name": "Rincón del Indio, Punta del Este"
+ },
+ {
+  "id": 140,
+  "parent_id": 39,
+  "kind": "neighborhood",
+  "name": "Roosevelt",
+  "slug": "roosevelt",
+  "country_code": "UY",
+  "path": "uruguay/maldonado/punta-del-este/roosevelt",
+  "display_name": "Roosevelt, Punta del Este"
+ },
+ {
+  "id": 143,
+  "parent_id": 39,
+  "kind": "neighborhood",
+  "name": "San Rafael",
+  "slug": "san-rafael",
+  "country_code": "UY",
+  "path": "uruguay/maldonado/punta-del-este/san-rafael",
+  "display_name": "San Rafael, Punta del Este"
+ },
+ {
+  "id": 154,
+  "parent_id": 57,
+  "kind": "city",
+  "name": "Punta Negra",
+  "slug": "punta-negra",
+  "country_code": "UY",
+  "path": "uruguay/maldonado/punta-negra",
+  "display_name": "Punta Negra, Maldonado"
+ },
+ {
+  "id": 44,
+  "parent_id": 57,
+  "kind": "city",
+  "name": "San Carlos",
+  "slug": "san-carlos",
+  "country_code": "UY",
+  "path": "uruguay/maldonado/san-carlos",
+  "display_name": "San Carlos, Maldonado"
+ },
+ {
+  "id": 94,
+  "parent_id": 44,
+  "kind": "neighborhood",
+  "name": "Barrio Buenos Aires",
+  "slug": "barrio-buenos-aires",
+  "country_code": "UY",
+  "path": "uruguay/maldonado/san-carlos/barrio-buenos-aires",
+  "display_name": "Barrio Buenos Aires, San Carlos"
+ },
+ {
+  "id": 95,
+  "parent_id": 44,
+  "kind": "neighborhood",
+  "name": "El Chorro",
+  "slug": "el-chorro",
+  "country_code": "UY",
+  "path": "uruguay/maldonado/san-carlos/el-chorro",
+  "display_name": "El Chorro, San Carlos"
+ },
+ {
+  "id": 93,
+  "parent_id": 44,
+  "kind": "neighborhood",
+  "name": "El Tesoro",
+  "slug": "el-tesoro",
+  "country_code": "UY",
+  "path": "uruguay/maldonado/san-carlos/el-tesoro",
+  "display_name": "El Tesoro, San Carlos"
+ },
+ {
+  "id": 92,
+  "parent_id": 44,
+  "kind": "neighborhood",
+  "name": "La Capuera",
+  "slug": "la-capuera",
+  "country_code": "UY",
+  "path": "uruguay/maldonado/san-carlos/la-capuera",
+  "display_name": "La Capuera, San Carlos"
+ },
+ {
+  "id": 156,
+  "parent_id": 57,
+  "kind": "city",
+  "name": "Solanas",
+  "slug": "solanas",
+  "country_code": "UY",
+  "path": "uruguay/maldonado/solanas",
+  "display_name": "Solanas, Maldonado"
+ },
+ {
+  "id": 56,
+  "parent_id": 1,
+  "kind": "admin_area",
+  "name": "Montevideo",
+  "slug": "montevideo",
+  "country_code": "UY",
+  "path": "uruguay/montevideo",
+  "display_name": "Montevideo"
+ },
+ {
+  "id": 2,
+  "parent_id": 56,
+  "kind": "city",
+  "name": "Montevideo",
+  "slug": "montevideo",
+  "country_code": "UY",
+  "path": "uruguay/montevideo/montevideo",
+  "display_name": "Montevideo, Montevideo"
+ },
+ {
+  "id": 18,
+  "parent_id": 2,
+  "kind": "neighborhood",
+  "name": "Aguada",
+  "slug": "aguada",
+  "country_code": "UY",
+  "path": "uruguay/montevideo/montevideo/aguada",
+  "display_name": "Aguada, Montevideo"
+ },
+ {
+  "id": 74,
+  "parent_id": 2,
+  "kind": "neighborhood",
+  "name": "Aires Puros",
+  "slug": "aires-puros",
+  "country_code": "UY",
+  "path": "uruguay/montevideo/montevideo/aires-puros",
+  "display_name": "Aires Puros, Montevideo"
+ },
+ {
+  "id": 83,
+  "parent_id": 2,
+  "kind": "neighborhood",
+  "name": "Arroyo Seco",
+  "slug": "arroyo-seco",
+  "country_code": "UY",
+  "path": "uruguay/montevideo/montevideo/arroyo-seco",
+  "display_name": "Arroyo Seco, Montevideo"
+ },
+ {
+  "id": 63,
+  "parent_id": 2,
+  "kind": "neighborhood",
+  "name": "Atahualpa",
+  "slug": "atahualpa",
+  "country_code": "UY",
+  "path": "uruguay/montevideo/montevideo/atahualpa",
+  "display_name": "Atahualpa, Montevideo"
+ },
+ {
+  "id": 59,
+  "parent_id": 2,
+  "kind": "neighborhood",
+  "name": "Barrio Sur",
+  "slug": "barrio-sur",
+  "country_code": "UY",
+  "path": "uruguay/montevideo/montevideo/barrio-sur",
+  "display_name": "Barrio Sur, Montevideo"
+ },
+ {
+  "id": 68,
+  "parent_id": 2,
+  "kind": "neighborhood",
+  "name": "Bella Italia",
+  "slug": "bella-italia",
+  "country_code": "UY",
+  "path": "uruguay/montevideo/montevideo/bella-italia",
+  "display_name": "Bella Italia, Montevideo"
+ },
+ {
+  "id": 84,
+  "parent_id": 2,
+  "kind": "neighborhood",
+  "name": "Bella Vista",
+  "slug": "bella-vista",
+  "country_code": "UY",
+  "path": "uruguay/montevideo/montevideo/bella-vista",
+  "display_name": "Bella Vista, Montevideo"
+ },
+ {
+  "id": 23,
+  "parent_id": 2,
+  "kind": "neighborhood",
+  "name": "Belvedere",
+  "slug": "belvedere",
+  "country_code": "UY",
+  "path": "uruguay/montevideo/montevideo/belvedere",
+  "display_name": "Belvedere, Montevideo"
+ },
+ {
+  "id": 81,
+  "parent_id": 2,
+  "kind": "neighborhood",
+  "name": "Bolívar",
+  "slug": "bolivar",
+  "country_code": "UY",
+  "path": "uruguay/montevideo/montevideo/bolivar",
+  "display_name": "Bolívar, Montevideo"
+ },
+ {
+  "id": 36,
+  "parent_id": 2,
+  "kind": "neighborhood",
+  "name": "Brazo Oriental",
+  "slug": "brazo-oriental",
+  "country_code": "UY",
+  "path": "uruguay/montevideo/montevideo/brazo-oriental",
+  "display_name": "Brazo Oriental, Montevideo"
+ },
+ {
+  "id": 10,
+  "parent_id": 2,
+  "kind": "neighborhood",
+  "name": "Buceo",
+  "slug": "buceo",
+  "country_code": "UY",
+  "path": "uruguay/montevideo/montevideo/buceo",
+  "display_name": "Buceo, Montevideo"
+ },
+ {
+  "id": 64,
+  "parent_id": 2,
+  "kind": "neighborhood",
+  "name": "Capurro",
+  "slug": "capurro",
+  "country_code": "UY",
+  "path": "uruguay/montevideo/montevideo/capurro",
+  "display_name": "Capurro, Montevideo"
+ },
+ {
+  "id": 6,
+  "parent_id": 2,
+  "kind": "neighborhood",
+  "name": "Carrasco",
+  "slug": "carrasco",
+  "country_code": "UY",
+  "path": "uruguay/montevideo/montevideo/carrasco",
+  "display_name": "Carrasco, Montevideo"
+ },
+ {
+  "id": 7,
+  "parent_id": 2,
+  "kind": "neighborhood",
+  "name": "Carrasco Norte",
+  "slug": "carrasco-norte",
+  "country_code": "UY",
+  "path": "uruguay/montevideo/montevideo/carrasco-norte",
+  "display_name": "Carrasco Norte, Montevideo"
+ },
+ {
+  "id": 78,
+  "parent_id": 2,
+  "kind": "neighborhood",
+  "name": "Casabó",
+  "slug": "casabo",
+  "country_code": "UY",
+  "path": "uruguay/montevideo/montevideo/casabo",
+  "display_name": "Casabó, Montevideo"
+ },
+ {
+  "id": 50,
+  "parent_id": 2,
+  "kind": "neighborhood",
+  "name": "Casavalle",
+  "slug": "casavalle",
+  "country_code": "UY",
+  "path": "uruguay/montevideo/montevideo/casavalle",
+  "display_name": "Casavalle, Montevideo"
+ },
+ {
+  "id": 14,
+  "parent_id": 2,
+  "kind": "neighborhood",
+  "name": "Centro",
+  "slug": "centro",
+  "country_code": "UY",
+  "path": "uruguay/montevideo/montevideo/centro",
+  "display_name": "Centro, Montevideo"
+ },
+ {
+  "id": 65,
+  "parent_id": 2,
+  "kind": "neighborhood",
+  "name": "Cerrito de la Victoria",
+  "slug": "cerrito-de-la-victoria",
+  "country_code": "UY",
+  "path": "uruguay/montevideo/montevideo/cerrito-de-la-victoria",
+  "display_name": "Cerrito de la Victoria, Montevideo"
+ },
+ {
+  "id": 25,
+  "parent_id": 2,
+  "kind": "neighborhood",
+  "name": "Cerro",
+  "slug": "cerro",
+  "country_code": "UY",
+  "path": "uruguay/montevideo/montevideo/cerro",
+  "display_name": "Cerro, Montevideo"
+ },
+ {
+  "id": 76,
+  "parent_id": 2,
+  "kind": "neighborhood",
+  "name": "Cerro Norte",
+  "slug": "cerro-norte",
+  "country_code": "UY",
+  "path": "uruguay/montevideo/montevideo/cerro-norte",
+  "display_name": "Cerro Norte, Montevideo"
+ },
+ {
+  "id": 13,
+  "parent_id": 2,
+  "kind": "neighborhood",
+  "name": "Ciudad Vieja",
+  "slug": "ciudad-vieja",
+  "country_code": "UY",
+  "path": "uruguay/montevideo/montevideo/ciudad-vieja",
+  "display_name": "Ciudad Vieja, Montevideo"
+ },
+ {
+  "id": 29,
+  "parent_id": 2,
+  "kind": "neighborhood",
+  "name": "Colón",
+  "slug": "colon",
+  "country_code": "UY",
+  "path": "uruguay/montevideo/montevideo/colon",
+  "display_name": "Colón, Montevideo"
+ },
+ {
+  "id": 73,
+  "parent_id": 2,
+  "kind": "neighborhood",
+  "name": "Conciliación",
+  "slug": "conciliacion",
+  "country_code": "UY",
+  "path": "uruguay/montevideo/montevideo/conciliacion",
+  "display_name": "Conciliación, Montevideo"
+ },
+ {
+  "id": 15,
+  "parent_id": 2,
+  "kind": "neighborhood",
+  "name": "Cordón",
+  "slug": "cordon",
+  "country_code": "UY",
+  "path": "uruguay/montevideo/montevideo/cordon",
+  "display_name": "Cordón, Montevideo"
+ },
+ {
+  "id": 33,
+  "parent_id": 2,
+  "kind": "neighborhood",
+  "name": "Flor de Maroñas",
+  "slug": "flor-de-maronas",
+  "country_code": "UY",
+  "path": "uruguay/montevideo/montevideo/flor-de-maronas",
+  "display_name": "Flor de Maroñas, Montevideo"
+ },
+ {
+  "id": 62,
+  "parent_id": 2,
+  "kind": "neighborhood",
+  "name": "Goes",
+  "slug": "goes",
+  "country_code": "UY",
+  "path": "uruguay/montevideo/montevideo/goes",
+  "display_name": "Goes, Montevideo"
+ },
+ {
+  "id": 49,
+  "parent_id": 2,
+  "kind": "neighborhood",
+  "name": "Golf",
+  "slug": "golf",
+  "country_code": "UY",
+  "path": "uruguay/montevideo/montevideo/golf",
+  "display_name": "Golf, Montevideo"
+ },
+ {
+  "id": 70,
+  "parent_id": 2,
+  "kind": "neighborhood",
+  "name": "Ituzaingó",
+  "slug": "ituzaingo",
+  "country_code": "UY",
+  "path": "uruguay/montevideo/montevideo/ituzaingo",
+  "display_name": "Ituzaingó, Montevideo"
+ },
+ {
+  "id": 34,
+  "parent_id": 2,
+  "kind": "neighborhood",
+  "name": "Jacinto Vera",
+  "slug": "jacinto-vera",
+  "country_code": "UY",
+  "path": "uruguay/montevideo/montevideo/jacinto-vera",
+  "display_name": "Jacinto Vera, Montevideo"
+ },
+ {
+  "id": 20,
+  "parent_id": 2,
+  "kind": "neighborhood",
+  "name": "La Blanqueada",
+  "slug": "la-blanqueada",
+  "country_code": "UY",
+  "path": "uruguay/montevideo/montevideo/la-blanqueada",
+  "display_name": "La Blanqueada, Montevideo"
+ },
+ {
+  "id": 35,
+  "parent_id": 2,
+  "kind": "neighborhood",
+  "name": "La Comercial",
+  "slug": "la-comercial",
+  "country_code": "UY",
+  "path": "uruguay/montevideo/montevideo/la-comercial",
+  "display_name": "La Comercial, Montevideo"
+ },
+ {
+  "id": 82,
+  "parent_id": 2,
+  "kind": "neighborhood",
+  "name": "La Figurita",
+  "slug": "la-figurita",
+  "country_code": "UY",
+  "path": "uruguay/montevideo/montevideo/la-figurita",
+  "display_name": "La Figurita, Montevideo"
+ },
+ {
+  "id": 85,
+  "parent_id": 2,
+  "kind": "neighborhood",
+  "name": "Larrañaga",
+  "slug": "larranaga",
+  "country_code": "UY",
+  "path": "uruguay/montevideo/montevideo/larranaga",
+  "display_name": "Larrañaga, Montevideo"
+ },
+ {
+  "id": 26,
+  "parent_id": 2,
+  "kind": "neighborhood",
+  "name": "La Teja",
+  "slug": "la-teja",
+  "country_code": "UY",
+  "path": "uruguay/montevideo/montevideo/la-teja",
+  "display_name": "La Teja, Montevideo"
+ },
+ {
+  "id": 87,
+  "parent_id": 2,
+  "kind": "neighborhood",
+  "name": "Lavalleja",
+  "slug": "lavalleja",
+  "country_code": "UY",
+  "path": "uruguay/montevideo/montevideo/lavalleja",
+  "display_name": "Lavalleja, Montevideo"
+ },
+ {
+  "id": 71,
+  "parent_id": 2,
+  "kind": "neighborhood",
+  "name": "Lezica",
+  "slug": "lezica",
+  "country_code": "UY",
+  "path": "uruguay/montevideo/montevideo/lezica",
+  "display_name": "Lezica, Montevideo"
+ },
+ {
+  "id": 8,
+  "parent_id": 2,
+  "kind": "neighborhood",
+  "name": "Malvín",
+  "slug": "malvin",
+  "country_code": "UY",
+  "path": "uruguay/montevideo/montevideo/malvin",
+  "display_name": "Malvín, Montevideo"
+ },
+ {
+  "id": 9,
+  "parent_id": 2,
+  "kind": "neighborhood",
+  "name": "Malvín Norte",
+  "slug": "malvin-norte",
+  "country_code": "UY",
+  "path": "uruguay/montevideo/montevideo/malvin-norte",
+  "display_name": "Malvín Norte, Montevideo"
+ },
+ {
+  "id": 66,
+  "parent_id": 2,
+  "kind": "neighborhood",
+  "name": "Manga",
+  "slug": "manga",
+  "country_code": "UY",
+  "path": "uruguay/montevideo/montevideo/manga",
+  "display_name": "Manga, Montevideo"
+ },
+ {
+  "id": 32,
+  "parent_id": 2,
+  "kind": "neighborhood",
+  "name": "Maroñas",
+  "slug": "maronas",
+  "country_code": "UY",
+  "path": "uruguay/montevideo/montevideo/maronas",
+  "display_name": "Maroñas, Montevideo"
+ },
+ {
+  "id": 72,
+  "parent_id": 2,
+  "kind": "neighborhood",
+  "name": "Melilla",
+  "slug": "melilla",
+  "country_code": "UY",
+  "path": "uruguay/montevideo/montevideo/melilla",
+  "display_name": "Melilla, Montevideo"
+ },
+ {
+  "id": 24,
+  "parent_id": 2,
+  "kind": "neighborhood",
+  "name": "Nuevo París",
+  "slug": "nuevo-paris",
+  "country_code": "UY",
+  "path": "uruguay/montevideo/montevideo/nuevo-paris",
+  "display_name": "Nuevo París, Montevideo"
+ },
+ {
+  "id": 60,
+  "parent_id": 2,
+  "kind": "neighborhood",
+  "name": "Palermo",
+  "slug": "palermo",
+  "country_code": "UY",
+  "path": "uruguay/montevideo/montevideo/palermo",
+  "display_name": "Palermo, Montevideo"
+ },
+ {
+  "id": 21,
+  "parent_id": 2,
+  "kind": "neighborhood",
+  "name": "Parque Batlle",
+  "slug": "parque-batlle",
+  "country_code": "UY",
+  "path": "uruguay/montevideo/montevideo/parque-batlle",
+  "display_name": "Parque Batlle, Montevideo"
+ },
+ {
+  "id": 46,
+  "parent_id": 2,
+  "kind": "neighborhood",
+  "name": "Parque Miramar",
+  "slug": "parque-miramar",
+  "country_code": "UY",
+  "path": "uruguay/montevideo/montevideo/parque-miramar",
+  "display_name": "Parque Miramar, Montevideo"
+ },
+ {
+  "id": 11,
+  "parent_id": 2,
+  "kind": "neighborhood",
+  "name": "Parque Rodó",
+  "slug": "parque-rodo",
+  "country_code": "UY",
+  "path": "uruguay/montevideo/montevideo/parque-rodo",
+  "display_name": "Parque Rodó, Montevideo"
+ },
+ {
+  "id": 80,
+  "parent_id": 2,
+  "kind": "neighborhood",
+  "name": "Paso de la Arena",
+  "slug": "paso-de-la-arena",
+  "country_code": "UY",
+  "path": "uruguay/montevideo/montevideo/paso-de-la-arena",
+  "display_name": "Paso de la Arena, Montevideo"
+ },
+ {
+  "id": 88,
+  "parent_id": 2,
+  "kind": "neighborhood",
+  "name": "Paso de las Duranas",
+  "slug": "paso-de-las-duranas",
+  "country_code": "UY",
+  "path": "uruguay/montevideo/montevideo/paso-de-las-duranas",
+  "display_name": "Paso de las Duranas, Montevideo"
+ },
+ {
+  "id": 27,
+  "parent_id": 2,
+  "kind": "neighborhood",
+  "name": "Paso Molino",
+  "slug": "paso-molino",
+  "country_code": "UY",
+  "path": "uruguay/montevideo/montevideo/paso-molino",
+  "display_name": "Paso Molino, Montevideo"
+ },
+ {
+  "id": 30,
+  "parent_id": 2,
+  "kind": "neighborhood",
+  "name": "Peñarol",
+  "slug": "penarol",
+  "country_code": "UY",
+  "path": "uruguay/montevideo/montevideo/penarol",
+  "display_name": "Peñarol, Montevideo"
+ },
+ {
+  "id": 86,
+  "parent_id": 2,
+  "kind": "neighborhood",
+  "name": "Pérez Castellanos",
+  "slug": "perez-castellanos",
+  "country_code": "UY",
+  "path": "uruguay/montevideo/montevideo/perez-castellanos",
+  "display_name": "Pérez Castellanos, Montevideo"
+ },
+ {
+  "id": 31,
+  "parent_id": 2,
+  "kind": "neighborhood",
+  "name": "Piedras Blancas",
+  "slug": "piedras-blancas",
+  "country_code": "UY",
+  "path": "uruguay/montevideo/montevideo/piedras-blancas",
+  "display_name": "Piedras Blancas, Montevideo"
+ },
+ {
+  "id": 3,
+  "parent_id": 2,
+  "kind": "neighborhood",
+  "name": "Pocitos",
+  "slug": "pocitos",
+  "country_code": "UY",
+  "path": "uruguay/montevideo/montevideo/pocitos",
+  "display_name": "Pocitos, Montevideo"
+ },
+ {
+  "id": 17,
+  "parent_id": 2,
+  "kind": "neighborhood",
+  "name": "Prado",
+  "slug": "prado",
+  "country_code": "UY",
+  "path": "uruguay/montevideo/montevideo/prado",
+  "display_name": "Prado, Montevideo"
+ },
+ {
+  "id": 48,
+  "parent_id": 2,
+  "kind": "neighborhood",
+  "name": "Puerto Buceo",
+  "slug": "puerto-buceo",
+  "country_code": "UY",
+  "path": "uruguay/montevideo/montevideo/puerto-buceo",
+  "display_name": "Puerto Buceo, Montevideo"
+ },
+ {
+  "id": 5,
+  "parent_id": 2,
+  "kind": "neighborhood",
+  "name": "Punta Carretas",
+  "slug": "punta-carretas",
+  "country_code": "UY",
+  "path": "uruguay/montevideo/montevideo/punta-carretas",
+  "display_name": "Punta Carretas, Montevideo"
+ },
+ {
+  "id": 69,
+  "parent_id": 2,
+  "kind": "neighborhood",
+  "name": "Punta de Rieles",
+  "slug": "punta-de-rieles",
+  "country_code": "UY",
+  "path": "uruguay/montevideo/montevideo/punta-de-rieles",
+  "display_name": "Punta de Rieles, Montevideo"
+ },
+ {
+  "id": 12,
+  "parent_id": 2,
+  "kind": "neighborhood",
+  "name": "Punta Gorda",
+  "slug": "punta-gorda",
+  "country_code": "UY",
+  "path": "uruguay/montevideo/montevideo/punta-gorda",
+  "display_name": "Punta Gorda, Montevideo"
+ },
+ {
+  "id": 37,
+  "parent_id": 2,
+  "kind": "neighborhood",
+  "name": "Reducto",
+  "slug": "reducto",
+  "country_code": "UY",
+  "path": "uruguay/montevideo/montevideo/reducto",
+  "display_name": "Reducto, Montevideo"
+ },
+ {
+  "id": 79,
+  "parent_id": 2,
+  "kind": "neighborhood",
+  "name": "Santa Catalina",
+  "slug": "santa-catalina",
+  "country_code": "UY",
+  "path": "uruguay/montevideo/montevideo/santa-catalina",
+  "display_name": "Santa Catalina, Montevideo"
+ },
+ {
+  "id": 28,
+  "parent_id": 2,
+  "kind": "neighborhood",
+  "name": "Sayago",
+  "slug": "sayago",
+  "country_code": "UY",
+  "path": "uruguay/montevideo/montevideo/sayago",
+  "display_name": "Sayago, Montevideo"
+ },
+ {
+  "id": 16,
+  "parent_id": 2,
+  "kind": "neighborhood",
+  "name": "Tres Cruces",
+  "slug": "tres-cruces",
+  "country_code": "UY",
+  "path": "uruguay/montevideo/montevideo/tres-cruces",
+  "display_name": "Tres Cruces, Montevideo"
+ },
+ {
+  "id": 75,
+  "parent_id": 2,
+  "kind": "neighborhood",
+  "name": "Tres Ombúes",
+  "slug": "tres-ombues",
+  "country_code": "UY",
+  "path": "uruguay/montevideo/montevideo/tres-ombues",
+  "display_name": "Tres Ombúes, Montevideo"
+ },
+ {
+  "id": 19,
+  "parent_id": 2,
+  "kind": "neighborhood",
+  "name": "Unión",
+  "slug": "union",
+  "country_code": "UY",
+  "path": "uruguay/montevideo/montevideo/union",
+  "display_name": "Unión, Montevideo"
+ },
+ {
+  "id": 47,
+  "parent_id": 2,
+  "kind": "neighborhood",
+  "name": "Villa Biarritz",
+  "slug": "villa-biarritz",
+  "country_code": "UY",
+  "path": "uruguay/montevideo/montevideo/villa-biarritz",
+  "display_name": "Villa Biarritz, Montevideo"
+ },
+ {
+  "id": 77,
+  "parent_id": 2,
+  "kind": "neighborhood",
+  "name": "Villa del Cerro",
+  "slug": "villa-del-cerro",
+  "country_code": "UY",
+  "path": "uruguay/montevideo/montevideo/villa-del-cerro",
+  "display_name": "Villa del Cerro, Montevideo"
+ },
+ {
+  "id": 22,
+  "parent_id": 2,
+  "kind": "neighborhood",
+  "name": "Villa Dolores",
+  "slug": "villa-dolores",
+  "country_code": "UY",
+  "path": "uruguay/montevideo/montevideo/villa-dolores",
+  "display_name": "Villa Dolores, Montevideo"
+ },
+ {
+  "id": 67,
+  "parent_id": 2,
+  "kind": "neighborhood",
+  "name": "Villa Española",
+  "slug": "villa-espanola",
+  "country_code": "UY",
+  "path": "uruguay/montevideo/montevideo/villa-espanola",
+  "display_name": "Villa Española, Montevideo"
+ },
+ {
+  "id": 61,
+  "parent_id": 2,
+  "kind": "neighborhood",
+  "name": "Villa Muñoz",
+  "slug": "villa-munoz",
+  "country_code": "UY",
+  "path": "uruguay/montevideo/montevideo/villa-munoz",
+  "display_name": "Villa Muñoz, Montevideo"
+ }
+]

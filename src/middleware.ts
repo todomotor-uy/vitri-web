@@ -25,7 +25,7 @@ const REDIRECT_MAP = new Map(
 /**
  * Kasat's preview sign-in. A Server Component cannot set a cookie, so it happens
  * here: a request that carries the token gets the HttpOnly cookie that the
- * panels' own requests to /api/kasat/market send back. ?preview_token= is then
+ * browser's own requests to /api/kasat send back. ?preview_token= is then
  * redirected away, valid or not, so it never reaches the rendered page.
  */
 async function kasatPreview(request: NextRequest) {
@@ -55,7 +55,7 @@ async function kasatPreview(request: NextRequest) {
 export async function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl
 
-  if (pathname === '/oportunidades') {
+  if (pathname === '/oportunidades' || pathname === '/estimar') {
     // Other sites fall through to their 404 rewrite.
     return IS_KASAT ? kasatPreview(request) : NextResponse.next()
   }
@@ -83,5 +83,5 @@ export async function middleware(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ['/vehiculo/:path*', '/oportunidades'],
+  matcher: ['/vehiculo/:path*', '/oportunidades', '/estimar'],
 }

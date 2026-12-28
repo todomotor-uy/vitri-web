@@ -262,3 +262,32 @@
 [data-tenant="kasat"] .kst-home p { max-width: 52ch; font-size: var(--text-lg); line-height: 1.65; color: var(--ink-500); }
 [data-tenant="kasat"] .kst-home__cta { font-weight: 600; color: #fff; background: var(--brand-primary); padding: 15px 26px; clip-path: var(--chamfer); }
 [data-tenant="kasat"] .kst-home__cta:hover { color: #fff; background: var(--brand-primary-hover); }
+
+/* ---- /estimar ---- */
+[data-tenant="kasat"] .kst-estimar { max-width: 440px; text-align: left; }
+[data-tenant="kasat"] .kst-estimar__title { font-size: 38px; font-weight: 700; line-height: 1.2; letter-spacing: -0.015em; color: var(--ink-900); margin: 0 0 var(--space-2); }
+[data-tenant="kasat"] .kst-estimar__intro { line-height: 1.5; color: var(--ink-700); margin: 0 0 var(--space-5); }
+[data-tenant="kasat"] .kst-estimar__form { display: flex; flex-direction: column; gap: var(--space-4); }
+[data-tenant="kasat"] .kst-estimar__question { font-size: var(--text-sm); color: var(--ink-700); margin-bottom: var(--space-2); }
+[data-tenant="kasat"] .kst-segmented { display: grid; grid-template-columns: 1fr 1fr; max-width: 280px; border: 1px solid var(--border-strong); border-radius: var(--radius-md); overflow: hidden; }
+[data-tenant="kasat"] .kst-segmented button { height: 40px; margin: 0; border: 0; background: var(--surface); color: var(--ink-800); font-size: var(--text-sm); font-weight: 600; cursor: pointer; }
+[data-tenant="kasat"] .kst-segmented button + button { border-left: 1px solid var(--border-strong); }
+[data-tenant="kasat"] .kst-segmented button[aria-checked="true"] { background: var(--brand-secondary); color: #fff; }
+[data-tenant="kasat"] .kst-more { border-top: 1px solid var(--hairline); padding-top: var(--space-3); }
+[data-tenant="kasat"] .kst-more summary { cursor: pointer; font-size: var(--text-sm); font-weight: 600; color: var(--brand-link); }
+[data-tenant="kasat"] .kst-more__body { display: flex; flex-direction: column; gap: var(--space-4); margin-top: var(--space-4); }
+[data-tenant="kasat"] .kst-estimar__currencies { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+[data-tenant="kasat"] .ds-form-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-4); }
+[data-tenant="kasat"] .ds-form-grid-2 > * { min-width: 0; }
+[data-tenant="kasat"] .kst-estimar__error { font-size: 12px; font-weight: 500; }
+[data-tenant="kasat"] .kst-estimar__error--limited { font-size: var(--text-base); font-weight: 400; }
+[data-tenant="kasat"] .kst-estimar__submit { align-self: flex-start; }
+[data-tenant="kasat"] .kst-estimar__price { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px; font-family: var(--font-display); font-size: var(--text-4xl); font-weight: 700; line-height: 1.2; color: var(--ink-900); margin: 0; }
+[data-tenant="kasat"] .kst-estimar__period { font-family: var(--font-sans); font-size: var(--text-lg); font-weight: 500; color: var(--ink-500); }
+[data-tenant="kasat"] .kst-estimar__note { font-size: var(--text-sm); color: var(--ink-700); margin: var(--space-2) 0 0; }
+@media (max-width: 640px) {
+  [data-tenant="kasat"] .kst-estimar__title { font-size: 26px; }
+}
+@media (max-width: 560px) {
+  [data-tenant="kasat"] .ds-form-grid-2 { grid-template-columns: 1fr; }
+}

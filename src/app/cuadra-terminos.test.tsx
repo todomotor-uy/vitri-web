@@ -153,8 +153,9 @@ describe('next.config /terminos rewrite', () => {
     expect(rules).toEqual({
       beforeFiles: [
         { source: '/terminos', destination: '/__no-such-page__/terminos' },
-        // Kasat's page and route handler, hidden on every other build.
+        // Kasat's pages and route handlers, hidden on every other build.
         { source: '/oportunidades', destination: '/__no-such-page__/oportunidades' },
+        { source: '/estimar', destination: '/__no-such-page__/estimar' },
         { source: '/api/kasat/:path*', destination: '/__no-such-page__/api-kasat' },
       ],
       afterFiles: [],

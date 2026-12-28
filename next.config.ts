@@ -38,7 +38,7 @@ const kasatIconRewrites = [
  * - Cuadra: /politica-publicitaria is TodoMotor's text; Cuadra has none yet.
  * - Sora: both, for the same reasons.
  * - Kasat: both, and /privacidad, whose text describes the other sites.
- * - Not Kasat: /oportunidades and /api/kasat are Kasat's.
+ * - Not Kasat: /oportunidades, /estimar and /api/kasat are Kasat's.
  */
 const notFoundRewrites = IS_CUADRA_BUILD
   ? [{ source: '/politica-publicitaria', destination: '/__no-such-page__/politica-publicitaria' }]
@@ -56,6 +56,7 @@ const kasatOnlyRewrites = IS_KASAT_BUILD
   ? []
   : [
       { source: '/oportunidades', destination: '/__no-such-page__/oportunidades' },
+      { source: '/estimar', destination: '/__no-such-page__/estimar' },
       { source: '/api/kasat/:path*', destination: '/__no-such-page__/api-kasat' },
     ]
 

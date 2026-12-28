@@ -1,9 +1,10 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import type { TenantId } from '@/lib/tenant'
 
-/** Every build but Kasat's hides Kasat's page and route handler. */
+/** Every build but Kasat's hides Kasat's pages and route handlers. */
 const KASAT_HIDDEN = [
   { source: '/oportunidades', destination: '/__no-such-page__/oportunidades' },
+  { source: '/estimar', destination: '/__no-such-page__/estimar' },
   { source: '/api/kasat/:path*', destination: '/__no-such-page__/api-kasat' },
 ]
 
