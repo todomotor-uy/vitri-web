@@ -386,6 +386,9 @@ describe('middleware', () => {
   })
 })
 
+// The one mention of the padrón search, required on this page (Option A SEO).
+const PADRONES_LINK = /¿Conocés el número de padrón\? Consultá sus datos en el buscador|href="\/padrones"/g
+
 describe('copy guardrails', () => {
   // The brackets keep this file from matching itself. No brand typo, no
   // appraisal wording, no fiscal values, no plan prices.
@@ -400,12 +403,13 @@ describe('copy guardrails', () => {
     )
     sources.push(path.join(root, 'lib/kasat/barrios.ts'), path.join(root, 'lib/kasat/zones.json'))
     expect(sources.length).toBeGreaterThanOrEqual(5)
-    expect(sources.filter((f) => BAD.test(readFileSync(f, 'utf8')))).toEqual([])
+    expect(sources.filter((f) => BAD.test(readFileSync(f, 'utf8').replace(PADRONES_LINK, '')))).toEqual([])
   })
 
   it('holds in the rendered form', async () => {
     const { container } = await open()
     const { metadata } = await import('./estimar/page')
-    expect(container.innerHTML + JSON.stringify(metadata)).not.toMatch(BAD)
+    const html = container.innerHTML.replace(PADRONES_LINK, '')
+    expect(html + JSON.stringify(metadata)).not.toMatch(BAD)
   })
 })

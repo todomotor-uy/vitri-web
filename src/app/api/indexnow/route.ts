@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server'
 import { submitToIndexNow, submitBlogPosts } from '@/lib/indexnow'
 import { absoluteUrl } from '@/lib/site'
+import { apiKeyMatches, unauthorized } from '@/lib/api-key'
 
 /**
  * Call this right after publishing so search engines are notified instead of
@@ -14,17 +15,9 @@ import { absoluteUrl } from '@/lib/site'
  * Accepts `slugs` (blog articles) and/or `urls` (any path or absolute URL).
  */
 export async function POST(request: Request) {
-  const validSecret = process.env.INDEXNOW_TRIGGER_SECRET
-
-  if (!validSecret) {
-    return NextResponse.json({ error: 'Server misconfiguration' }, { status: 500 })
-  }
-
   // Authenticated because an open endpoint would let anyone burn through the
   // rate limit on our key and get it throttled.
-  if (request.headers.get('x-api-key') !== validSecret) {
-    return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
-  }
+  if (!apiKeyMatches(request, process.env.INDEXNOW_TRIGGER_SECRET)) return unauthorized()
 
   let body: { slugs?: unknown; urls?: unknown }
   try {

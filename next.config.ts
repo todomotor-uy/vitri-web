@@ -3,6 +3,7 @@ import type { NextConfig } from "next";
 const IS_CUADRA_BUILD = process.env.NEXT_PUBLIC_TENANT?.trim() === 'cuadra-uy'
 const IS_SORA_BUILD = process.env.NEXT_PUBLIC_TENANT?.trim() === 'sora-uy'
 const IS_KASAT_BUILD = process.env.NEXT_PUBLIC_TENANT?.trim() === 'kasat-uy'
+const IS_NAUTI_BUILD = process.env.NEXT_PUBLIC_TENANT?.trim() === 'nauti-uy'
 
 /**
  * Cuadra only: the root app/favicon.ico and app/icon.svg are TodoMotor's, and
@@ -36,15 +37,16 @@ const kasatIconRewrites = [
  *
  * - Not Cuadra: /terminos is Cuadra's page.
  * - Cuadra: /politica-publicitaria is TodoMotor's text; Cuadra has none yet.
+ * - Nauti: /terminos, and /politica-publicitaria for the same reason.
  * - Sora: both, for the same reasons.
  * - Kasat: both, and /privacidad, whose text describes the other sites.
- * - Not Kasat: /oportunidades, /estimar and /api/kasat are Kasat's.
+ * - Not Kasat: Kasat's pages, its sitemaps and /api/kasat.
  */
 const notFoundRewrites = IS_CUADRA_BUILD
   ? [{ source: '/politica-publicitaria', destination: '/__no-such-page__/politica-publicitaria' }]
   : [
       { source: '/terminos', destination: '/__no-such-page__/terminos' },
-      ...(IS_SORA_BUILD || IS_KASAT_BUILD
+      ...(IS_NAUTI_BUILD || IS_SORA_BUILD || IS_KASAT_BUILD
         ? [{ source: '/politica-publicitaria', destination: '/__no-such-page__/politica-publicitaria' }]
         : []),
       ...(IS_KASAT_BUILD
@@ -58,7 +60,16 @@ const kasatOnlyRewrites = IS_KASAT_BUILD
       { source: '/oportunidades', destination: '/__no-such-page__/oportunidades' },
       { source: '/estimar', destination: '/__no-such-page__/estimar' },
       { source: '/api/kasat/:path*', destination: '/__no-such-page__/api-kasat' },
+      ...[
+        '/padrones', '/padrones/:path*', '/barrios', '/barrios/:path*', '/propiedades', '/propiedades/:path*',
+        '/inmobiliaria/:path*', '/sitemap-padrones-w1.xml', '/sitemap-padrones-w1-:chunk.xml', '/kasat-sitemap-w1/:path*',
+      ].map((source) => ({ source, destination: '/__no-such-page__/kasat' })),
     ]
+
+/** A route segment cannot be partly dynamic, so the numbered sitemaps have their own path. */
+const kasatSitemapRewrites = IS_KASAT_BUILD
+  ? [{ source: '/sitemap-padrones-w1-:chunk.xml', destination: '/kasat-sitemap-w1/:chunk' }]
+  : []
 
 /**
  * One rewrites() for every build: the per-tenant lists are concatenated here,
@@ -70,6 +81,7 @@ const beforeFilesRewrites = [
   ...(IS_KASAT_BUILD ? kasatIconRewrites : []),
   ...notFoundRewrites,
   ...kasatOnlyRewrites,
+  ...kasatSitemapRewrites,
 ]
 
 /** Sent on every response. No CSP yet. */
@@ -83,8 +95,18 @@ const securityHeaders = [
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
+  // Kasat's crawlable pages need title, description and canonical in the <head>
+  // of the first response for every client, not streamed in after it.
+  ...(IS_KASAT_BUILD ? { htmlLimitedBots: /.*/ } : {}),
   async headers() {
-    return [{ source: '/:path*', headers: securityHeaders }]
+    return [
+      { source: '/:path*', headers: securityHeaders },
+      // Before cutover every ficha is noindex in its header too. Afterwards it
+      // depends on the padrón, which only the page's meta tag can tell.
+      ...(IS_KASAT_BUILD && process.env.NEXT_PUBLIC_INDEXABLE !== '1'
+        ? [{ source: '/padrones/montevideo/:padron', headers: [{ key: 'X-Robots-Tag', value: 'noindex, follow' }] }]
+        : []),
+    ]
   },
   async rewrites() {
     return { beforeFiles: beforeFilesRewrites, afterFiles: [], fallback: [] }

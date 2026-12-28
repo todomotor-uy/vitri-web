@@ -1,0 +1,151 @@
+{
+ "examples": [
+  {
+   "padron": 2,
+   "barrio": "Cordón",
+   "primary_address": "MIGUELETE 1420",
+   "title": "Padrón 2 Montevideo — Miguelete 1420, Cordón | Kasat",
+   "length": 52,
+   "step": 1
+  },
+  {
+   "padron": 3,
+   "barrio": "Cordón",
+   "primary_address": "MIGUELETE 1428",
+   "title": "Padrón 3 Montevideo — Miguelete 1428, Cordón | Kasat",
+   "length": 52,
+   "step": 1
+  },
+  {
+   "padron": 4,
+   "barrio": "Cordón",
+   "primary_address": "MIGUELETE 1436",
+   "title": "Padrón 4 Montevideo — Miguelete 1436, Cordón | Kasat",
+   "length": 52,
+   "step": 1
+  },
+  {
+   "padron": 122,
+   "barrio": "Cordón",
+   "primary_address": "DR JAVIER BARRIOS AMORIN 1664",
+   "title": "Padrón 122 Montevideo — Dr Javier Barrios Amorin 1664 | Kasat",
+   "length": 61,
+   "step": 2
+  },
+  {
+   "padron": 175,
+   "barrio": "Cordón",
+   "primary_address": "DR JAVIER BARRIOS AMORIN 1608",
+   "title": "Padrón 175 Montevideo — Dr Javier Barrios Amorin 1608 | Kasat",
+   "length": 61,
+   "step": 2
+  },
+  {
+   "padron": 176,
+   "barrio": "Cordón",
+   "primary_address": "DR JAVIER BARRIOS AMORIN 1610",
+   "title": "Padrón 176 Montevideo — Dr Javier Barrios Amorin 1610 | Kasat",
+   "length": 61,
+   "step": 2
+  },
+  {
+   "padron": 7092,
+   "barrio": "Centro",
+   "primary_address": "AV LIB BRIG GRAL LAVALLEJA 1680 BIS",
+   "title": "Padrón 7092 Montevideo (Centro) — Datos, permisos y m² | Kasat",
+   "length": 62,
+   "step": 3
+  },
+  {
+   "padron": 8323,
+   "barrio": "Centro",
+   "primary_address": "CIRCUNVALACION DR ENRIQUE TARIGO 1124",
+   "title": "Padrón 8323 Montevideo (Centro) — Datos, permisos y m² | Kasat",
+   "length": 62,
+   "step": 3
+  },
+  {
+   "padron": 8329,
+   "barrio": "Centro",
+   "primary_address": "CIRCUNVALACION DR ENRIQUE TARIGO 1164",
+   "title": "Padrón 8329 Montevideo (Centro) — Datos, permisos y m² | Kasat",
+   "length": 62,
+   "step": 3
+  },
+  {
+   "padron": 20397,
+   "barrio": "Parque Batlle",
+   "primary_address": "AV DR LUIS ALBERTO DE HERRERA 1919",
+   "title": "Padrón 20397 Montevideo (Parque Batlle) | Kasat",
+   "length": 47,
+   "step": 4
+  },
+  {
+   "padron": 26427,
+   "barrio": "Parque Batlle",
+   "primary_address": "AV DR LUIS ALBERTO DE HERRERA 2011",
+   "title": "Padrón 26427 Montevideo (Parque Batlle) | Kasat",
+   "length": 47,
+   "step": 4
+  },
+  {
+   "padron": 26479,
+   "barrio": "Parque Batlle",
+   "primary_address": "AV DR LUIS ALBERTO DE HERRERA 2030",
+   "title": "Padrón 26479 Montevideo (Parque Batlle) | Kasat",
+   "length": 47,
+   "step": 4
+  },
+  {
+   "padron": 10612,
+   "barrio": "Parque Batlle",
+   "primary_address": "ABALOS 3151",
+   "title": "Padrón 10612 Montevideo — Abalos 3151, Parque Batlle | Kasat",
+   "length": 60,
+   "step": 1
+  },
+  {
+   "padron": 24813,
+   "barrio": "Parque Batlle",
+   "primary_address": "CAIROLI 2074",
+   "title": "Padrón 24813 Montevideo — Cairoli 2074, Parque Batlle | Kasat",
+   "length": 61,
+   "step": 1
+  },
+  {
+   "padron": 25915,
+   "barrio": "Parque Batlle",
+   "primary_address": "CAVOUR 3178",
+   "title": "Padrón 25915 Montevideo — Cavour 3178, Parque Batlle | Kasat",
+   "length": 60,
+   "step": 1
+  }
+ ],
+ "without_address": [
+  {
+   "padron": 102936,
+   "barrio": "Pocitos",
+   "regime": "CO"
+  },
+  {
+   "padron": 174112,
+   "barrio": "Pocitos",
+   "regime": "PH"
+  },
+  {
+   "padron": 174114,
+   "barrio": "Pocitos",
+   "regime": "PH"
+  },
+  {
+   "padron": 177893,
+   "barrio": "Punta Carretas",
+   "regime": "PH"
+  },
+  {
+   "padron": 187503,
+   "barrio": "Parque Batlle",
+   "regime": "CO"
+  }
+ ]
+}

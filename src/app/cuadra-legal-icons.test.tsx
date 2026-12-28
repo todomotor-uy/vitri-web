@@ -39,14 +39,14 @@ afterEach(() => {
 })
 
 describe('/politica-publicitaria', () => {
-  it('is not found on Cuadra', async () => {
-    await as('cuadra-uy')
+  it.each(['cuadra-uy', 'nauti-uy'] as TenantId[])('is not found on %s', async (tenant) => {
+    await as(tenant)
     const { default: Page } = await import('./politica-publicitaria/page')
     expect(() => Page()).toThrow('NEXT_NOT_FOUND')
   })
 
-  it.each(['todomotor-uy', 'nauti-uy'] as TenantId[])('still renders on %s', async (tenant) => {
-    await as(tenant)
+  it('still renders on todomotor-uy', async () => {
+    await as('todomotor-uy')
     const { default: Page } = await import('./politica-publicitaria/page')
     const html = renderToStaticMarkup(Page())
     expect(html).toContain('Política publicitaria')
@@ -66,7 +66,13 @@ describe('/privacidad', () => {
     const off = await page(tenant)
     expect(off).toContain('para guardar vehículos, publicar un clasificado o')
     expect(off).toContain('respuestas que diste en la guía de')
-    expect(off).toContain('href="/politica-publicitaria"')
+    // Only TodoMotor has that page; Cardinal Sur neither links to it nor names TodoMotor.
+    if (tenant === 'todomotor-uy') expect(off).toContain('href="/politica-publicitaria"')
+    else {
+      expect(off).not.toContain('politica-publicitaria')
+      expect(off).not.toMatch(/todomotor/i)
+      expect(off).toContain('cargan si aceptaste las cookies.')
+    }
     expect(off).toContain('Los clasificados vencen a los 30 días y se')
     expect(off).not.toContain('perfil de artista')
     // The flag is Cuadra's: it must not change another site's page.
