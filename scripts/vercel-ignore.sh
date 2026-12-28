@@ -37,7 +37,7 @@ TODOMOTOR_ONLY='^(src/app/(vehiculo|vehiculos|marcas|compare|guia-de-compra|guar
 # Paths that only matter to Kasat. Deliberately not part of any other site's
 # OTHER_ONLY below: their decisions stay what they were before Kasat existed, so
 # they still build on a Kasat-only change.
-KASAT_ONLY='^(src/app/components/kasat/|src/app/styles/kasat\.css$|src/app/oportunidades/|src/app/api/kasat/|src/lib/kasat/|public/brand/kasat)'
+KASAT_ONLY='^(src/app/components/kasat/|src/app/styles/kasat\.css$|src/app/oportunidades/|src/app/estimar/|src/app/api/kasat/|src/lib/kasat/|public/brand/kasat)'
 # Sora's own files, used only to let Kasat skip them.
 SORA_ONLY='^(src/app/components/sora/|src/app/styles/sora\.css$|public/brand/sora-)'
 # The super admin panel: its own app, its own project.

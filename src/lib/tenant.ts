@@ -633,8 +633,8 @@ const SORA: SiteConfig = {
 }
 
 /**
- * Kasat: real estate. Step 1 is a preview shell with one section,
- * /oportunidades, served from its own components (components/kasat/) and data
+ * Kasat: real estate. A preview shell with two sections, /oportunidades and
+ * /estimar, served from its own components (components/kasat/) and data
  * layer (lib/kasat/). It runs none of the portal's modules, so most of `copy`
  * below is never shown; it is filled in because SiteConfig requires it.
  */
@@ -650,7 +650,10 @@ const KASAT: SiteConfig = {
   defaultUrl: process.env.NEXT_PUBLIC_SITE_URL || 'https://kasat.uy',
   contactEmail: 'hola@kasat.uy',
   logo: ['kasat', ''],
-  nav: [{ href: '/oportunidades', label: 'Oportunidades' }],
+  nav: [
+    { href: '/oportunidades', label: 'Oportunidades' },
+    { href: '/estimar', label: 'Estimar precio' },
+  ],
   features: {
     catalog: false, guide: false, compare: false, saved: false, dealerships: false, ads: false, events: false,
     openStorefrontApply: false, instagram: false,

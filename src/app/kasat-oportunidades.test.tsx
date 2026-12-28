@@ -280,7 +280,6 @@ describe('preview gate', () => {
   it.each([
     ['X-Kasat-Preview-Token', '', { 'x-kasat-preview-token': TOKEN }],
     ['Authorization: Bearer', '', { authorization: `Bearer ${TOKEN}` }],
-    ['?preview_token=', `&preview_token=${TOKEN}`, {}],
   ] as typeof wrong)('opens with %s, without reflecting the token', async (_, query, headers) => {
     vi.stubEnv('KASAT_PREVIEW_TOKEN', TOKEN)
     expect((await call(query, headers)).status).toBe(200)
@@ -302,6 +301,18 @@ describe('preview gate', () => {
       expect(container.innerHTML).not.toContain(TOKEN)
       cleanup()
     }
+  })
+
+  it('takes ?preview_token= on the page, but not on the market route', async () => {
+    vi.stubEnv('KASAT_PREVIEW_TOKEN', TOKEN)
+    for (const path of PATHS) {
+      const res = await call(`&preview_token=${TOKEN}`, {}, path)
+      expect(res.status).toBe(401)
+      expect(res.headers.get('cache-control')).toBe('no-store')
+    }
+    expect(api).not.toHaveBeenCalled()
+    await open({ preview_token: TOKEN, vista: 'muestra' })
+    screen.getByRole('navigation')
   })
 
   it('never sends the token with the public teaser', async () => {

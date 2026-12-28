@@ -34,7 +34,10 @@ describe('kasat-uy', () => {
   it('switches no module on without an answer from the API', async () => {
     const { settings } = await load({ NEXT_PUBLIC_TENANT: 'kasat-uy' })
     expect(settings.FALLBACK_SETTINGS.modules).toEqual([])
-    expect(settings.siteNav(settings.FALLBACK_SETTINGS)).toEqual([{ href: '/oportunidades', label: 'Oportunidades' }])
+    expect(settings.siteNav(settings.FALLBACK_SETTINGS)).toEqual([
+      { href: '/oportunidades', label: 'Oportunidades' },
+      { href: '/estimar', label: 'Estimar precio' },
+    ])
   })
 
   it.each(['todomotor-uy', 'nauti-uy', 'cuadra-uy', 'sora-uy'])('is not %s', async (id) => {
@@ -61,11 +64,12 @@ describe('kasat-uy', () => {
       return all.beforeFiles.map((r) => r.source)
     }
     for (const id of ['todomotor-uy', 'nauti-uy', 'cuadra-uy', 'sora-uy']) {
-      expect(await rewrites(id)).toEqual(expect.arrayContaining(['/oportunidades', '/api/kasat/:path*']))
+      expect(await rewrites(id)).toEqual(expect.arrayContaining(['/oportunidades', '/estimar', '/api/kasat/:path*']))
     }
     const kasat = await rewrites('kasat-uy')
     expect(kasat).toEqual(expect.arrayContaining(['/terminos', '/privacidad', '/politica-publicitaria']))
     expect(kasat).not.toContain('/oportunidades')
+    expect(kasat).not.toContain('/estimar')
   })
 })
 
@@ -77,6 +81,7 @@ describe('copy guardrails', () => {
     'src/lib/kasat',
     'src/app/components/kasat',
     'src/app/oportunidades',
+    'src/app/estimar',
     'src/app/api/kasat',
     'src/app/styles/kasat.css',
     'src/lib/tenant.ts',

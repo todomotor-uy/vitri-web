@@ -1,7 +1,8 @@
 /**
  * What the Kasat panels in the browser read. The browser cannot call vitri-api
  * from the preview's domain, so the server does it (or answers from the bundled
- * snapshot). GET only, and only with the preview token or its cookie. Other
+ * snapshot). GET only, and only with the preview token in a header or its
+ * cookie, never in the query string. Other
  * sites 404 here (next.config rewrites it away).
  */
 import { NextResponse, type NextRequest } from 'next/server'
@@ -16,9 +17,7 @@ const unauthorized = () => NextResponse.json({ error: 'Unauthorized' }, { status
 
 export async function GET(request: NextRequest, { params }: { params: Promise<{ path: string[] }> }) {
   if (!IS_KASAT) return notFound()
-  if (!(await isPreviewAuthorized(request.headers, request.nextUrl.searchParams.get(PREVIEW_QUERY_PARAM)))) {
-    return unauthorized()
-  }
+  if (!(await isPreviewAuthorized(request.headers))) return unauthorized()
   const path = (await params).path.join('/')
   const query = new URLSearchParams(request.nextUrl.searchParams)
   const view = query.get('view') === 'admin' ? 'admin' : 'registered'
