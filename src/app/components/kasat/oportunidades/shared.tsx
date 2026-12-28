@@ -1,5 +1,3 @@
-import type { DataSource } from '@/lib/kasat/types'
-
 export const H1 = 'Oportunidades de mercado'
 
 // Kasat's legal notice (seo/routes.json). Draft: it still needs legal review.
@@ -12,10 +10,4 @@ export function LegalNote() {
       <strong>Aviso legal.</strong> {LEGAL_NOTICE}
     </p>
   )
-}
-
-/** Shown while what is on screen comes from the bundled snapshots. */
-export function SnapshotBanner({ source }: { source: DataSource }) {
-  if (source !== 'fixture') return null
-  return <p className="kst-banner">Vista previa Step 1 · snapshot de solo lectura (2026-12-27)</p>
 }

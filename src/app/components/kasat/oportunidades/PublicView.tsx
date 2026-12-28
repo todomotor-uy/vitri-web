@@ -1,6 +1,6 @@
 import { bedroomsLabel, discountBelowLabel, formatSelectionDate, money, opportunityBadgeText, propTypeLabel } from '@/lib/kasat/format'
 import type { PublicOpportunity, Sourced, PublicOpportunities } from '@/lib/kasat/types'
-import { H1, LegalNote, SnapshotBanner } from './shared'
+import { H1, LegalNote } from './shared'
 import { Badge, Button, Card } from './ui'
 
 function Item({ o }: { o: PublicOpportunity }) {
@@ -47,7 +47,6 @@ export default function PublicView({ teaser }: { teaser: Sourced<PublicOpportuni
   const { as_of, items } = teaser.data
   return (
     <div className="kst-container">
-      <SnapshotBanner source={teaser.source} />
       <h1 className="kst-h1">{H1}</h1>
       <p className="kst-lead">
         Cada día seleccionamos un puñado de propiedades publicadas por debajo de su valor estimado.

@@ -4,7 +4,7 @@ import { useState } from 'react'
 import { discountBelowLabel, httpUrl, money, opportunityBadgeText, propTypeLabel } from '@/lib/kasat/format'
 import { REGISTERED_PAGE_SIZE } from '@/lib/kasat/panel'
 import type { MarketList, MarketOpportunity, Sourced } from '@/lib/kasat/types'
-import { H1, LegalNote, SnapshotBanner } from './shared'
+import { H1, LegalNote } from './shared'
 import { Badge, Button, Card } from './ui'
 import { useGet } from './useGet'
 
@@ -68,7 +68,6 @@ export default function RegisteredView({ initial }: { initial: Sourced<MarketLis
 
   return (
     <div className="kst-container">
-      <SnapshotBanner source={current?.source ?? initial.source} />
       <h1 className="kst-h1">{H1}</h1>
       <p className="kst-lead">Todas las propiedades del último análisis publicadas por debajo de su valor estimado.</p>
 

@@ -11,11 +11,18 @@ vi.mock('next/navigation', () => ({
   },
 }))
 
+/** What the page's headers() sees, and what the browser sends with its own requests. */
+let pageHeaders = new Headers()
+let browserHeaders: Record<string, string> = {}
+vi.mock('next/headers', () => ({ headers: async () => pageHeaders }))
+
+const TOKEN = 'test-preview-token'
+const EMPTY = 'Todavía no hay oportunidades seleccionadas para hoy.'
+
 const WHITELIST = [
   'operation', 'property_type', 'zone', 'department', 'area_covered_m2', 'bedrooms',
   'currency', 'asking_price', 'estimated_price', 'discount_pct', 'level', 'url',
 ]
-const BANNER = 'Vista previa Step 1 · snapshot de solo lectura (2026-12-27)'
 
 const unknownTenant = () => Response.json({ error: 'Unknown tenant: kasat-uy' }, { status: 400 })
 const api = vi.fn<(url: string, init?: RequestInit) => Promise<Response>>()
@@ -24,7 +31,7 @@ const api = vi.fn<(url: string, init?: RequestInit) => Promise<Response>>()
 async function fakeFetch(url: string, init?: RequestInit): Promise<Response> {
   if (!url.startsWith('/api/kasat/')) return api(url, init)
   const { GET } = await import('./api/kasat/market/[...path]/route')
-  const request = new NextRequest(`http://localhost${url}`)
+  const request = new NextRequest(`http://localhost${url}`, { headers: browserHeaders })
   const segments = request.nextUrl.pathname.replace('/api/kasat/market/', '').split('/')
   return GET(request, { params: Promise.resolve({ path: segments }) })
 }
@@ -33,6 +40,9 @@ beforeEach(() => {
   vi.stubEnv('NEXT_PUBLIC_TENANT', 'kasat-uy')
   vi.stubEnv('NEXT_PUBLIC_API_URL', 'http://api.test')
   vi.resetModules()
+  vi.stubEnv('KASAT_PREVIEW_TOKEN', '')
+  pageHeaders = new Headers()
+  browserHeaders = {}
   api.mockReset()
   api.mockImplementation(async () => unknownTenant())
   vi.stubGlobal('fetch', vi.fn(fakeFetch))
@@ -49,10 +59,20 @@ async function open(searchParams: Record<string, string> = {}) {
   return render(await Page({ searchParams: Promise.resolve(searchParams) }))
 }
 
+/** Configure the token and arrive as a browser that already has the preview cookie. */
+async function signIn() {
+  vi.stubEnv('KASAT_PREVIEW_TOKEN', TOKEN)
+  const { PREVIEW_COOKIE, previewCookieValue } = await import('@/lib/kasat/previewAuth')
+  const cookie = `${PREVIEW_COOKIE}=${previewCookieValue()}`
+  pageHeaders = new Headers({ cookie })
+  browserHeaders = { cookie }
+}
+
 describe('other sites', () => {
   it.each(['todomotor-uy', 'nauti-uy', 'cuadra-uy', 'sora-uy'])('%s gets a 404 and nothing is fetched', async (id) => {
     vi.stubEnv('NEXT_PUBLIC_TENANT', id)
     vi.resetModules()
+    await signIn()
     await expect(open()).rejects.toThrow(NOT_FOUND)
     expect((await fakeFetch('/api/kasat/market/opportunities')).status).toBe(404)
     expect(api).not.toHaveBeenCalled()
@@ -138,13 +158,13 @@ describe('data', () => {
 describe('views', () => {
   const LABELS = ['Pública (vacía — estado real hoy)', 'Pública (muestra 4 picks)', 'Registrado', 'Admin / VIP']
   const current = () => screen.getByRole('link', { current: 'page' }).textContent
+  beforeEach(signIn)
 
   it('defaults to the empty public state', async () => {
     await open({ vista: 'nope' })
     expect(LABELS.map((name) => screen.getByRole('link', { name }))).toHaveLength(4)
     expect(current()).toBe(LABELS[0])
-    screen.getByText('Todavía no hay oportunidades seleccionadas para hoy.')
-    screen.getByText(BANNER)
+    screen.getByText(EMPTY)
     screen.getByRole('button', { name: 'Crear cuenta' })
     expect(screen.getByRole('note').textContent).toContain('Kasat no es parte de la publicación original')
     // The public view never asks for the list.
@@ -190,5 +210,148 @@ describe('views', () => {
     await open({ vista: 'admin', fuertes: '0' })
     screen.getByText('25 oportunidades — página 1 de 1')
     screen.getByRole('button', { name: 'Limpiar filtros' })
+  })
+})
+
+describe('preview gate', () => {
+  const PATHS = ['opportunities', 'opportunities/departments', 'opportunities/localities', 'opportunities/scope']
+  const call = async (query = '', headers: Record<string, string> = {}, path = 'opportunities') => {
+    const { GET } = await import('./api/kasat/market/[...path]/route')
+    const request = new NextRequest(`http://localhost/api/kasat/market/${path}?view=admin${query}`, { headers })
+    return GET(request, { params: Promise.resolve({ path: path.split('/') }) })
+  }
+
+  async function expectShut(query: string, headers: Record<string, string>) {
+    api.mockClear()
+    for (const path of PATHS) {
+      const res = await call(query, headers, path)
+      expect(res.status).toBe(401)
+      expect(res.headers.get('cache-control')).toBe('no-store')
+      expect(await res.json()).toEqual({ error: 'Unauthorized' })
+    }
+    expect(api).not.toHaveBeenCalled()
+
+    pageHeaders = new Headers(headers)
+    const params = Object.fromEntries(new URLSearchParams(query))
+    for (const vista of ['admin', 'registrado', 'muestra']) {
+      const { container } = await open({ ...params, vista, fuertes: '0' })
+      screen.getByText(EMPTY)
+      expect(screen.queryByRole('navigation')).toBeNull()
+      expect(screen.queryAllByRole('link')).toEqual([])
+      expect(container.querySelectorAll('h2.kst-item__title')).toHaveLength(1) // the sign-up card only
+      expect(container.innerHTML).not.toMatch(/infocasas|ai_reason|Punta Gorda|Ciudad Vieja|preview_token|Vista previa Step 1|snapshot de solo lectura/i)
+      cleanup()
+    }
+    expect(new Set(api.mock.calls.map(([url]) => url))).toEqual(new Set(['http://api.test/api/kasat/public/opportunities']))
+  }
+
+  const wrong: [string, string, Record<string, string>][] = [
+    ['no token', '', {}],
+    ['an empty token', '&preview_token=', { 'x-kasat-preview-token': '', authorization: 'Bearer ' }],
+    ['a wrong query token', '&preview_token=nope', {}],
+    ['a wrong header', '', { 'x-kasat-preview-token': `${TOKEN}x` }],
+    ['a wrong bearer', '', { authorization: 'Bearer nope' }],
+    ['the raw token as cookie', '', { cookie: `kasat_preview=${TOKEN}` }],
+    ['a forged cookie', '', { cookie: 'kasat_preview=nope' }],
+  ]
+
+  it.each(wrong)('stays shut with %s', async (_, query, headers) => {
+    vi.stubEnv('KASAT_PREVIEW_TOKEN', TOKEN)
+    await expectShut(query, headers)
+  })
+
+  it.each([
+    ...wrong,
+    ['the right-looking token', `&preview_token=${TOKEN}`, { 'x-kasat-preview-token': TOKEN, authorization: `Bearer ${TOKEN}` }],
+  ] as typeof wrong)('is shut to everyone while unconfigured: %s', async (_, query, headers) => {
+    for (const configured of ['', '   ']) {
+      vi.stubEnv('KASAT_PREVIEW_TOKEN', configured)
+      await expectShut(query, headers)
+    }
+  })
+
+  it('voids the cookie when the token changes', async () => {
+    await signIn()
+    expect((await call('', browserHeaders)).status).toBe(200)
+    vi.stubEnv('KASAT_PREVIEW_TOKEN', 'rotated')
+    expect((await call('', browserHeaders)).status).toBe(401)
+  })
+
+  it.each([
+    ['X-Kasat-Preview-Token', '', { 'x-kasat-preview-token': TOKEN }],
+    ['Authorization: Bearer', '', { authorization: `Bearer ${TOKEN}` }],
+    ['?preview_token=', `&preview_token=${TOKEN}`, {}],
+  ] as typeof wrong)('opens with %s, without reflecting the token', async (_, query, headers) => {
+    vi.stubEnv('KASAT_PREVIEW_TOKEN', TOKEN)
+    expect((await call(query, headers)).status).toBe(200)
+    // The server forwards its own token in a header, never in the URL.
+    const [url, init] = api.mock.calls[0]
+    expect(url).not.toContain(TOKEN)
+    expect(url).not.toContain('preview_token')
+    expect(init?.headers).toMatchObject({ 'X-Kasat-Preview-Token': TOKEN })
+
+    pageHeaders = new Headers(headers)
+    const params = Object.fromEntries(new URLSearchParams(query))
+    for (const [vista, expected] of [['muestra', 4], ['registrado', 24], ['admin', 25]] as const) {
+      const { container } = await open({ ...params, vista, fuertes: '0' })
+      screen.getByRole('navigation')
+      // The panel renders each row twice: table and cards.
+      expect(screen.getAllByRole('link', { name: vista === 'admin' ? /^Ver en / : 'Ver aviso original' })).toHaveLength(
+        vista === 'admin' ? expected * 2 : expected,
+      )
+      expect(container.innerHTML).not.toContain(TOKEN)
+      cleanup()
+    }
+  })
+
+  it('never sends the token with the public teaser', async () => {
+    vi.stubEnv('KASAT_PREVIEW_TOKEN', TOKEN)
+    await open()
+    expect(api.mock.calls[0][1]?.headers).toEqual({ 'X-Tenant': 'kasat-uy' })
+  })
+
+  describe('middleware', () => {
+    const visit = async (query: string, headers: Record<string, string> = {}) => {
+      const { middleware } = await import('../middleware')
+      return middleware(new NextRequest(`https://kasat.test/oportunidades${query}`, { headers }))
+    }
+
+    it('trades ?preview_token= for an HttpOnly cookie that the market route accepts', async () => {
+      vi.stubEnv('KASAT_PREVIEW_TOKEN', TOKEN)
+      const res = await visit(`?vista=admin&preview_token=${TOKEN}`)
+      expect(res.status).toBe(303)
+      expect(res.headers.get('location')).toBe('https://kasat.test/oportunidades?vista=admin')
+      const cookie = res.headers.get('set-cookie')!
+      expect(cookie).toMatch(/HttpOnly/i)
+      expect(cookie).toMatch(/Secure/i)
+      expect(cookie).toMatch(/SameSite=lax/i)
+      expect(cookie).not.toContain(TOKEN)
+      expect((await call('', { cookie: cookie.split(';')[0] })).status).toBe(200)
+    })
+
+    it('also gives the cookie to a request with the header', async () => {
+      vi.stubEnv('KASAT_PREVIEW_TOKEN', TOKEN)
+      expect((await visit('', { 'x-kasat-preview-token': TOKEN })).headers.get('set-cookie')).toContain('kasat_preview=')
+    })
+
+    it.each([
+      ['anonymous', TOKEN, ''],
+      ['a wrong token', TOKEN, '?preview_token=nope'],
+      ['unconfigured', '', `?preview_token=${TOKEN}`],
+    ])('gives no cookie when %s', async (_, configured, query) => {
+      vi.stubEnv('KASAT_PREVIEW_TOKEN', configured)
+      const res = await visit(query)
+      expect(res.headers.get('set-cookie')).toBeNull()
+      expect(res.headers.get('location')).toBe(query ? 'https://kasat.test/oportunidades' : null)
+    })
+
+    it('does nothing on other sites', async () => {
+      vi.stubEnv('NEXT_PUBLIC_TENANT', 'sora-uy')
+      vi.stubEnv('KASAT_PREVIEW_TOKEN', TOKEN)
+      vi.resetModules()
+      const res = await visit(`?preview_token=${TOKEN}`)
+      expect(res.headers.get('location')).toBeNull()
+      expect(res.headers.get('set-cookie')).toBeNull()
+    })
   })
 })

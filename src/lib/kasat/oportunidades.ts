@@ -10,6 +10,7 @@
 import emptyTeaser from './fixtures/public_opportunities_empty.json'
 import sampleTeaser from './fixtures/public_opportunities_sample.json'
 import { httpUrl } from './format'
+import { configuredPreviewToken, PREVIEW_HEADER } from './previewAuth'
 import { snapshotDepartments, snapshotList, snapshotLocalities } from './snapshot'
 import type {
   MarketList,
@@ -24,11 +25,17 @@ const API_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:8080'
 export const API_TIMEOUT_MS = 2500
 const MAX_TEASER_ITEMS = 4
 
-/** The body of a GET, or null when the API cannot be used. */
+/**
+ * The body of a GET, or null when the API cannot be used. Market reads carry the
+ * preview token; the public teaser goes without it.
+ */
 async function apiGet(path: string): Promise<{ body: unknown } | null> {
+  const token = path.startsWith('/market/') ? configuredPreviewToken() : ''
   try {
     const res = await fetch(`${API_URL}/api/kasat${path}`, {
-      headers: { 'X-Tenant': 'kasat-uy' },
+      headers: { 'X-Tenant': 'kasat-uy', ...(token && { [PREVIEW_HEADER]: token }) },
+      // A redirect would take the token along to wherever it points.
+      ...(token && { redirect: 'error' as const }),
       cache: 'no-store',
       signal: AbortSignal.timeout(API_TIMEOUT_MS),
     })

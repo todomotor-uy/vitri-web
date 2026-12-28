@@ -17,7 +17,7 @@ import {
 } from '@/lib/kasat/panel'
 import type { MarketList, MarketOpportunity, MarketScope, Sourced } from '@/lib/kasat/types'
 import Alerts from './Alerts'
-import { H1, SnapshotBanner } from './shared'
+import { H1 } from './shared'
 import { Badge, Button, Card, Checkbox, Input, MultiSelect, Select, type BadgeVariant } from './ui'
 import { useGet } from './useGet'
 
@@ -173,13 +173,15 @@ function Results({ data, page, onPage }: { data: MarketList; page: number; onPag
                     </div>
                     <div className="kst-note">{meta(o)}</div>
                   </td>
-                  <td>
+                  <td style={{ whiteSpace: 'nowrap' }}>
                     {money(o.asking_price_usd, o.currency)}
                     {perMonth(o)}
                   </td>
                   <td>
-                    {money(o.predicted_price_usd, o.currency)}
-                    {perMonth(o)}
+                    <span style={{ whiteSpace: 'nowrap' }}>
+                      {money(o.predicted_price_usd, o.currency)}
+                      {perMonth(o)}
+                    </span>
                     {o.predicted_low_usd != null && o.predicted_high_usd != null && (
                       <div className="kst-note">
                         {money(o.predicted_low_usd, o.currency)} – {money(o.predicted_high_usd, o.currency)}
@@ -311,7 +313,6 @@ export default function PanelView({
 
   return (
     <div className="kst-container">
-      <SnapshotBanner source={(list.data?.source ?? list.previous?.source) || initial.source} />
       <h1 className="kst-h1">{H1}</h1>
 
       <div className="kst-toggle">
