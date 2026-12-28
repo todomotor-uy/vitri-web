@@ -28,9 +28,9 @@ const REDIRECT_MAP = new Map(
  * panels' own requests to /api/kasat/market send back. ?preview_token= is then
  * redirected away, valid or not, so it never reaches the rendered page.
  */
-function kasatPreview(request: NextRequest) {
+async function kasatPreview(request: NextRequest) {
   const queryToken = request.nextUrl.searchParams.get(PREVIEW_QUERY_PARAM)
-  const authorized = presentsPreviewToken(request.headers, queryToken)
+  const authorized = await presentsPreviewToken(request.headers, queryToken)
 
   let response = NextResponse.next()
   if (request.nextUrl.searchParams.has(PREVIEW_QUERY_PARAM)) {
@@ -39,7 +39,7 @@ function kasatPreview(request: NextRequest) {
     response = NextResponse.redirect(url, 303)
     response.headers.set('Cache-Control', 'no-store')
   }
-  const cookie = previewCookieValue()
+  const cookie = await previewCookieValue()
   if (authorized && cookie) {
     response.cookies.set(PREVIEW_COOKIE, cookie, {
       httpOnly: true,
@@ -52,7 +52,7 @@ function kasatPreview(request: NextRequest) {
   return response
 }
 
-export function middleware(request: NextRequest) {
+export async function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl
 
   if (pathname === '/oportunidades') {
@@ -83,7 +83,5 @@ export function middleware(request: NextRequest) {
 }
 
 export const config = {
-  // node:crypto, and KASAT_PREVIEW_TOKEN read when the request arrives.
-  runtime: 'nodejs',
   matcher: ['/vehiculo/:path*', '/oportunidades'],
 }

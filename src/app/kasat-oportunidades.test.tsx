@@ -63,7 +63,7 @@ async function open(searchParams: Record<string, string> = {}) {
 async function signIn() {
   vi.stubEnv('KASAT_PREVIEW_TOKEN', TOKEN)
   const { PREVIEW_COOKIE, previewCookieValue } = await import('@/lib/kasat/previewAuth')
-  const cookie = `${PREVIEW_COOKIE}=${previewCookieValue()}`
+  const cookie = `${PREVIEW_COOKIE}=${await previewCookieValue()}`
   pageHeaders = new Headers({ cookie })
   browserHeaders = { cookie }
 }

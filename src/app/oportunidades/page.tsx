@@ -36,7 +36,7 @@ export default async function OportunidadesPage({
   if (!IS_KASAT) notFound()
   const params = await searchParams
   const queryToken = params[PREVIEW_QUERY_PARAM]
-  const preview = isPreviewAuthorized(await headers(), typeof queryToken === 'string' ? queryToken : null)
+  const preview = await isPreviewAuthorized(await headers(), typeof queryToken === 'string' ? queryToken : null)
   const view = preview ? parseView(params.vista) : 'publica'
 
   return (

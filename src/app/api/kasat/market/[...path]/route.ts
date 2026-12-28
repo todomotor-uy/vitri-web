@@ -16,7 +16,7 @@ const unauthorized = () => NextResponse.json({ error: 'Unauthorized' }, { status
 
 export async function GET(request: NextRequest, { params }: { params: Promise<{ path: string[] }> }) {
   if (!IS_KASAT) return notFound()
-  if (!isPreviewAuthorized(request.headers, request.nextUrl.searchParams.get(PREVIEW_QUERY_PARAM))) {
+  if (!(await isPreviewAuthorized(request.headers, request.nextUrl.searchParams.get(PREVIEW_QUERY_PARAM)))) {
     return unauthorized()
   }
   const path = (await params).path.join('/')
