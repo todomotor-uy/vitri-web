@@ -11,6 +11,7 @@ import {
 import { getStoredToken } from './auth'
 import { ApiError } from './api-error'
 import { tenantHeader } from '@/lib/tenant'
+import { serverFetch } from '@/lib/server-fetch'
 
 const API_URL = process.env.NEXT_PUBLIC_API_URL || 'https://api.todomotor.uy'
 const COUNTRY = process.env.NEXT_PUBLIC_COUNTRY || 'uy'
@@ -164,7 +165,7 @@ export async function fetchClassifieds(
   }
 
   const url = `${API_URL}/api/classifieds${search.toString() ? `?${search}` : ''}`
-  const response = await fetch(url, {
+  const response = await serverFetch(url, {
     headers: publicHeaders(),
     // The page is `force-dynamic`, but the fetch cache is what decides here and
     // it used to win: with `revalidate: 30` the listing served a stale payload,
@@ -217,7 +218,7 @@ export async function getAllIndexableClassifieds(): Promise<Classified[]> {
  * when someone edits a Go file, not at runtime.
  */
 export async function fetchClassifiedFacets(): Promise<ClassifiedFacets> {
-  const response = await fetch(`${API_URL}/api/classifieds/facets`, {
+  const response = await serverFetch(`${API_URL}/api/classifieds/facets`, {
     headers: publicHeaders(),
     next: { revalidate: 3600 },
   })
@@ -226,7 +227,7 @@ export async function fetchClassifiedFacets(): Promise<ClassifiedFacets> {
 }
 
 export async function fetchClassifiedById(id: string): Promise<Classified | null> {
-  const response = await fetch(`${API_URL}/api/classifieds/${id}`, {
+  const response = await serverFetch(`${API_URL}/api/classifieds/${id}`, {
     // Authenticated so the owner reads back their own contactInfo even when it
     // is hidden from the public. The edit form prefills from here; without the
     // token it would prefill blank and overwrite the number on save.

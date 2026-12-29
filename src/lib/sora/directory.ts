@@ -5,6 +5,7 @@
 import { ApiError } from '@/lib/api-error'
 import { isModality, type Modality } from '@/lib/modality'
 import { tenantHeader } from '@/lib/tenant'
+import { serverFetch } from '@/lib/server-fetch'
 
 const API_URL = process.env.NEXT_PUBLIC_API_URL || 'https://api.todomotor.uy'
 const COUNTRY = process.env.NEXT_PUBLIC_COUNTRY || 'uy'
@@ -93,7 +94,7 @@ export async function fetchDirectory(
 ): Promise<Directory> {
   const query = directoryQuery(filters)
   query.set('limit', String(DIRECTORY_PAGE_SIZE))
-  const response = await fetch(`${API_URL}/api/public/bookings/directory?${query}`, {
+  const response = await serverFetch(`${API_URL}/api/public/bookings/directory?${query}`, {
     headers: { 'X-Country': COUNTRY, ...tenantHeader() },
     ...(opts.revalidate === undefined ? { cache: 'no-store' as const } : { next: { revalidate: opts.revalidate } }),
   })
