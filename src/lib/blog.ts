@@ -2,6 +2,7 @@ import { CONTENT_TAGS } from './content-cache'
 import { BlogPost, BlogPostDetail, BlogListResponse, BlogTagsResponse } from '@/types/blog'
 import { getHeaders } from './api'
 import type { TagCount } from './blog-tags'
+import { serverFetch } from '@/lib/server-fetch'
 
 const API_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:8080'
 
@@ -23,7 +24,7 @@ export async function fetchBlogPosts(params: FetchBlogPostsParams = {}): Promise
 
   const url = `${API_URL}/api/blog${searchParams.toString() ? `?${searchParams}` : ''}`
 
-  const response = await fetch(url, {
+  const response = await serverFetch(url, {
     next: { revalidate: 3600, tags: [CONTENT_TAGS.blog] },
     headers: getHeaders(),
   })
@@ -45,7 +46,7 @@ export async function fetchBlogPosts(params: FetchBlogPostsParams = {}): Promise
 export async function fetchBlogTags(): Promise<string[]> {
   const url = `${API_URL}/api/blog/tags`
 
-  const response = await fetch(url, {
+  const response = await serverFetch(url, {
     next: { revalidate: 300, tags: [CONTENT_TAGS.blog] },
     headers: getHeaders(),
   })
@@ -65,7 +66,7 @@ export async function fetchBlogTags(): Promise<string[]> {
  * predates counts, falls back to the plain list with no numbers.
  */
 export async function fetchBlogTagCounts(): Promise<TagCount[]> {
-  const response = await fetch(`${API_URL}/api/blog/tags`, {
+  const response = await serverFetch(`${API_URL}/api/blog/tags`, {
     next: { revalidate: 300, tags: [CONTENT_TAGS.blog] },
     headers: getHeaders(),
   })
@@ -80,7 +81,7 @@ export async function fetchBlogTagCounts(): Promise<TagCount[]> {
 export async function fetchBlogPostBySlug(slug: string): Promise<BlogPostDetail | null> {
   const url = `${API_URL}/api/blog/${slug}`
 
-  const response = await fetch(url, {
+  const response = await serverFetch(url, {
     next: { revalidate: 3600, tags: [CONTENT_TAGS.blog] },
     headers: getHeaders(),
   })

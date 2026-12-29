@@ -1,5 +1,6 @@
 import { Vehicle, Category, PriceHistoryEntry } from '@/types/vehicle'
 import { tenantHeader } from '@/lib/tenant'
+import { serverFetch } from '@/lib/server-fetch'
 
 const API_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:8080'
 const COUNTRY = process.env.NEXT_PUBLIC_COUNTRY || 'uy'
@@ -231,13 +232,15 @@ export async function fetchVehicles(params: FetchVehiclesParams = {}): Promise<{
 
     const retry = params.retryAttempt && params.retryAttempt > 1 ? params.retryAttempt : undefined
 
-    const response = await fetch(url, {
+    const response = await serverFetch(url, {
         ...(retry ? { cache: 'no-store' as const } : { next: { revalidate: 3600 } }),
         headers: {
             ...getHeaders(vehicleTypeHeader),
             ...(retry ? { 'X-Retry-Attempt': String(retry) } : {}),
         },
-    })
+        // The catalogue walk (lib/data) retries each page itself; retrying here
+        // too would multiply its 3 attempts into 9.
+    }, params.retryAttempt ? { retries: 0 } : undefined)
 
     if (!response.ok) {
         // The code tells a switched-off module apart (see notFoundWhenModuleOff).
@@ -256,7 +259,7 @@ export async function fetchVehicles(params: FetchVehiclesParams = {}): Promise<{
 export async function fetchVehicleBySlug(slug: string, vehicleType?: string): Promise<Vehicle | null> {
     const url = `${API_URL}/api/vehicles/${slug}`
 
-    const response = await fetch(url, {
+    const response = await serverFetch(url, {
         next: { revalidate: 3600 },
         headers: getHeaders(vehicleType)
     })
@@ -287,7 +290,7 @@ export async function fetchCarouselItems(category?: Category): Promise<Vehicle[]
 
     const url = `${API_URL}/api/carousel${searchParams.toString() ? `?${searchParams}` : ''}`
 
-    const response = await fetch(url, {
+    const response = await serverFetch(url, {
         next: { revalidate: 3600 },
         headers: getHeaders('all')
     })
@@ -330,7 +333,7 @@ export async function fetchCarouselItems(category?: Category): Promise<Vehicle[]
 export async function fetchFilters(vehicleType?: string): Promise<FiltersResponse> {
     const url = `${API_URL}/api/filters`
 
-    const response = await fetch(url, {
+    const response = await serverFetch(url, {
         next: { revalidate: 300 },
         headers: getHeaders(vehicleType)
     })
@@ -347,7 +350,7 @@ export async function searchVehicles(query: string, type: 'text' | 'semantic' = 
     if (limit) searchParams.set('limit', String(limit))
     const url = `${API_URL}/api/search?${searchParams}`
 
-    const response = await fetch(url, {
+    const response = await serverFetch(url, {
         // no-store because the only caller that passes a limit is the admin
         // picker, which has to see a vehicle that was edited seconds ago.
         cache: 'no-store',

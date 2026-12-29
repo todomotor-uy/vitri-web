@@ -2,6 +2,7 @@ import { cache } from 'react'
 import { notFound } from 'next/navigation'
 import { tenantHeader } from '@/lib/tenant'
 import { FALLBACK_SETTINGS, hasModule, settingsFromTenant, type ModuleName, type SiteSettings } from '@/lib/site-settings'
+import { serverFetch } from '@/lib/server-fetch'
 
 const API_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:8080'
 
@@ -15,7 +16,7 @@ const API_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:8080'
  */
 export const getSiteSettings = cache(async (): Promise<SiteSettings> => {
   try {
-    const res = await fetch(`${API_URL}/api/meta/tenant`, {
+    const res = await serverFetch(`${API_URL}/api/meta/tenant`, {
       headers: tenantHeader(),
       next: { revalidate: 3600, tags: ['site-settings'] },
     })

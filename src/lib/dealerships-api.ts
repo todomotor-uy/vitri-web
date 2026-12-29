@@ -3,6 +3,7 @@ import { Dealership } from '@/types/classified'
 import { ApiError } from './api-error'
 import { getStoredToken } from './auth'
 import { tenantHeader } from '@/lib/tenant'
+import { serverFetch } from '@/lib/server-fetch'
 
 const API_URL = process.env.NEXT_PUBLIC_API_URL || 'https://api.todomotor.uy'
 const COUNTRY = process.env.NEXT_PUBLIC_COUNTRY || 'uy'
@@ -60,7 +61,7 @@ export async function fetchDealerships(
   if (params.department) search.set('department', params.department)
   if (params.city) search.set('city', params.city)
 
-  const response = await fetch(
+  const response = await serverFetch(
     `${API_URL}/api/dealerships${search.toString() ? `?${search}` : ''}`,
     {
       headers: publicHeaders(),
@@ -95,7 +96,7 @@ export async function getAllDealerships(): Promise<Dealership[]> {
 }
 
 export async function fetchDealershipBySlug(slug: string): Promise<Dealership | null> {
-  const response = await fetch(`${API_URL}/api/dealerships/${encodeURIComponent(slug)}`, {
+  const response = await serverFetch(`${API_URL}/api/dealerships/${encodeURIComponent(slug)}`, {
     headers: publicHeaders(),
     next: { revalidate: 300 },
   })

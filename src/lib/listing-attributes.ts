@@ -23,6 +23,7 @@
  */
 import { formatNumber } from '@/lib/format'
 import { tenantHeader } from '@/lib/tenant'
+import { serverFetch } from '@/lib/server-fetch'
 
 const API_URL = process.env.NEXT_PUBLIC_API_URL || 'https://api.todomotor.uy'
 const COUNTRY = process.env.NEXT_PUBLIC_COUNTRY || 'uy'
@@ -125,7 +126,7 @@ export async function fetchListingAttributeDefinitions(
   const search = new URLSearchParams()
   if (category) search.set('category', category)
   const qs = search.toString()
-  const response = await fetch(`${API_URL}/api/classifieds/attributes${qs ? `?${qs}` : ''}`, {
+  const response = await serverFetch(`${API_URL}/api/classifieds/attributes${qs ? `?${qs}` : ''}`, {
     headers: { 'X-Country': COUNTRY, ...tenantHeader() },
     cache: 'no-store',
     signal,
