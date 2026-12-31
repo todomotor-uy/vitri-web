@@ -6,6 +6,8 @@ import PublicView from '@/app/components/kasat/oportunidades/PublicView'
 import RegisteredView from '@/app/components/kasat/oportunidades/RegisteredView'
 import ViewSwitcher from '@/app/components/kasat/oportunidades/ViewSwitcher'
 import { parseView } from '@/app/components/kasat/oportunidades/views'
+import { H1 } from '@/app/components/kasat/oportunidades/shared'
+import Unavailable from '@/app/components/kasat/Unavailable'
 import { getMarketList, getPublicTeaser, getSampleTeaser, getScope } from '@/lib/kasat/oportunidades'
 import { DEFAULT_FILTERS, listQuery, REGISTERED_PAGE_SIZE } from '@/lib/kasat/panel'
 import { isPreviewAuthorized, PREVIEW_QUERY_PARAM } from '@/lib/kasat/previewAuth'
@@ -14,6 +16,8 @@ import { IS_KASAT } from '@/lib/tenant'
 
 // The preview gate is decided per request, never at build time.
 export const dynamic = 'force-dynamic'
+// Room for the API's retries (lib/kasat/request).
+export const maxDuration = 30
 
 export const metadata: Metadata = {
   title: { absolute: 'Oportunidades inmobiliarias de hoy en Uruguay — Kasat' },
@@ -50,7 +54,12 @@ export default async function OportunidadesPage({
 
 /** Each view asks only for its own data: the public ones never receive the list. */
 async function renderView(view: ReturnType<typeof parseView>, strongOnly: boolean) {
-  if (view === 'publica') return <PublicView teaser={await getPublicTeaser()} />
+  if (view === 'publica') {
+    const teaser = await getPublicTeaser()
+    if (teaser) return <PublicView teaser={teaser} />
+    const message = 'No pudimos cargar las oportunidades en este momento. Probá de nuevo en unos minutos.'
+    return <Unavailable title={H1} message={message} />
+  }
   if (view === 'muestra') return <PublicView teaser={getSampleTeaser()} />
   if (view === 'registrado') {
     const query = new URLSearchParams({ operation: 'sale', page: '1', page_size: String(REGISTERED_PAGE_SIZE) })

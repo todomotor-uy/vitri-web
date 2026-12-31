@@ -9,12 +9,14 @@ import { kasatMetadata } from '@/lib/kasat/seo'
 import { IS_KASAT } from '@/lib/tenant'
 
 export const dynamic = 'force-dynamic'
+// Room for the API's retries (lib/kasat/request).
+export const maxDuration = 30
 
 type Props = { params: Promise<{ slug: string }> }
 
 const load = cache(getBarrio)
 
-const UNAVAILABLE = 'Los datos de barrios todavía no están disponibles.'
+const UNAVAILABLE = 'No pudimos cargar los datos del barrio en este momento. Probá de nuevo en unos minutos.'
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params

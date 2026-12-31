@@ -69,7 +69,9 @@ function parseDetail(body: unknown): BarrioDetail | null {
   }
 }
 
-export const getBarrioHub = () => kasatGet('/api/kasat/public/barrios', { revalidate: 900, parse: parseHub })
+export const getBarrioHub = () =>
+  kasatGet('/api/kasat/public/barrios', { revalidate: 900, parse: parseHub, lastGood: true })
 
+/** `slug` must be one of BARRIO_PAGE_SLUGS. */
 export const getBarrio = (slug: string) =>
-  kasatGet(`/api/kasat/public/barrios/${slug}`, { revalidate: 900, parse: parseDetail })
+  kasatGet(`/api/kasat/public/barrios/${slug}`, { revalidate: 900, parse: parseDetail, lastGood: true })

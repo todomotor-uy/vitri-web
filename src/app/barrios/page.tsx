@@ -9,6 +9,8 @@ import { kasatMetadata } from '@/lib/kasat/seo'
 import { IS_KASAT } from '@/lib/tenant'
 
 export const dynamic = 'force-dynamic'
+// Room for the API's retries (lib/kasat/request).
+export const maxDuration = 30
 
 const load = cache(getBarrioHub)
 

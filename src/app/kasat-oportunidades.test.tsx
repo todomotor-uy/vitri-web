@@ -44,7 +44,10 @@ beforeEach(() => {
   pageHeaders = new Headers()
   browserHeaders = {}
   api.mockReset()
-  api.mockImplementation(async () => unknownTenant())
+  // The public teaser answers, empty; the market has no tenant and uses the snapshots.
+  api.mockImplementation(async (url) =>
+    url.includes('/public/') ? Response.json({ as_of: null, items: [] }) : unknownTenant(),
+  )
   vi.stubGlobal('fetch', vi.fn(fakeFetch))
 })
 
@@ -90,10 +93,10 @@ describe('data', () => {
     ['unreachable', async () => Promise.reject(new TypeError('fetch failed'))],
     ['a timeout', async () => Promise.reject(new DOMException('timed out', 'TimeoutError'))],
     ['not JSON', async () => new Response('<html>')],
-  ])('falls back to the snapshots on %s', async (_, respond) => {
+  ])('uses the snapshots for the market, and no empty teaser, on %s', async (_, respond) => {
     api.mockImplementation(respond)
     const { getPublicTeaser, getMarketList } = await data()
-    expect(await getPublicTeaser()).toEqual({ source: 'fixture', data: { as_of: null, items: [] } })
+    expect(await getPublicTeaser()).toBeNull()
     const list = await getMarketList(none, 'registered')
     expect(list.source).toBe('fixture')
     expect(list.data).toMatchObject({ total: 25, page: 1, page_size: 25 })
@@ -129,7 +132,7 @@ describe('data', () => {
       }),
     )
     const { getPublicTeaser } = await data()
-    const { items } = (await getPublicTeaser()).data
+    const { items } = (await getPublicTeaser())!.data
     expect(items).toHaveLength(4)
     expect(Object.keys(items[0])).toEqual(WHITELIST)
     expect(items[0].url).toBeNull()

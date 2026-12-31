@@ -1,16 +1,16 @@
 /**
- * The data of /oportunidades, server side only: vitri-api's /api/kasat/* when it
- * answers, the bundled snapshots when it does not (no tenant row, module off,
- * 5xx, timeout). Every result says which one it was. GET only: nothing here
- * writes.
+ * The data of /oportunidades, server side only. GET only: nothing here writes.
  *
- * Today prod answers 400 "Unknown tenant: kasat-uy", so the preview runs on the
- * snapshots.
+ * The signed-in views use vitri-api's /api/kasat/market/* when it answers and the
+ * bundled snapshots when it does not, and every result says which one it was.
+ * The public teaser has no stand-in: when the API fails it is the last good
+ * answer or nothing, never an empty list.
  */
-import emptyTeaser from './fixtures/public_opportunities_empty.json'
 import sampleTeaser from './fixtures/public_opportunities_sample.json'
 import { httpUrl } from './format'
+import { forget, recall, remember } from './lastGood'
 import { configuredPreviewToken, PREVIEW_HEADER } from './previewAuth'
+import { kasatFetch } from './request'
 import { snapshotDepartments, snapshotList, snapshotLocalities } from './snapshot'
 import type {
   MarketList,
@@ -22,24 +22,22 @@ import type {
 } from './types'
 
 const API_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:8080'
-export const API_TIMEOUT_MS = 2500
 const MAX_TEASER_ITEMS = 4
 
 /**
- * The body of a GET, or null when the API cannot be used. Market reads carry the
- * preview token; the public teaser goes without it.
+ * The answer to a GET, or null when there was none. Market reads carry the
+ * preview token and are never cached; the public teaser goes without it.
  */
-async function apiGet(path: string): Promise<{ body: unknown } | null> {
+async function apiGet(path: string): Promise<{ status: number; ok: boolean; body: unknown } | null> {
   const token = path.startsWith('/market/') ? configuredPreviewToken() : ''
   try {
-    const res = await fetch(`${API_URL}/api/kasat${path}`, {
+    const res = await kasatFetch(`${API_URL}/api/kasat${path}`, {
       headers: { 'X-Tenant': 'kasat-uy', ...(token && { [PREVIEW_HEADER]: token }) },
       // A redirect would take the token along to wherever it points.
       ...(token && { redirect: 'error' as const }),
       cache: 'no-store',
-      signal: AbortSignal.timeout(API_TIMEOUT_MS),
     })
-    return res.ok ? { body: await res.json() } : null
+    return { status: res.status, ok: res.ok, body: res.ok ? await res.json() : null }
   } catch {
     return null
   }
@@ -75,11 +73,27 @@ export function toPublicOpportunities(body: unknown): PublicOpportunities | null
   }
 }
 
-/** The live public teaser: empty today, and never filled in by the preview. */
-export async function getPublicTeaser(): Promise<Sourced<PublicOpportunities>> {
-  const res = await apiGet('/public/opportunities')
-  const data = res && toPublicOpportunities(res.body)
-  return data ? { source: 'api', data } : { source: 'fixture', data: toPublicOpportunities(emptyTeaser)! }
+/**
+ * The live public teaser, or null when the API fails and there is no recent
+ * answer to show. An empty list is an answer, and replaces the one before.
+ */
+export async function getPublicTeaser(): Promise<Sourced<PublicOpportunities> | null> {
+  const path = '/public/opportunities'
+  const res = await apiGet(path)
+  let data: PublicOpportunities | null = null
+  try {
+    data = toPublicOpportunities(res?.body)
+  } catch {
+    // An item that is not an object: as unusable as no answer.
+  }
+  if (data) {
+    remember(path, data)
+    return { source: 'api', data }
+  }
+  // The module is switched off: what it published before is not to be shown.
+  if (res?.status === 404) forget(path)
+  const previous = recall<PublicOpportunities>(path)
+  return previous && { source: 'api', data: previous.data }
 }
 
 /** The QA sample: always the bundled file, it is not a live response. */
@@ -120,7 +134,7 @@ export function getLocalities(params: URLSearchParams): Promise<Sourced<string[]
 /** The signed-in user's restrictions; null (none) in the preview. */
 export async function getScope(): Promise<Sourced<MarketScope | null>> {
   const res = await apiGet(`/market/opportunities/scope${query(new URLSearchParams(), 'admin')}`)
-  return res
+  return res?.ok
     ? { source: 'api', data: (res.body as MarketScope | null) ?? null }
     : { source: 'fixture', data: null }
 }
