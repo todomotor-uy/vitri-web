@@ -82,12 +82,29 @@ export function sanitizeRoute(path: string): string {
     .slice(0, 200)
 }
 
+/** A URL with a query or hash, relative ones too: a path, or "?key=" / "#key=". */
+function redactQueryUrl(chunk: string): string {
+  // Quotes, brackets and punctuation around the URL stay.
+  const [, open, body, close] = /^(['"`([{]*)(.*?)(['"`)\]}.,:;]*)$/.exec(chunk)!
+  const isUrl = /[?#]./.test(body) && (body.includes('/') || /[?#][^?#=]*=/.test(body))
+  return isUrl ? `${open}[url]${close}` : chunk
+}
+
+/** Scrubs the whole message, then caps it, so the cap cannot cut a secret too short to be recognised. */
 export function sanitizeMessage(message: string): string {
-  return message
-    .replace(/\b[a-z][a-z0-9+.-]*:\/\/[^\s'"<>)]+/gi, '[url]')
-    .replace(/[^\s'"<>()]+@[^\s'"<>()]+\.[a-z]{2,}/gi, '[email]')
-    .replace(UUID, '[uuid]')
-    .slice(0, 300)
+  return (
+    message
+      .replace(/[\p{Cc}\u2028\u2029]+/gu, ' ')
+      .replace(/[^\s<>]+/g, redactQueryUrl)
+      .replace(/\b[a-z][a-z0-9+.-]*:\/\/[^\s'"<>)]+/gi, '[url]')
+      .replace(/[^\s'"<>()]+@[^\s'"<>()]+\.[a-z]{2,}/gi, '[email]')
+      .replace(UUID, '[uuid]')
+      // JWTs first: their dots would split them into runs too short to catch.
+      .replace(/eyJ[\w-]*\.[\w-]+\.[\w-]*/g, '[token]')
+      // Long runs of the base64 / base64url / hex alphabet. Words have no digit.
+      .replace(/[\w+/=-]{24,}/g, (run) => (/\d/.test(run) ? '[token]' : run))
+      .slice(0, 300)
+  )
 }
 
 /**
@@ -106,12 +123,43 @@ export function componentNames(componentStack: string): string[] {
   return names
 }
 
+/** The value, or undefined if reading it throws. */
+function attempt<T>(read: () => T): T | undefined {
+  try {
+    return read()
+  } catch {
+    return undefined
+  }
+}
+
+/**
+ * For when building or sending the full diagnostic threw: the same scrubbers,
+ * and only what can still be read. Drops the report rather than throw.
+ */
+function reportMinimal(error: Error, digest?: string): void {
+  try {
+    if (handled.has(error)) return
+    handled.add(error)
+    const message = `NotFoundError: ${sanitizeMessage(String(error.message))}`
+    const route = attempt(() => sanitizeRoute(window.location.pathname))
+    const key = `minimal ${route} ${message}`
+    if (sent.has(key) || sent.size >= MAX_DIAGNOSTICS) return
+    sent.add(key)
+    const browser = attempt(() => browserFamily(window.navigator.userAgent))
+    const detail = JSON.stringify({ kind: 'dom-diagnostic', errorName: 'NotFoundError', browser, route })
+    void Promise.resolve(reportError({ source: 'web-client', message, detail, page: route, digest })).catch(() => {})
+  } catch {
+    // Dropped: nothing raw may go out in its place.
+  }
+}
+
 /**
  * Report the diagnostic for a removeChild / insertBefore error.
  *
  * Returns true when the error is this module's to report (sent now, sent before,
- * or over the limit), so the caller skips its generic report. Returns false for
- * every other error, and if building the diagnostic failed. Never throws.
+ * over the limit, or dropped because reporting failed), so the caller skips its
+ * generic report, which would send the raw message and stack. Returns false for
+ * every other error. Never throws.
  */
 export function reportDomError(error: unknown, extra: { componentStack?: string | null; digest?: string } = {}): boolean {
   try {
@@ -139,6 +187,8 @@ export function reportDomError(error: unknown, extra: { componentStack?: string 
     handled.add(target)
     return true
   } catch {
-    return false
+    if (typeof window === 'undefined' || !isDomMutationError(error)) return false
+    reportMinimal(error as Error, attempt(() => extra.digest))
+    return true
   }
 }
