@@ -4,7 +4,7 @@ import { useRef, useState, type MutableRefObject } from 'react'
 import { loginWithEmail, registerWithEmail, requestPasswordReset, type LoginResponse } from '@/lib/auth'
 import { ApiError } from '@/lib/api-error'
 import { authErrorMessage, emailError, newPasswordError, PASSWORD_HINT } from '@/lib/auth-errors'
-import { IS_CUADRA, IS_SORA } from '@/lib/tenant'
+import { IS_CUADRA, IS_SORA, SITE_CONFIG } from '@/lib/tenant'
 import { Button } from './ui/Button'
 import { Input } from './ui/Input'
 
@@ -118,9 +118,10 @@ export default function EmailLogin({ google, attempt, error, setError, onSignedI
       <p className={`text-sm text-muted ${view !== 'forgot' && !IS_CUADRA ? 'mb-2' : 'mb-4'}`}>
         {view === 'forgot'
           ? 'Ingresá tu email y te enviamos las instrucciones.'
-          : IS_SORA
-            ? 'Ingresá a tu cuenta para reservar y administrar tu negocio'
-            : 'Ingresá a tu cuenta para comentar y publicar'}
+          : (SITE_CONFIG.copy.login?.email ??
+            (IS_SORA
+              ? 'Ingresá a tu cuenta para reservar y administrar tu negocio'
+              : 'Ingresá a tu cuenta para comentar y publicar'))}
       </p>
       {view !== 'forgot' && !IS_CUADRA && <p className="text-sm font-semibold text-ink mb-4">Crear tu cuenta es gratis.</p>}
 

@@ -151,7 +151,7 @@ function ApplyInner() {
       <div className="max-w-2xl mx-auto px-4 py-20 text-center space-y-4">
         <h1 className="font-display text-2xl font-bold text-ink">
           {existing.status === 'approved'
-            ? `Ya tenés un ${BIZ.account}`
+            ? (copy.approvedTitle ?? `Ya tenés un ${BIZ.account}`)
             : existing.status === 'pending'
               ? copy.pendingReviewTitle
               : 'Tu cuenta está suspendida'}
@@ -356,7 +356,7 @@ export default function ApplyForDealershipPage() {
   // The form is the pitch on an open site: it shows before any sign-in.
   if (SITE_CONFIG.features.openStorefrontApply) return <ApplyInner />
   return (
-    <RequireAuth>
+    <RequireAuth description={SITE_CONFIG.copy.storefronts.applySignInHint}>
       <ApplyInner />
     </RequireAuth>
   )

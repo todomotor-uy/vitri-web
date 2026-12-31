@@ -13,6 +13,7 @@ import RequireAuth from '../../components/RequireAuth'
 import ClassifiedList from '../../components/ClassifiedList'
 import { useCanPublish } from '../../components/PublishLink'
 import { translateApiError } from '@/lib/api-error'
+import { SITE_CONFIG } from '@/lib/tenant'
 
 const PAGE_SIZE = 24
 
@@ -80,6 +81,7 @@ function MyClassifiedsInner() {
   }, [load])
 
   const dealership = user?.dealership
+  const notices = SITE_CONFIG.copy.storefronts.ownListings
   const canPublish = useCanPublish()
   const filtering = Boolean(status || appliedQ)
 
@@ -87,7 +89,7 @@ function MyClassifiedsInner() {
     <div className="iv pb-16 space-y-6">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <h1 className="iv__title">Mis clasificados</h1>
+          <h1 className="iv__title">{notices?.heading ?? 'Mis clasificados'}</h1>
           <p className="iv__count">
             <span className="font-mono">{total}</span> en total, incluyendo vencidos, pausados y vendidos
           </p>
@@ -99,7 +101,7 @@ function MyClassifiedsInner() {
               variant="secondary"
               iconLeft={<Store size={16} aria-hidden="true" />}
             >
-              Mi comercio
+              {notices?.panelLink ?? 'Mi comercio'}
             </ButtonLink>
           )}
           {canPublish && (
@@ -116,12 +118,12 @@ function MyClassifiedsInner() {
         <div className="p-4 rounded-[var(--radius-md)] bg-sunken text-sm text-body">
           {dealership.status === 'pending' && (
             <>
-              Tu solicitud de comercio está en revisión. Te avisamos acá cuando esté resuelta.
+              {notices?.pending ?? 'Tu solicitud de comercio está en revisión. Te avisamos acá cuando esté resuelta.'}
             </>
           )}
           {dealership.status === 'rejected' && (
             <>
-              Tu solicitud de comercio fue rechazada
+              {notices?.rejected ?? 'Tu solicitud de comercio fue rechazada'}
               {dealership.rejectionReason ? `: ${dealership.rejectionReason}` : '.'}{' '}
               <Link href="/comercios/solicitar" className="text-accent underline">
                 Volvé a intentarlo
@@ -129,7 +131,7 @@ function MyClassifiedsInner() {
             </>
           )}
           {dealership.status === 'suspended' && (
-            <>Tu cuenta de comercio está suspendida. Escribinos si creés que es un error.</>
+            <>{notices?.suspended ?? 'Tu cuenta de comercio está suspendida. Escribinos si creés que es un error.'}</>
           )}
         </div>
       )}
