@@ -72,6 +72,11 @@ export default function KasatPrivacidad() {
           medir la velocidad de carga real. Ninguna de las dos herramientas usa cookies.
         </p>
         <p>
+          Tu navegador envía a Vercel, como proveedor de medición, la página visitada, el sitio desde el que
+          llegaste, tu ubicación aproximada, datos de tu navegador y dispositivo, y métricas de carga; Vercel
+          distingue las visitas con un hash que cambia todos los días.
+        </p>
+        <p>
           Si iniciás sesión, guardamos en el almacenamiento local de tu navegador un identificador para
           mantenerla abierta; se borra al cerrar sesión. Ese identificador no se elimina solo borrando las
           cookies: para borrarlo, cerrá sesión o eliminá los datos del sitio kasat.uy desde tu navegador.
