@@ -8,6 +8,9 @@ import { kasatGet } from '@/lib/kasat/api'
 import type { PadronSearchOut } from '@/lib/kasat/padrones'
 import { IS_KASAT } from '@/lib/tenant'
 
+// Room for the API's retries (lib/kasat/request).
+export const maxDuration = 30
+
 const json = (body: unknown, status = 200) =>
   NextResponse.json(body, { status, headers: { 'Cache-Control': 'no-store' } })
 

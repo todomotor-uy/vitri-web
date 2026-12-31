@@ -10,6 +10,9 @@ import { getDepartments, getLocalities, getMarketList, getScope } from '@/lib/ka
 import { isPreviewAuthorized, PREVIEW_QUERY_PARAM } from '@/lib/kasat/previewAuth'
 import { IS_KASAT } from '@/lib/tenant'
 
+// Room for the API's retries (lib/kasat/request).
+export const maxDuration = 30
+
 const noStore = { 'Cache-Control': 'no-store' }
 const json = (body: unknown) => NextResponse.json(body, { headers: noStore })
 const notFound = () => NextResponse.json({ error: 'Not found' }, { status: 404 })

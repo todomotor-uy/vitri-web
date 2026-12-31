@@ -240,12 +240,10 @@ describe('barrios', () => {
 
   it('degrades when the module is off', async () => {
     answers(UNKNOWN_TENANT, 400)
-    for (const render of [
-      async () => (await page()).default(params({ slug: 'pocitos' })),
-      async () => (await import('./barrios/page')).default(),
-    ]) {
-      expect(renderToStaticMarkup(await render())).toContain('Los datos de barrios todavía no están disponibles.')
-    }
+    const detail = await (await page()).default(params({ slug: 'pocitos' }))
+    expect(renderToStaticMarkup(detail)).toContain('No pudimos cargar los datos del barrio en este momento.')
+    const hub = await (await import('./barrios/page')).default()
+    expect(renderToStaticMarkup(hub)).toContain('Los datos de barrios todavía no están disponibles.')
   })
 })
 

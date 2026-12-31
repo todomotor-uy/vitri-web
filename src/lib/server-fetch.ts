@@ -48,6 +48,8 @@ type Fetcher = (input: string, init: ServerFetchInit) => Promise<Response>
 interface ServerFetchOptions {
   /** 0 for a caller that runs its own retry loop. */
   retries?: number
+  /** Also retry every other 5xx, not only the gateway's 502/503/504. */
+  retryAll5xx?: boolean
 }
 
 interface ErrorLike {
@@ -123,6 +125,7 @@ const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms))
 interface RetryLoop {
   url: string
   retries: number
+  retryAll5xx: boolean
   /** `retry` is 0 for the first attempt. */
   attempt: (retry: number) => Promise<Response>
   caller?: AbortSignal | null
@@ -132,7 +135,8 @@ interface RetryLoop {
   handOver?: () => Promise<boolean>
 }
 
-async function retrying({ url, retries, attempt, caller, label = '', handOver }: RetryLoop): Promise<Response> {
+async function retrying(loop: RetryLoop): Promise<Response> {
+  const { url, retries, retryAll5xx, attempt, caller, label = '', handOver } = loop
   const what = `${label}${logPath(url)}`
 
   for (let retry = 0; ; retry++) {
@@ -140,7 +144,7 @@ async function retrying({ url, retries, attempt, caller, label = '', handOver }:
     let outcome: { response: Response } | { error: unknown }
     try {
       const response = await attempt(retry)
-      if (!RETRY_STATUSES.has(response.status)) return response
+      if (!RETRY_STATUSES.has(response.status) && !(retryAll5xx && response.status >= 500)) return response
       outcome = { response }
       reason = String(response.status)
     } catch (error) {
@@ -176,14 +180,20 @@ async function retrying({ url, retries, attempt, caller, label = '', handOver }:
  * - in the foreground (static regeneration), the caller is still waiting and
  *   retries by itself, so this only puts the timeout back.
  */
-function staleFetch(url: string, retries: number, caller: AbortSignal | null | undefined, isWaiting: () => boolean) {
+function staleFetch(
+  url: string,
+  { retries, retryAll5xx }: Required<ServerFetchOptions>,
+  caller: AbortSignal | null | undefined,
+  isWaiting: () => boolean
+) {
   return (originFetch: Fetcher, input: string, init: ServerFetchInit): Promise<Response> => {
     if (init.signal) return originFetch(input, init)
     return retrying({
       url,
       retries,
+      retryAll5xx,
       caller,
-      label: 'revalidation of ',
+      label:'revalidation of ',
       // A signal also keeps each attempt out of React's fetch dedupe, which
       // would hand back the failure. Headers stay as they were.
       attempt: async () => buffered(await originFetch(input, { ...init, signal: attemptSignal() })),
@@ -196,12 +206,12 @@ function staleFetch(url: string, retries: number, caller: AbortSignal | null | u
   }
 }
 
-async function attemptFetch(url: string, init: ServerFetchInit, retries: number): Promise<Response> {
+async function attemptFetch(url: string, init: ServerFetchInit, options: Required<ServerFetchOptions>): Promise<Response> {
   let waiting = true
   const attemptInit = {
     ...init,
     signal: attemptSignal(init.signal),
-    [STALE_FETCH_HOOK]: staleFetch(url, retries, init.signal, () => waiting),
+    [STALE_FETCH_HOOK]: staleFetch(url, options, init.signal, () => waiting),
   }
   try {
     return await buffered(await fetch(url, attemptInit))
@@ -210,18 +220,18 @@ async function attemptFetch(url: string, init: ServerFetchInit, retries: number)
   }
 }
 
-function fetchWithRetry(url: string, init: ServerFetchInit, retries: number): Promise<Response> {
+function fetchWithRetry(url: string, init: ServerFetchInit, options: Required<ServerFetchOptions>): Promise<Response> {
   return retrying({
     url,
-    retries,
+    ...options,
     caller: init.signal,
     attempt: (retry) => {
       // Only retries are tagged, so the first attempt keeps its cache key. The
       // tag is what gets past Next's memo of the failure (see lib/api.ts).
-      if (retry === 0) return attemptFetch(url, init, retries)
+      if (retry === 0) return attemptFetch(url, init, options)
       const headers = new Headers(init.headers)
       headers.set('X-Retry-Attempt', String(retry + 1))
-      return attemptFetch(url, { ...init, headers: Object.fromEntries(headers) }, retries)
+      return attemptFetch(url, { ...init, headers: Object.fromEntries(headers) }, options)
     },
   })
 }
@@ -229,19 +239,20 @@ function fetchWithRetry(url: string, init: ServerFetchInit, retries: number): Pr
 export async function serverFetch(
   url: string,
   init: ServerFetchInit = {},
-  { retries = SERVER_FETCH_BACKOFF_MS.length }: ServerFetchOptions = {}
+  { retries = SERVER_FETCH_BACKOFF_MS.length, retryAll5xx = false }: ServerFetchOptions = {}
 ): Promise<Response> {
+  const options = { retries, retryAll5xx }
   const method = (init.method ?? 'GET').toUpperCase()
   if (typeof window !== 'undefined' || (method !== 'GET' && method !== 'HEAD')) return fetch(url, init)
 
   // A caller with its own signal was never memoised.
-  if (init.signal) return fetchWithRetry(url, init, retries)
+  if (init.signal) return fetchWithRetry(url, init, options)
 
   const memo = renderMemo()
   const key = JSON.stringify([url, method, [...new Headers(init.headers)], init.cache, init.next])
   let pending = memo.get(key)
   if (!pending) {
-    pending = fetchWithRetry(url, init, retries)
+    pending = fetchWithRetry(url, init, options)
     memo.set(key, pending)
   }
   return (await pending).clone()

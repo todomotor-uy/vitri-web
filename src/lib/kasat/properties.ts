@@ -1,9 +1,10 @@
 /** Kasat's properties and storefronts: native vitri-api classifieds and dealerships. */
 import { fetchListingAttributeDefinitions, type ListingAttributeDefinition } from '@/lib/listing-attributes'
 import { isExpired, type Classified, type Dealership } from '@/types/classified'
-import { kasatGet, KASAT_API_TIMEOUT_MS } from './api'
+import { kasatGet } from './api'
 import { money } from './format'
 import { integer } from './numbers'
+import { KASAT_API_DEADLINE_MS } from './request'
 
 export type Property = Classified & { slug?: string }
 
@@ -61,7 +62,7 @@ export function getStorefront(slug: string) {
 
 export async function getAttributeDefinitions(): Promise<ListingAttributeDefinition[]> {
   try {
-    return await fetchListingAttributeDefinitions(undefined, AbortSignal.timeout(KASAT_API_TIMEOUT_MS))
+    return await fetchListingAttributeDefinitions(undefined, AbortSignal.timeout(KASAT_API_DEADLINE_MS))
   } catch {
     return []
   }

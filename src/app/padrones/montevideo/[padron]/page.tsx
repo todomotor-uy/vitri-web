@@ -15,6 +15,8 @@ import { IS_KASAT } from '@/lib/tenant'
 
 // Rendered per request; the API's answer is what gets cached (an hour).
 export const dynamic = 'force-dynamic'
+// Room for the API's retries (lib/kasat/request).
+export const maxDuration = 30
 
 type Props = { params: Promise<{ padron: string }> }
 
