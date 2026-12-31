@@ -1,5 +1,6 @@
 /** A barrio's market: asking prices of published listings, never fiscal values. */
 import Link from 'next/link'
+import EstimateCtaLink from './EstimateCtaLink'
 import { bedroomsLabel, formatDiscountPct, formatSelectionDate, httpUrl, money, sitioDePublicacion } from '@/lib/kasat/format'
 import { integer, perM2, squareMetres } from '@/lib/kasat/numbers'
 import type { BarrioDetail, BarrioListing } from '@/lib/kasat/market-barrios'
@@ -56,9 +57,9 @@ export default function BarrioView({ barrio: b }: { barrio: BarrioDetail }) {
         {b.as_of && ` Datos al ${formatSelectionDate(b.as_of)}.`}
       </p>
       <p className="kst-chips">
-        <Link href={`/estimar?barrio=${b.slug}`} className="kst-cta">
+        <EstimateCtaLink href={`/estimar?barrio=${b.slug}`} className="kst-cta" countShown>
           ¿Cuánto vale tu propiedad en {b.name}? Estimala gratis
-        </Link>
+        </EstimateCtaLink>
         <Link href="/padrones">Consultá cualquier padrón de {b.name}</Link>
       </p>
 
@@ -141,7 +142,7 @@ export default function BarrioView({ barrio: b }: { barrio: BarrioDetail }) {
       </section>
 
       <p className="kst-chips">
-        <Link href={`/estimar?barrio=${b.slug}`}>Estimar precio en {b.name}</Link>
+        <EstimateCtaLink href={`/estimar?barrio=${b.slug}`}>Estimar precio en {b.name}</EstimateCtaLink>
         <Link href="/barrios">Ver otros barrios</Link>
       </p>
     </div>

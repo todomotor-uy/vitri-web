@@ -13,6 +13,13 @@ vi.mock('next/navigation', () => ({
   },
 }))
 
+// These tests count the form's own requests; analytics has its own tests.
+vi.mock('@/lib/analytics/events', () => ({
+  trackEstimateEvent: vi.fn(),
+  trackStepViewed: vi.fn(),
+  trackValidationError: vi.fn(),
+}))
+
 const TOKEN = 'test-preview-token'
 const OTHERS = ['todomotor-uy', 'nauti-uy', 'cuadra-uy', 'sora-uy']
 const URL_PATH = '/api/kasat/estimate/preview'

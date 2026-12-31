@@ -1,6 +1,7 @@
 import type { Dealership } from '@/types/classified'
 import { ApiError } from '@/lib/api-error'
 import { tenantHeader } from '@/lib/tenant'
+import { readSid } from '@/lib/analytics/session'
 
 const API_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:8080'
 const TOKEN_KEY = 'todomotor_token'
@@ -44,11 +45,20 @@ export function removeToken(): void {
     localStorage.removeItem(TOKEN_KEY)
 }
 
+/**
+ * The anonymous analytics id, for the API to tie a sign-up to the visit. Empty
+ * without analytics or before the visitor has one.
+ */
+function analyticsSid(): { sid?: string } {
+    const sid = readSid()
+    return sid ? { sid } : {}
+}
+
 export async function loginWithGoogle(idToken: string): Promise<LoginResponse> {
     const res = await fetch(`${API_URL}/api/auth/google`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', ...tenantHeader() },
-        body: JSON.stringify({ idToken }),
+        body: JSON.stringify({ idToken, ...analyticsSid() }),
     })
 
     if (!res.ok) {
@@ -80,11 +90,11 @@ async function postAuth<T>(path: string, body: Record<string, string>): Promise<
 }
 
 export function loginWithEmail(email: string, password: string): Promise<LoginResponse> {
-    return postAuth('login', { email, password })
+    return postAuth('login', { email, password, ...analyticsSid() })
 }
 
 export function registerWithEmail(name: string, email: string, password: string): Promise<LoginResponse> {
-    return postAuth('register', { name, email, password })
+    return postAuth('register', { name, email, password, ...analyticsSid() })
 }
 
 export function requestPasswordReset(email: string): Promise<{ message?: string }> {
