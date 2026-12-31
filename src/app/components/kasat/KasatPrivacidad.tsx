@@ -18,13 +18,22 @@ export default function KasatPrivacidad() {
 
         <h2>Qué datos usamos</h2>
         <ul>
-          <li>Los que nos das al crear tu cuenta (nombre y email).</li>
           <li>
-            Los datos de la propiedad que estimás: ubicación por barrio, tipo, metraje y dormitorios.
+            Los datos de tu cuenta: nombre y email. Si creás la cuenta con contraseña, guardamos un hash de esa
+            contraseña, no la contraseña en sí. Si entrás con Google, guardamos también el identificador de tu
+            cuenta de Google y la dirección de tu foto de perfil. Registramos las fechas de creación y de última
+            actividad de tu cuenta.
           </li>
           <li>
-            Datos técnicos de uso del sitio (por ejemplo páginas visitadas y tipo de navegador), para que
-            funcione bien y para medir qué mejorar.
+            Los datos de la propiedad que estimás: ubicación por barrio, tipo, metraje total y construido,
+            dormitorios, si querés vender o alquilar y la moneda.
+          </li>
+          <li>
+            Datos técnicos de uso del sitio (por ejemplo páginas visitadas, pasos del formulario de estimación,
+            botones mostrados y seleccionados, y datos de rendimiento), para que funcione bien y para medir qué
+            mejorar. Usamos la información que envía tu navegador para distinguir visitas automatizadas y de
+            prueba, y guardamos solo esa marca. Si ocurre un error del servidor, su registro puede incluir esa
+            información de tu navegador durante 30 días.
           </li>
         </ul>
 
@@ -57,6 +66,17 @@ export default function KasatPrivacidad() {
           <li>Por consultas sobre tus datos, escribinos a {email}.</li>
         </ul>
 
+        <h2>Otras herramientas de medición y almacenamiento</h2>
+        <p>
+          También usamos Vercel Analytics, para contar visitas y páginas vistas, y Vercel Speed Insights, para
+          medir la velocidad de carga real. Ninguna de las dos herramientas usa cookies.
+        </p>
+        <p>
+          Si iniciás sesión, guardamos en el almacenamiento local de tu navegador un identificador para
+          mantenerla abierta; se borra al cerrar sesión. Ese identificador no se elimina solo borrando las
+          cookies: para borrarlo, cerrá sesión o eliminá los datos del sitio kasat.uy desde tu navegador.
+        </p>
+
         <h2>Con quién los compartimos</h2>
         <p>
           Solo con proveedores que nos ayudan a operar el servicio (hosting, envío de emails, medición), que los
@@ -74,6 +94,7 @@ export default function KasatPrivacidad() {
           Podés pedir acceso, rectificación, actualización, inclusión o supresión de tus datos escribiendo a{' '}
           {email}.
         </p>
+        <p>Estamos en Montevideo, Uruguay.</p>
         <p>
           Si tenés un reclamo, también podés recurrir a la Unidad Reguladora y de Control de Datos Personales
           (URCDP).
