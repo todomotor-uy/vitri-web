@@ -40,7 +40,7 @@ const kasatIconRewrites = [
  * - Nauti: /terminos, and /politica-publicitaria for the same reason.
  * - Sora: both, for the same reasons.
  * - Kasat: both.
- * - Not Kasat: Kasat's pages, its sitemaps and /api/kasat.
+ * - Not Kasat: Kasat's pages, its sitemaps, /api/kasat and its legacy API URLs.
  */
 const notFoundRewrites = IS_CUADRA_BUILD
   ? [{ source: '/politica-publicitaria', destination: '/__no-such-page__/politica-publicitaria' }]
@@ -57,6 +57,11 @@ const kasatOnlyRewrites = IS_KASAT_BUILD
       { source: '/oportunidades', destination: '/__no-such-page__/oportunidades' },
       { source: '/estimar', destination: '/__no-such-page__/estimar' },
       { source: '/api/kasat/:path*', destination: '/__no-such-page__/api-kasat' },
+      // The legacy API URLs that lib/kasat/proxy serves.
+      ...['/api/market/:path*', '/api/market-alerts/:path*', '/api/public/market-alerts/unsubscribe'].map(
+        (source) => ({ source, destination: '/__no-such-page__/api-kasat' }),
+      ),
+      { source: '/alertas/baja', destination: '/__no-such-page__/kasat' },
       ...[
         '/padrones', '/padrones/:path*', '/barrios', '/barrios/:path*', '/propiedades', '/propiedades/:path*',
         '/inmobiliaria/:path*', '/sitemap-padrones-w1.xml', '/sitemap-padrones-w1-:chunk.xml', '/kasat-sitemap-w1/:path*',

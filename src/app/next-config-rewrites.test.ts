@@ -6,6 +6,10 @@ const KASAT_HIDDEN = [
   { source: '/oportunidades', destination: '/__no-such-page__/oportunidades' },
   { source: '/estimar', destination: '/__no-such-page__/estimar' },
   { source: '/api/kasat/:path*', destination: '/__no-such-page__/api-kasat' },
+  { source: '/api/market/:path*', destination: '/__no-such-page__/api-kasat' },
+  { source: '/api/market-alerts/:path*', destination: '/__no-such-page__/api-kasat' },
+  { source: '/api/public/market-alerts/unsubscribe', destination: '/__no-such-page__/api-kasat' },
+  { source: '/alertas/baja', destination: '/__no-such-page__/kasat' },
   ...[
     '/padrones',
     '/padrones/:path*',
@@ -66,6 +70,14 @@ describe('next.config rewrites', () => {
       afterFiles: [],
       fallback: [],
     })
+  })
+
+  it('hides none of the legacy API URLs or the baja page on Kasat', async () => {
+    const { beforeFiles } = (await rewritesFor('kasat-uy')) as { beforeFiles: { source: string }[] }
+    const sources = beforeFiles.map((r) => r.source)
+    for (const source of KASAT_HIDDEN.map((r) => r.source).filter((s) => !s.startsWith('/sitemap-padrones-w1-'))) {
+      expect(sources).not.toContain(source)
+    }
   })
 
   it('hides TodoMotor’s advertising policy on Nauti too', async () => {
