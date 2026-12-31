@@ -92,6 +92,7 @@ describe('sitemap.xml and robots.txt', () => {
       ['https://kasat.uy', 1],
       ['https://kasat.uy/padrones', 0.9],
       ['https://kasat.uy/barrios', 0.7],
+      ['https://kasat.uy/privacidad', 0.3],
     ])
   })
 

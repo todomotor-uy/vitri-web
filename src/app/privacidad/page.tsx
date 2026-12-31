@@ -1,7 +1,8 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import { IS_CUADRA, SITE_CONFIG, IS_NAUTI } from '@/lib/tenant'
+import { IS_CUADRA, IS_KASAT, SITE_CONFIG, IS_NAUTI } from '@/lib/tenant'
 import { getSiteSettings } from '@/lib/site-settings.server'
+import KasatPrivacidad from '../components/kasat/KasatPrivacidad'
 
 const SITE_HOST = new URL(SITE_CONFIG.defaultUrl).host
 
@@ -16,6 +17,8 @@ export const metadata: Metadata = {
 export const dynamic = 'force-static'
 
 export default async function PrivacidadPage() {
+  // Kasat has its own text; the one below describes the other sites.
+  if (IS_KASAT) return <KasatPrivacidad />
   // Cuadra only: whether approved profiles' works stop expiring (the API's
   // storefrontPublishNeverExpires), so the retention sentence cannot promise
   // more than the site does. Other sites do not read it.
