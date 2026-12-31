@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect } from 'react'
+import { reportDomError } from '@/lib/dom-diagnostics'
 import { reportError } from '@/lib/feedback-api'
 
 /** At most this many reports per page load, and each message once. */
@@ -23,11 +24,14 @@ export default function ErrorReporter() {
   useEffect(() => {
     const onError = (e: ErrorEvent) => {
       if (!e.message || e.message === 'Script error.' || !e.filename) return
+      // removeChild / insertBefore errors send their own diagnostic instead.
+      if (reportDomError(e.error)) return
       const where = `${e.filename}:${e.lineno}:${e.colno}`
       reportClientError(e.message, [where, e.error?.stack].filter(Boolean).join('\n'))
     }
     const onRejection = (e: PromiseRejectionEvent) => {
       const reason = e.reason
+      if (reportDomError(reason)) return
       const message = reason instanceof Error ? `${reason.name}: ${reason.message}` : String(reason)
       reportClientError(`Unhandled rejection: ${message}`, reason instanceof Error ? reason.stack : undefined)
     }

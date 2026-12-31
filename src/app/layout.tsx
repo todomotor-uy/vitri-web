@@ -9,6 +9,7 @@ import SiteHeader from "./components/SiteHeader";
 import SiteFooter from "./components/SiteFooter";
 import SiteAnalytics from "./components/SiteAnalytics";
 import ErrorReporter from "./components/ErrorReporter";
+import DomErrorBoundary from "./components/DomErrorBoundary";
 import SiteSettingsProvider from "./components/SiteSettingsProvider";
 import { getSiteSettings } from "@/lib/site-settings.server";
 import { SITE_ICONS } from "@/lib/brand-icons";
@@ -75,11 +76,13 @@ export default async function RootLayout({
         <SiteSettingsProvider settings={settings}>
           <AuthProvider>
             <SavedProvider>
-              <SiteHeader />
-              <main className="min-h-screen">
-                {children}
-              </main>
-              <SiteFooter />
+              <DomErrorBoundary>
+                <SiteHeader />
+                <main className="min-h-screen">
+                  {children}
+                </main>
+                <SiteFooter />
+              </DomErrorBoundary>
             </SavedProvider>
           </AuthProvider>
         </SiteSettingsProvider>
