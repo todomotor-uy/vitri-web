@@ -103,6 +103,13 @@ export interface SiteCopy {
     descriptionPlaceholder: string
   }
   cityPlaceholder: string
+  /** The line under the title of the login modal, when "comentar y publicar" does not fit. */
+  login?: {
+    /** Google-only modal. */
+    google: string
+    /** Modal with email and password. */
+    email: string
+  }
   /** The events calendar (/eventos) and its admin form. */
   events: {
     title: string
@@ -137,6 +144,19 @@ export interface SiteCopy {
     hoursPlaceholder: string
     pendingReviewTitle: string
     pendingReviewBody: string
+    /** "Ya tenés un …", where that article does not agree with the noun. */
+    approvedTitle?: string
+    /** Under the sign-in fallback of the request form, when it cannot name only Google. */
+    applySignInHint?: string
+    /** The application notices on /clasificados/mis, when "comercio" does not fit. */
+    ownListings?: {
+      heading: string
+      panelLink: string
+      pending: string
+      /** Followed by ": <reason>" or a full stop. */
+      rejected: string
+      suspended: string
+    }
     /** The panel of someone without an account. */
     noAccountTitle: string
     noAccountBody: string
@@ -700,6 +720,10 @@ const KASAT: SiteConfig = {
       descriptionPlaceholder: 'Contá cómo es la propiedad.',
     },
     cityPlaceholder: 'Ej. Montevideo',
+    login: {
+      google: 'Usá tu cuenta de Google para gestionar tu inmobiliaria',
+      email: 'Ingresá a tu cuenta para gestionar tu inmobiliaria',
+    },
     events: {
       title: 'Eventos',
       description: 'Eventos inmobiliarios en Uruguay.',
@@ -712,17 +736,28 @@ const KASAT: SiteConfig = {
       perks: 'Tu inmobiliaria pasa a tener su página.',
       adminPerks: 'Aprobar le da página propia.',
       namePlaceholder: 'Ej. Inmobiliaria del Puerto',
+      nameHint: 'Es el nombre que van a ver quienes buscan propiedades, y define la dirección de tu página.',
+      applyCrumb: { href: '/', label: 'Inicio' },
       addressPlaceholder: 'Ej. Av. Italia 1234',
       listingsWord: 'Propiedades',
       emptyHint: 'Todavía no hay inmobiliarias.',
       descriptionPlaceholder: 'Contá a qué se dedica tu inmobiliaria.',
-      formSectionTitle: 'Datos del negocio',
+      formSectionTitle: 'Datos de la inmobiliaria',
       hoursPlaceholder: 'Lun a vie de 9 a 18',
       pendingReviewTitle: 'Tu solicitud está en revisión',
       pendingReviewBody: 'Te avisamos en cuanto la revisemos.',
       noAccountTitle: 'Todavía no tenés una inmobiliaria',
       noAccountBody: 'Registrate y revisamos tu solicitud a mano.',
       noAccountCta: 'Registrá tu inmobiliaria',
+      approvedTitle: 'Ya tenés una inmobiliaria',
+      applySignInHint: 'Iniciá sesión y volvés justo a esta página.',
+      ownListings: {
+        heading: 'Tu cuenta inmobiliaria',
+        panelLink: 'Mi inmobiliaria',
+        pending: 'La solicitud de tu inmobiliaria está en revisión. Te avisamos acá cuando esté resuelta.',
+        rejected: 'La solicitud de tu inmobiliaria fue rechazada',
+        suspended: 'La cuenta de tu inmobiliaria está suspendida. Escribinos si creés que es un error.',
+      },
       panelTitle: 'Mi inmobiliaria',
       viewStorefront: 'Ver mi página',
       storefrontUrlLabel: 'Dirección de tu página:',

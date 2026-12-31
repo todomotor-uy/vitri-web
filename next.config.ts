@@ -126,6 +126,16 @@ const nextConfig: NextConfig = {
    */
   async redirects() {
     return [
+      // Kasat only: the old site's agency pages now lead to the application
+      // form. statusCode, since `permanent` would emit 308. The query string
+      // (UTMs) is carried over by Next.
+      ...(IS_KASAT_BUILD
+        ? ['/para-inmobiliarias', '/plantilla-propiedades.csv'].map((source) => ({
+            source,
+            destination: '/comercios/solicitar',
+            statusCode: 301,
+          }))
+        : []),
       {
         source: '/',
         has: [{ type: 'query', key: 'category', value: '(?<category>.*)' }],
