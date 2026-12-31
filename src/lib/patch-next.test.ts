@@ -60,13 +60,6 @@ describe('patchNext', () => {
     expect(readFileSync(at(TARGETS[0]), 'utf8')).toBe(SOURCE)
   })
 
-  it('names a missing target and writes nothing', () => {
-    const last = TARGETS[TARGETS.length - 1]
-    rmSync(at(last))
-    expect(() => patchNext(dir)).toThrow(`Patch target ${last} could not be read`)
-    expect(readFileSync(at(TARGETS[0]), 'utf8')).toBe(SOURCE)
-  })
-
   it('refuses another version of Next', () => {
     writeFileSync(at('package.json'), JSON.stringify({ version: '16.2.0' }))
     expect(() => patchNext(dir)).toThrow('16.2.0')

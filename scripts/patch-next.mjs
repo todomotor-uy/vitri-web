@@ -59,15 +59,7 @@ export function patchNext(nextDir) {
 
   const changes = TARGETS.flatMap((target) => {
     const file = path.join(nextDir, target)
-    let source
-    try {
-      source = readFileSync(file, 'utf8')
-    } catch (error) {
-      throw new Error(
-        `Patch target ${target} could not be read from Next ${version} (${error.code}). See patches/README.md.`,
-        { cause: error }
-      )
-    }
+    const source = readFileSync(file, 'utf8')
     const patched = patchSource(source, target)
     return patched === source ? [] : [{ file, patched }]
   })
