@@ -1,11 +1,14 @@
 'use client'
 
 import { useEffect } from 'react'
+import { reportDomError } from '@/lib/dom-diagnostics'
 import { reportClientError } from './components/ErrorReporter'
 
 /** The root layout itself failed: no header, no styles we can count on. */
 export default function GlobalError({ error, reset }: { error: Error & { digest?: string }; reset: () => void }) {
   useEffect(() => {
+    // One report per error: the DOM diagnostic, when it applies, replaces this one.
+    if (reportDomError(error, { digest: error.digest })) return
     reportClientError(`${error.name}: ${error.message}`, error.stack, error.digest)
   }, [error])
 

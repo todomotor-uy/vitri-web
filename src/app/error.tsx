@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect } from 'react'
+import { reportDomError } from '@/lib/dom-diagnostics'
 import { reportClientError } from './components/ErrorReporter'
 import { Button } from './components/ui/Button'
 
@@ -11,6 +12,8 @@ import { Button } from './components/ui/Button'
  */
 export default function ErrorPage({ error, reset }: { error: Error & { digest?: string }; reset: () => void }) {
   useEffect(() => {
+    // One report per error: the DOM diagnostic, when it applies, replaces this one.
+    if (reportDomError(error, { digest: error.digest })) return
     reportClientError(`${error.name}: ${error.message}`, error.stack, error.digest)
   }, [error])
 
