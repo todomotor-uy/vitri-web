@@ -19,6 +19,7 @@ beforeEach(() => {
 
 afterEach(() => {
   cleanup()
+  document.cookie = 'vitri_sid=; max-age=0'
   vi.unstubAllEnvs()
   vi.unstubAllGlobals()
 })
@@ -56,7 +57,8 @@ describe('/estimar form', () => {
   const type = (label: string, value: string) => fireEvent.change(screen.getByLabelText(label), { target: { value } })
   const submit = () => fireEvent.click(screen.getByRole('button', { name: 'Ver mi estimación' }))
   const formViewed = { event: 'estimate_step_viewed', step: 1, step_name: 'form', last_field: null }
-  const started = { event: 'estimate_form_started' }
+  const sid = expect.any(String)
+  const started = { event: 'estimate_form_started', sid }
 
   it('reports the form, its first use and a missing area, never values', async () => {
     await open()
@@ -68,7 +70,7 @@ describe('/estimar form', () => {
     expect(events()).toEqual([
       formViewed,
       started,
-      { event: 'estimate_validation_error', error_type: 'required', field: 'area_total_m2', step: 1 },
+      { event: 'estimate_validation_error', error_type: 'required', field: 'area_total_m2', step: 1, sid },
     ])
   })
 
@@ -82,7 +84,7 @@ describe('/estimar form', () => {
     type('Superficie', '60')
     submit()
     await screen.findByRole('alert')
-    expect(events().at(-1)).toEqual({ event: 'estimate_validation_error', error_type: 'server_422', field: 'bedrooms', step: 1 })
+    expect(events().at(-1)).toEqual({ event: 'estimate_validation_error', error_type: 'server_422', field: 'bedrooms', step: 1, sid: expect.any(String) })
   })
 
   it('reports the result with the last field used', async () => {
@@ -96,7 +98,9 @@ describe('/estimar form', () => {
     expect(events()).toEqual([
       formViewed,
       started,
-      { event: 'estimate_step_viewed', step: 3, step_name: 'result', last_field: 'area_total_m2' },
+      { event: 'estimate_form_submitted', sid },
+      { event: 'estimate_step_viewed', step: 3, step_name: 'result', last_field: 'area_total_m2', sid },
+      { event: 'estimate_result_viewed', sid },
     ])
   })
 })

@@ -1,10 +1,20 @@
 /**
  * First-party analytics, with the event names and semantics of Kasat's old
  * frontend. Every export is a no-op unless the build has analytics enabled, and
- * none of them throws. No cookie or identifier is ever created here.
+ * none of them throws. The only identifier is the cookie of ./session, created
+ * with estimate_form_started.
  */
 import { tenantHeader } from '@/lib/tenant'
-import { ANALYTICS_ENABLED } from './enabled'
+import { ensureSid, readSid } from './session'
+
+/**
+ * Whether this build sends events: Kasat, or a build that opts in with
+ * NEXT_PUBLIC_ANALYTICS_EVENTS=1. Both are inlined at build time. Deliberately
+ * not a shared import: across modules the bundler may keep it as a runtime
+ * value, and the code behind it then ships to every site.
+ */
+const ANALYTICS_ENABLED =
+  process.env.NEXT_PUBLIC_TENANT === 'kasat-uy' || process.env.NEXT_PUBLIC_ANALYTICS_EVENTS === '1'
 
 export type CtaEvent = 'cta_shown' | 'cta_clicked'
 export type Cta =
@@ -18,26 +28,23 @@ export type Cta =
 export type EstimateStep = 'form' | 'signup' | 'result'
 export type StepNumber = 1 | 2 | 3
 export type ErrorType = 'required' | 'out_of_range' | 'invalid_format' | 'server_422'
-export type EstimateEvent = 'estimate_form_started' | 'signup_viewed' | 'estimate_publish_click'
+export type EstimateEvent =
+  | 'estimate_form_started'
+  | 'estimate_form_submitted'
+  | 'estimate_result_viewed'
+  | 'signup_viewed'
+  | 'estimate_publish_click'
 
 const PAGE_VIEW_PATHS = ['/', '/oportunidades', '/register', '/estimar', '/publicar']
 const STEP_NUMBERS: Record<EstimateStep, StepNumber> = { form: 1, signup: 2, result: 3 }
 /** A field's name, never its value. */
 const SLUG = /^[a-z][a-z0-9_]{0,39}$/
-const SID_COOKIE = 'estimate_sid'
 const TEST_KEY = 'vitri_test'
 
 /** The path to report for a pageview, or null when the page is not counted. */
 export function pageViewPathFor(pathname: string): string | null {
   const path = pathname.length > 2 && pathname.endsWith('/') ? pathname.slice(0, -1) : pathname
   return PAGE_VIEW_PATHS.includes(path) ? path : null
-}
-
-/** The estimate session cookie, only if something else already set it. */
-function sessionId(): string | undefined {
-  const prefix = `${SID_COOKIE}=`
-  const cookie = document.cookie.split('; ').find((c) => c.startsWith(prefix))
-  return cookie?.slice(prefix.length) || undefined
 }
 
 let testVisit = false
@@ -66,7 +73,7 @@ function send(payload: Record<string, unknown>): void {
     const api = process.env.NEXT_PUBLIC_API_URL?.replace(/\/+$/, '')
     if (!api || typeof window === 'undefined') return
     const url = `${api}/api/events`
-    const sid = sessionId()
+    const sid = readSid()
     const init: RequestInit = {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', ...tenantHeader() },
@@ -104,10 +111,16 @@ export function trackCta(event: CtaEvent, cta: Cta): void {
   send({ event, cta })
 }
 
-/** estimate_form_started is sent once per page load; the others every time. */
+/**
+ * estimate_form_started is sent once per page load and creates the session
+ * cookie first, so that it carries the id; the others are sent every time.
+ */
 export function trackEstimateEvent(event: EstimateEvent): void {
   if (!ANALYTICS_ENABLED) return
-  if (event === 'estimate_form_started' && !once(event)) return
+  if (event === 'estimate_form_started') {
+    if (!once(event)) return
+    ensureSid()
+  }
   send({ event })
 }
 

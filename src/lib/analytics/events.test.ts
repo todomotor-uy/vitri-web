@@ -16,7 +16,7 @@ beforeEach(() => {
 })
 
 afterEach(() => {
-  document.cookie = 'estimate_sid=; max-age=0'
+  document.cookie = 'vitri_sid=; max-age=0'
   vi.restoreAllMocks()
   vi.unstubAllEnvs()
   vi.unstubAllGlobals()
@@ -118,12 +118,66 @@ describe('sid', () => {
     expect(write).not.toHaveBeenCalled()
   })
 
-  it('is the existing estimate_sid cookie', async () => {
-    document.cookie = 'other_estimate_sid=no'
-    document.cookie = 'estimate_sid=abc-123'
+  it('is created by estimate_form_started only, and that event carries it', async () => {
+    const write = vi.spyOn(document, 'cookie', 'set')
+    const t = await load()
+    await everything()
+    t.trackEstimateEvent('estimate_form_submitted')
+    t.trackEstimateEvent('estimate_result_viewed')
+    t.trackEstimateEvent('estimate_publish_click')
+    expect(write).not.toHaveBeenCalled()
+    api.mockClear()
+
+    t.trackEstimateEvent('estimate_form_started')
+    expect(write).toHaveBeenCalledTimes(1)
+    const [cookie] = write.mock.calls[0]
+    // 24 random bytes, base64url. jsdom is on http here, so not Secure.
+    expect(cookie).toMatch(/^vitri_sid=[A-Za-z0-9_-]{32}; Max-Age=2592000; Path=\/; SameSite=Lax$/)
+    const sid = cookie.slice('vitri_sid='.length, cookie.indexOf(';'))
+
+    t.trackPageView('/')
+    t.trackCta('cta_clicked', 'barrio_estimate')
+    t.trackEstimateEvent('estimate_form_submitted')
+    t.trackEstimateEvent('estimate_result_viewed')
+    expect(bodies()).toEqual([
+      { event: 'estimate_form_started', sid },
+      { event: 'page_view', path: '/', sid },
+      { event: 'cta_clicked', cta: 'barrio_estimate', sid },
+      { event: 'estimate_form_submitted', sid },
+      { event: 'estimate_result_viewed', sid },
+    ])
+  })
+
+  it('is Secure on https', async () => {
+    const write = vi.spyOn(document, 'cookie', 'set')
+    const t = await load()
+    vi.stubGlobal('window', { location: { protocol: 'https:', search: '' }, sessionStorage: window.sessionStorage })
+    t.trackEstimateEvent('estimate_form_started')
+    expect(write.mock.calls[0][0]).toMatch(/; SameSite=Lax; Secure$/)
+  })
+
+  it('reuses an existing cookie without writing it again', async () => {
+    document.cookie = 'vitri_sid=existing-id-123'
+    const write = vi.spyOn(document, 'cookie', 'set')
+    ;(await load()).trackEstimateEvent('estimate_form_started')
+    expect(write).not.toHaveBeenCalled()
+    expect(bodies()[0].sid).toBe('existing-id-123')
+  })
+
+  it('ignores other cookies and malformed values', async () => {
+    document.cookie = 'estimate_sid=abcdefgh-old'
+    document.cookie = 'vitri_sid=short'
     ;(await load()).trackPageView('/')
-    expect(bodies()[0].sid).toBe('abc-123')
-    document.cookie = 'other_estimate_sid=; max-age=0'
+    expect(bodies()[0]).not.toHaveProperty('sid')
+    document.cookie = 'estimate_sid=; max-age=0'
+  })
+
+  it('is not created without analytics', async () => {
+    vi.stubEnv('NEXT_PUBLIC_TENANT', 'todomotor-uy')
+    const write = vi.spyOn(document, 'cookie', 'set')
+    ;(await load()).trackEstimateEvent('estimate_form_started')
+    expect(write).not.toHaveBeenCalled()
+    expect(api).not.toHaveBeenCalled()
   })
 })
 

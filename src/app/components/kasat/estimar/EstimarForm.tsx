@@ -79,15 +79,18 @@ export default function EstimarForm({
 
   // Analytics only: the name of the last field used, never its value.
   const lastField = useRef<string | null>(null)
+  const started = () => trackEstimateEvent('estimate_form_started')
   const touch = (field: string) => {
     lastField.current = field
-    trackEstimateEvent('estimate_form_started')
+    started()
   }
   useEffect(() => {
     trackStepViewed('form', null)
   }, [])
   useEffect(() => {
-    if (result) trackStepViewed('result', lastField.current)
+    if (!result) return
+    trackStepViewed('result', lastField.current)
+    trackEstimateEvent('estimate_result_viewed')
   }, [result])
 
   // The sale model predicts USD only; the choice made for a rent is kept for it.
@@ -97,14 +100,15 @@ export default function EstimarForm({
   async function onSubmit(e: FormEvent) {
     e.preventDefault()
     setError(null)
-    // A prefilled form can be sent without touching any field.
-    trackEstimateEvent('estimate_form_started')
+    // A prefilled form can be sent without focusing any field.
+    started()
     if (!Number(areaTotal) && !Number(areaCovered)) {
       setError({ text: MISSING_AREA })
       trackValidationError('required', 'area_total_m2', 1)
       return
     }
     setBusy(true)
+    trackEstimateEvent('estimate_form_submitted')
     try {
       const res = await fetch(ENDPOINT, {
         method: 'POST',
@@ -138,7 +142,7 @@ export default function EstimarForm({
     <div className="kst-container kst-estimar">
       <h1 className="kst-estimar__title">Estimá el precio de tu propiedad</h1>
       <p className="kst-estimar__intro">Decinos el barrio y los m², creá tu cuenta gratis y ves la estimación al instante.</p>
-      <form className="kst-estimar__form" onSubmit={onSubmit}>
+      <form className="kst-estimar__form" onSubmit={onSubmit} onFocus={started}>
         <div className="kst-field">
           <label htmlFor="sel-barrio" className="kst-label">
             Barrio

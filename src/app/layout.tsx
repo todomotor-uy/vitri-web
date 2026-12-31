@@ -15,7 +15,7 @@ import { getSiteSettings } from "@/lib/site-settings.server";
 import { SITE_ICONS } from "@/lib/brand-icons";
 
 // Required behind the literal env check, not imported, so that builds without
-// analytics leave the tracker out of their bundles (see lib/analytics/enabled).
+// analytics leave the tracker out of their bundles (see lib/analytics/events).
 const AnalyticsTracker =
   process.env.NEXT_PUBLIC_TENANT === 'kasat-uy' || process.env.NEXT_PUBLIC_ANALYTICS_EVENTS === '1'
     ? // eslint-disable-next-line @typescript-eslint/no-require-imports
