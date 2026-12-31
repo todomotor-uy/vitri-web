@@ -16,6 +16,9 @@ async function page() {
   return render(await Page()).container
 }
 
+const VERCEL_DETAILS =
+  'Tu navegador envía a Vercel, como proveedor de medición, la página visitada, el sitio desde el que llegaste, tu ubicación aproximada, datos de tu navegador y dispositivo, y métricas de carga; Vercel distingue las visitas con un hash que cambia todos los días.'
+
 const text = (el: HTMLElement) => el.textContent!.replace(/\s+/g, ' ')
 
 afterEach(() => {
@@ -60,6 +63,9 @@ describe('/privacidad on Kasat', () => {
       expect(body).toContain(fact)
     }
     expect(body).not.toMatch(/tipo de navegador|responsable/i)
+    const vercel = screen.getByText(/También usamos Vercel Analytics/)
+    expect(vercel.nextElementSibling?.tagName).toBe('P')
+    expect(vercel.nextElementSibling?.textContent?.replace(/\s+/g, ' ').trim()).toBe(VERCEL_DETAILS)
   })
 
   it('carries nothing of the shared text or of features Kasat lacks', async () => {
@@ -94,5 +100,6 @@ describe('/privacidad on the other sites', () => {
     expect(body).toContain('tm_consent')
     expect(body).not.toContain('vitri_sid')
     expect(body).not.toContain('kasat')
+    expect(body).not.toContain(VERCEL_DETAILS)
   })
 })
