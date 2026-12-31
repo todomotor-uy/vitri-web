@@ -40,6 +40,10 @@ Ver [`.env.example`](.env.example). Las principales:
 - `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION`: el código de la etiqueta meta de Search Console de ese sitio. Google lo pide para mostrar el nombre del sitio en su login.
 - Secretos de servidor: `API_SECRET_KEY`, `UPLOAD_API_KEY`, `REVALIDATE_SECRET`, `INDEXNOW_TRIGGER_SECRET`, `INDEXNOW_KEY`.
 
+## Parche a Next
+
+El build modifica Next 16.1.6 para reintentar las revalidaciones en SSR. Antes de cambiar la versión de Next, leer [patches/README.md](patches/README.md).
+
 ## Deploy
 
 Vercel deploya cada proyecto solo cuando se mergea a `master`.
