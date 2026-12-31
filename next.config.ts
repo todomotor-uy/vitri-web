@@ -95,6 +95,12 @@ const securityHeaders = [
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
+  // Always inlined, so that builds without analytics can drop its code (see
+  // src/lib/analytics/enabled.ts). '1' on Kasat or when a build opts in.
+  env: {
+    NEXT_PUBLIC_ANALYTICS_EVENTS:
+      IS_KASAT_BUILD || process.env.NEXT_PUBLIC_ANALYTICS_EVENTS === '1' ? '1' : '',
+  },
   // Kasat's crawlable pages need title, description and canonical in the <head>
   // of the first response for every client, not streamed in after it.
   ...(IS_KASAT_BUILD ? { htmlLimitedBots: /.*/ } : {}),

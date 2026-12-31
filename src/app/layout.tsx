@@ -14,6 +14,14 @@ import SiteSettingsProvider from "./components/SiteSettingsProvider";
 import { getSiteSettings } from "@/lib/site-settings.server";
 import { SITE_ICONS } from "@/lib/brand-icons";
 
+// Required behind the literal env check, not imported, so that builds without
+// analytics leave the tracker out of their bundles (see lib/analytics/enabled).
+const AnalyticsTracker =
+  process.env.NEXT_PUBLIC_TENANT === 'kasat-uy' || process.env.NEXT_PUBLIC_ANALYTICS_EVENTS === '1'
+    ? // eslint-disable-next-line @typescript-eslint/no-require-imports
+      (require("./components/AnalyticsTracker") as typeof import("./components/AnalyticsTracker")).default
+    : null;
+
 const OG_DESCRIPTION = SITE_CONFIG.copy.ogDescription;
 
 export const metadata: Metadata = {
@@ -91,6 +99,7 @@ export default async function RootLayout({
             measurement tag and double-count a pageview. */}
         <SiteAnalytics />
         <ErrorReporter />
+        {AnalyticsTracker ? <AnalyticsTracker /> : null}
       </body>
     </html>
   );
