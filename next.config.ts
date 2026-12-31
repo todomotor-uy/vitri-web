@@ -39,7 +39,7 @@ const kasatIconRewrites = [
  * - Cuadra: /politica-publicitaria is TodoMotor's text; Cuadra has none yet.
  * - Nauti: /terminos, and /politica-publicitaria for the same reason.
  * - Sora: both, for the same reasons.
- * - Kasat: both, and /privacidad, whose text describes the other sites.
+ * - Kasat: both.
  * - Not Kasat: Kasat's pages, its sitemaps and /api/kasat.
  */
 const notFoundRewrites = IS_CUADRA_BUILD
@@ -48,9 +48,6 @@ const notFoundRewrites = IS_CUADRA_BUILD
       { source: '/terminos', destination: '/__no-such-page__/terminos' },
       ...(IS_NAUTI_BUILD || IS_SORA_BUILD || IS_KASAT_BUILD
         ? [{ source: '/politica-publicitaria', destination: '/__no-such-page__/politica-publicitaria' }]
-        : []),
-      ...(IS_KASAT_BUILD
-        ? [{ source: '/privacidad', destination: '/__no-such-page__/privacidad' }]
         : []),
     ]
 

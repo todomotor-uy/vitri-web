@@ -29,6 +29,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       { url: KASAT_ORIGIN, lastModified: now, changeFrequency: 'daily', priority: 1.0 },
       { url: kasatUrl('/padrones'), lastModified: now, priority: 0.9 },
       { url: kasatUrl('/barrios'), lastModified: now, changeFrequency: 'daily', priority: 0.7 },
+      { url: kasatUrl('/privacidad'), lastModified: now, changeFrequency: 'yearly', priority: 0.3 },
     ]
   }
   if (IS_SORA) return soraSitemap()

@@ -19,6 +19,7 @@ export default function KasatFooter() {
             {SITE_CONFIG.nav.map((l) => (
               <Link key={l.href} href={l.href}>{l.label}</Link>
             ))}
+            <Link href="/privacidad">Privacidad</Link>
             {SITE_CONFIG.contactEmail && <a href={`mailto:${SITE_CONFIG.contactEmail}`}>Escribinos</a>}
           </div>
         </div>

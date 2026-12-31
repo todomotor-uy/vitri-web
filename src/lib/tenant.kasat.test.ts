@@ -68,7 +68,8 @@ describe('kasat-uy', () => {
       expect(await rewrites(id)).toEqual(expect.arrayContaining(['/oportunidades', '/estimar', '/api/kasat/:path*']))
     }
     const kasat = await rewrites('kasat-uy')
-    expect(kasat).toEqual(expect.arrayContaining(['/terminos', '/privacidad', '/politica-publicitaria']))
+    expect(kasat).toEqual(expect.arrayContaining(['/terminos', '/politica-publicitaria']))
+    expect(kasat).not.toContain('/privacidad')
     expect(kasat).not.toContain('/oportunidades')
     expect(kasat).not.toContain('/estimar')
     const pages = [
