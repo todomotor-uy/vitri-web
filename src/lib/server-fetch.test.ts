@@ -169,6 +169,81 @@ describe('serverFetch', () => {
     expect(fetchMock).toHaveBeenCalledTimes(2)
   })
 
+  const tlsMessage = 'Client network socket disconnected before secure TLS connection was established'
+  const coded = (message: string, extra: object = {}) => Object.assign(new Error(message), extra)
+  const fetchFailed = (cause: unknown) => new TypeError('fetch failed', { cause })
+  const cyclic = () => {
+    const a: Error & { cause?: unknown } = new Error('a')
+    a.cause = coded('b', { cause: a })
+    return a
+  }
+
+  it.each([
+    [
+      'the TLS drop from the incident',
+      fetchFailed(coded(tlsMessage, { code: 'ECONNRESET', host: 'api.todomotor.uy', port: 443, localAddress: null })),
+    ],
+    [
+      'the write timeout from the incident',
+      fetchFailed(coded('write ETIMEDOUT', { errno: -110, code: 'ETIMEDOUT', syscall: 'write' })),
+    ],
+    ['a code two causes down', fetchFailed(coded('wrapper', { cause: coded('x', { code: 'EPIPE' }) }))],
+    ['the TLS message alone', fetchFailed(new Error(tlsMessage))],
+    ['ECONNRESET as text', fetchFailed(new Error('read ECONNRESET'))],
+    ['a write timeout as text', fetchFailed(new Error('write ETIMEDOUT'))],
+    ['other side closed', fetchFailed(new Error('other side closed'))],
+    ['socket hang up', new Error('socket hang up')],
+    ['an AggregateError', fetchFailed(new AggregateError([coded('x', { code: 'ETIMEDOUT' })]))],
+    ['a TypeError from another realm', { name: 'TypeError', message: 'fetch failed', cause: { code: 'ECONNRESET' } }],
+    ['the network error itself', coded('boom', { code: 'ECONNRESET' })],
+  ])('retries %s', async (_name, error) => {
+    fetchMock.mockRejectedValueOnce(error).mockResolvedValueOnce(ok())
+    expect((await run(serverFetch(URL_))).status).toBe(200)
+    expect(fetchMock).toHaveBeenCalledTimes(2)
+  })
+
+  it.each([
+    ['a certificate error', fetchFailed(coded('altname', { code: 'ERR_TLS_CERT_ALTNAME_INVALID' }))],
+    [
+      'a certificate among network errors',
+      new AggregateError([coded('x', { code: 'ECONNRESET' }), coded('y', { code: 'DEPTH_ZERO_SELF_SIGNED_CERT' })]),
+    ],
+    ['bad JSON', new SyntaxError('Unexpected token, "ECONNRESET" is not valid JSON')],
+    ['an abort', new DOMException('This operation was aborted', 'AbortError')],
+    ['an unlisted code with a familiar message', fetchFailed(coded('socket hang up', { code: 'ENOTFOUND' }))],
+    ['a cycle with nothing transient in it', cyclic()],
+  ])('does not retry %s', async (_name, error) => {
+    fetchMock.mockRejectedValue(error)
+    await expect(run(serverFetch(URL_))).rejects.toBe(error)
+    expect(fetchMock).toHaveBeenCalledTimes(1)
+    expect(console.warn).not.toHaveBeenCalled()
+  })
+
+  it.each(['POST', 'PUT'])('never retries %s', async (method) => {
+    fetchMock.mockRejectedValue(failed('ECONNRESET'))
+    await expect(run(serverFetch(URL_, { method }))).rejects.toThrow()
+    expect(fetchMock).toHaveBeenCalledTimes(1)
+  })
+
+  it('says how it ended, with the nested code and the path only', async () => {
+    fetchMock.mockRejectedValue(fetchFailed(coded('wrapper', { cause: coded('x', { code: 'ETIMEDOUT' }) })))
+    await expect(run(serverFetch(URL_))).rejects.toThrow()
+    expect(console.warn).toHaveBeenLastCalledWith('[server-fetch] giving up on /api/blog (ETIMEDOUT) after 3 attempts')
+
+    await expect(run(serverFetch(URL_, {}, { retries: 0 }))).rejects.toThrow()
+    expect(console.warn).toHaveBeenLastCalledWith('[server-fetch] not retrying /api/blog (ETIMEDOUT) after 1 attempt')
+  })
+
+  it('does not retry a transient error after the caller has aborted', async () => {
+    const controller = new AbortController()
+    fetchMock.mockImplementation(async () => {
+      controller.abort()
+      throw failed('ECONNRESET')
+    })
+    await expect(run(serverFetch(URL_, { signal: controller.signal }))).rejects.toThrow('fetch failed')
+    expect(fetchMock).toHaveBeenCalledTimes(1)
+  })
+
   it('is plain fetch in the browser', async () => {
     vi.stubGlobal('window', {})
     const init = { cache: 'no-store' as const }
