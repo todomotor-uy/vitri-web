@@ -86,6 +86,28 @@ const beforeFilesRewrites = [
   ...kasatSitemapRewrites,
 ]
 
+/**
+ * Kasat's old URLs with a page that stands in for them. Each also matches with a
+ * trailing slash, as Next lets every custom redirect do.
+ */
+const kasatLegacyRedirects = [
+  // The old price map by neighbourhood; nginx also served its file by name.
+  { sources: ['/precios', '/precios/index.html'], destination: '/barrios' },
+  // The valuation form and the old histories of valuations.
+  {
+    sources: ['/tasar', '/panel/tasaciones', '/panel/estimaciones', '/admin/tasaciones', '/admin/tasaciones/:id'],
+    destination: '/estimar',
+  },
+  // The relocation landings and everything under them, as the old nginx did.
+  {
+    sources: [
+      '/en/move-to-uruguay', '/pt/morar-no-uruguai', '/es/mudarse-a-uruguay',
+      '/de/auswandern-nach-uruguay', '/it/trasferirsi-in-uruguay',
+    ].map((landing) => `${landing}/:path*`),
+    destination: '/',
+  },
+].flatMap(({ sources, destination }) => sources.map((source) => ({ source, destination, statusCode: 301 })))
+
 /** Sent on every response. No CSP yet. */
 const securityHeaders = [
   { key: 'X-Content-Type-Options', value: 'nosniff' },
@@ -97,6 +119,10 @@ const securityHeaders = [
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
+  // Kasat only: Next's own trailing-slash redirect runs before every other, which
+  // would make an old URL that ends in a slash take two hops. redirects() puts the
+  // same redirect back, after the legacy ones.
+  ...(IS_KASAT_BUILD ? { skipTrailingSlashRedirect: true } : {}),
   // Always inlined, so that builds without analytics can drop its code (see
   // src/lib/analytics/events.ts). '1' on Kasat or when a build opts in.
   env: {
@@ -134,6 +160,15 @@ const nextConfig: NextConfig = {
    */
   async redirects() {
     return [
+      // The order matters: the first match wins.
+      ...(IS_KASAT_BUILD
+        ? [
+            ...kasatLegacyRedirects,
+            // Stands in for the one skipTrailingSlashRedirect turns off. Ahead of
+            // the redirects below, so they still see only bare paths.
+            { source: '/:path+/', destination: '/:path+', permanent: true },
+          ]
+        : []),
       // Kasat only: the old site's agency pages now lead to the application
       // form. statusCode, since `permanent` would emit 308. The query string
       // (UTMs) is carried over by Next.
