@@ -56,21 +56,21 @@ afterEach(() => {
 })
 
 describe('on Kasat', () => {
-  it('forwards the validation routine with its key and body, and nothing else', async () => {
+  it('forwards a write with its key and body, and nothing else', async () => {
     const { upstream, market } = await load('kasat-uy')
     const res = await market.POST(
-      req('/api/market/validation/verdicts?limit=5&limit=6', {
+      req('/api/market/opportunities/verdicts?limit=5&limit=6', {
         method: 'POST',
         headers: { ...HOSTILE, 'X-API-Key': 'routine-key', 'Content-Type': 'application/json' },
         body: '{"verdicts":[]}',
       }),
-      at('validation', 'verdicts'),
+      at('opportunities', 'verdicts'),
     )
     expect(res.status).toBe(200)
     expect(await res.json()).toEqual({ ok: true })
     const out = sent(upstream)
     expect(out).toMatchObject({
-      url: `${API}/api/kasat/market/validation/verdicts?limit=5&limit=6`,
+      url: `${API}/api/kasat/market/opportunities/verdicts?limit=5&limit=6`,
       method: 'POST',
       body: '{"verdicts":[]}',
       redirect: 'manual',
@@ -78,6 +78,73 @@ describe('on Kasat', () => {
     expect(Object.keys(out.headers).sort()).toEqual(['content-type', 'user-agent', 'x-api-key', 'x-tenant'])
     expect(out.headers['x-tenant']).toBe('kasat-uy')
     expect(out.headers['x-api-key']).toBe('routine-key')
+  })
+
+  const METHODS = ['GET', 'POST', 'PUT', 'PATCH', 'DELETE'] as const
+  const blocked: [(typeof METHODS)[number], string[]][] = [
+    ...METHODS.flatMap((method) =>
+      [
+        ['validation'],
+        ['validation', 'pending'],
+        ['validation', 'verdicts'],
+        ['validation', 'pending-images'],
+        ['validation', 'image-verdicts'],
+        ['Validation', 'Pending'],
+        ['VALIDATION', 'verdicts', 'extra'],
+      ].map((path): [typeof method, string[]] => [method, path]),
+    ),
+    ...(['PUT', 'DELETE'] as const).flatMap((method) =>
+      [
+        ['opportunities', '12', 'teaser'],
+        ['Opportunities', '12', 'TEASER'],
+        ['opportunities', '12', 'teaser', 'extra'],
+      ].map((path): [typeof method, string[]] => [method, path]),
+    ),
+  ]
+
+  it.each(blocked)('refuses %s %j as an unknown path, without calling the API', async (method, path) => {
+    const { upstream, market } = await load('kasat-uy')
+    const url = `/api/market/${path.join('/')}`
+    const res = await market[method](req(url, { method, headers: { 'X-API-Key': 'routine-key' } }), at(...path))
+    expect(res.status).toBe(404)
+    // What the API says of a path it does not have.
+    expect(await res.json()).toEqual({ error: `Cannot ${method} /api/kasat/market/${path.join('/')}` })
+    expect(res.headers.get('cache-control')).toBe('no-store')
+    expect(upstream).not.toHaveBeenCalled()
+  })
+
+  it.each([
+    ['GET', ['opportunities']],
+    ['GET', ['opportunities', 'summary']],
+    ['GET', ['opportunities', '12', 'teaser']],
+    ['POST', ['opportunities', '12', 'teaser']],
+    ['PUT', ['opportunities', '12']],
+    ['DELETE', ['opportunities', 'teasers']],
+    ['GET', ['validations']],
+  ] as const)('still forwards %s %j', async (method, path) => {
+    const { upstream, market } = await load('kasat-uy')
+    await market[method](req(`/api/market/${path.join('/')}`, { method }), at(...path))
+    expect(sent(upstream).url).toBe(`${API}/api/kasat/market/${path.join('/')}`)
+  })
+
+  it('limits unsubscribes per client address, across both URLs', async () => {
+    const { upstream, legacy, mailed } = await load('kasat-uy')
+    const post = (headers: Record<string, string>) =>
+      req('/api/public/market-alerts/unsubscribe?token=1.a', { method: 'POST', headers })
+    for (let i = 0; i < 20; i++) {
+      const route = i % 2 ? legacy : mailed
+      // A forged X-Forwarded-For does not make another client.
+      const res = await route.POST(post({ 'x-real-ip': '203.0.113.7', 'x-forwarded-for': `10.0.0.${i}` }))
+      expect(res.status).toBe(200)
+    }
+    const res = await legacy.POST(post({ 'x-real-ip': '203.0.113.7', 'x-forwarded-for': '10.9.9.9' }))
+    expect(res.status).toBe(429)
+    expect(Number(res.headers.get('retry-after'))).toBeGreaterThan(0)
+    expect(Number(res.headers.get('retry-after'))).toBeLessThanOrEqual(60)
+    expect(res.headers.get('cache-control')).toBe('no-store')
+    expect(upstream).toHaveBeenCalledTimes(20)
+    expect((await mailed.POST(post({ 'x-real-ip': '203.0.113.8' }))).status).toBe(200)
+    expect((await mailed.POST(post({ 'x-vercel-forwarded-for': '203.0.113.9' }))).status).toBe(200)
   })
 
   it('forwards the preview headers but never the preview token in the query', async () => {

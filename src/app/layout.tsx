@@ -10,6 +10,7 @@ import SiteFooter from "./components/SiteFooter";
 import SiteAnalytics from "./components/SiteAnalytics";
 import ErrorReporter from "./components/ErrorReporter";
 import DomErrorBoundary from "./components/DomErrorBoundary";
+import { TAKE_BAJA_TOKEN_EARLY } from "./alertas/baja/takeToken";
 import SiteSettingsProvider from "./components/SiteSettingsProvider";
 import { getSiteSettings } from "@/lib/site-settings.server";
 import { SITE_ICONS } from "@/lib/brand-icons";
@@ -80,6 +81,12 @@ export default async function RootLayout({
   const settings = await getSiteSettings();
   return (
     <html lang="es" data-tenant={IS_TODOMOTOR ? undefined : SITE_CONFIG.brand} className={`${spaceGrotesk.variable} ${hankenGrotesk.variable} ${jetbrainsMono.variable}`}>
+      {/* Before any other script of the site; see alertas/baja/takeToken. */}
+      {IS_KASAT ? (
+        <head>
+          <script dangerouslySetInnerHTML={{ __html: TAKE_BAJA_TOKEN_EARLY }} />
+        </head>
+      ) : null}
       <body className="antialiased">
         <SiteSettingsProvider settings={settings}>
           <AuthProvider>
