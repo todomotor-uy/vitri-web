@@ -9,6 +9,7 @@
  */
 import { NextResponse, type NextRequest } from 'next/server'
 import { PREVIEW_QUERY_PARAM } from '@/lib/kasat/previewAuth'
+import { clientIp, createRateLimiter } from '@/lib/kasat/rateLimit'
 import { IS_KASAT } from '@/lib/tenant'
 
 const API_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:8080'
@@ -69,6 +70,21 @@ async function forward(request: NextRequest, path: string, headerNames: string[]
   }
 }
 
+/**
+ * What the site does not forward, though the API has it: the external review
+ * routine (it calls the API directly) and curating the teaser. Compared in
+ * lower case, as the API's router ignores case, and whatever follows.
+ */
+function isBlocked(method: string, segments: string[]): boolean {
+  const [first, ...rest] = segments.map((segment) => segment.toLowerCase())
+  if (first === 'validation') return true
+  return (method === 'PUT' || method === 'DELETE') && first === 'opportunities' && rest.includes('teaser')
+}
+
+/** As the API answers a path it does not have, so a refusal says nothing. */
+const unknownPath = (method: string, path: string) =>
+  NextResponse.json({ error: `Cannot ${method} /api/kasat/${path}` }, { status: 404, headers: noStore })
+
 type Context = { params: Promise<{ path: string[] }> }
 
 /** A handler for every method of a catch-all route under /api/kasat/<prefix>. */
@@ -77,9 +93,15 @@ export function kasatProxy(prefix: 'market' | 'market-alerts', headerNames: stri
     if (!IS_KASAT) return answer(404, 'Not found')
     const { path } = await params
     if (!path.every((segment) => SEGMENT.test(segment))) return answer(404, 'Not found')
-    return forward(request, `${prefix}/${path.join('/')}`, headerNames)
+    const upstreamPath = `${prefix}/${path.join('/')}`
+    if (prefix === 'market' && isBlocked(request.method, path)) return unknownPath(request.method, upstreamPath)
+    return forward(request, upstreamPath, headerNames)
   }
 }
+
+/** Per client and per instance, for both unsubscribe URLs of one instance. */
+export const UNSUBSCRIBE_LIMIT = 20
+const unsubscribes = createRateLimiter(UNSUBSCRIBE_LIMIT, 60_000)
 
 /**
  * The unsubscribe POST: the mail's one-click (token in the query, form body) and
@@ -88,5 +110,12 @@ export function kasatProxy(prefix: 'market' | 'market-alerts', headerNames: stri
  */
 export async function kasatUnsubscribe(request: NextRequest): Promise<Response> {
   if (!IS_KASAT) return answer(404, 'Not found')
+  const wait = unsubscribes.retryAfter(clientIp(request.headers))
+  if (wait) {
+    return NextResponse.json(
+      { detail: 'Demasiadas solicitudes. Probá de nuevo en un rato.' },
+      { status: 429, headers: { ...noStore, 'Retry-After': String(wait) } },
+    )
+  }
   return forward(request, 'public/market-alerts/unsubscribe', [])
 }

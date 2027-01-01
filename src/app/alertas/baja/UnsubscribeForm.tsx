@@ -7,6 +7,7 @@
  */
 import { useEffect, useRef, useState } from 'react'
 import { Button, ButtonLink } from '../../components/ui/Button'
+import './takeToken'
 
 type State = 'reading' | 'confirm' | 'sending' | 'done' | 'failed' | 'limited' | 'no-token'
 
@@ -16,7 +17,9 @@ export default function UnsubscribeForm() {
 
   useEffect(() => {
     if (token.current === null) {
-      token.current = new URLSearchParams(window.location.hash.slice(1)).get('t') ?? ''
+      // The layout's early script has normally taken it already.
+      token.current = new URLSearchParams(window.location.hash.slice(1)).get('t') ?? window.__kasatBajaToken ?? ''
+      delete window.__kasatBajaToken
       if (window.location.hash) {
         window.history.replaceState(window.history.state, '', window.location.pathname + window.location.search)
       }

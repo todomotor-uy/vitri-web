@@ -1,6 +1,6 @@
 /**
- * Kasat's legacy /api/market/*, including the validation routine
- * (X-API-Key). See lib/kasat/proxy.
+ * Kasat's legacy /api/market/*, except the validation routine and the teaser's
+ * curation. See lib/kasat/proxy.
  */
 import { kasatProxy } from '@/lib/kasat/proxy'
 

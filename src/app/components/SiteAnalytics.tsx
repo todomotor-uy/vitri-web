@@ -3,7 +3,9 @@ import { Analytics } from '@vercel/analytics/next'
 import { SpeedInsights } from '@vercel/speed-insights/next'
 import { GoogleAnalytics } from '@next/third-parties/google'
 import { CONSENT_DEFAULT_SNIPPET } from '@/lib/consent'
+import { IS_KASAT } from '@/lib/tenant'
 import ConsentBanner from './ConsentBanner'
+import OutsideBaja from './OutsideBaja'
 
 /**
  * Every measurement tag on the site, in one place.
@@ -42,8 +44,18 @@ export default function SiteAnalytics() {
             strategy="beforeInteractive"
             dangerouslySetInnerHTML={{ __html: CONSENT_DEFAULT_SNIPPET }}
           />
-          <GoogleAnalytics gaId={GA_ID} />
-          <ConsentBanner />
+          {IS_KASAT ? (
+            // No GA on the unsubscribe page at all.
+            <OutsideBaja>
+              <GoogleAnalytics gaId={GA_ID} />
+              <ConsentBanner />
+            </OutsideBaja>
+          ) : (
+            <>
+              <GoogleAnalytics gaId={GA_ID} />
+              <ConsentBanner />
+            </>
+          )}
         </>
       ) : null}
     </>
